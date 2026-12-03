@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fredrik Arvidsson | Lighting Artist & Level Designer</title>
+<meta name="description" content="Portfolio of Fredrik Arvidsson, lighting artist and level designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ===== FÄRGER: allt är nyanser av en stålblå. Byt --steel så följer resten med ===== */
+:root{
+  --steel:#4a7090;
+  --bg:#1d3041;       /* sidbakgrund */
+  --panel:#3a5d7a;    /* ljusare paneler */
+  --card:#142230;     /* mörka kort */
+  --text:#e9eff4;
+  --soft:#b4c6d4;
+  --line:rgba(233,239,244,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:300 1.15rem/1.65 "Jost",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0}
+a{color:var(--text)}
+:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+p{margin:0 0 1rem}
+h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
+
+/* Topp */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;max-width:1040px;margin:0 auto}
+.brand{background:var(--card);border-radius:18px;padding:.6rem 1.4rem;font:600 1.6rem "Barlow Condensed",sans-serif;text-decoration:none}
+.top nav{display:flex;gap:1.4rem;font-size:1rem}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:var(--text)}
+
+/* Hero */
+.hero{position:relative;height:min(62vh,520px);min-height:320px;background:var(--card) center/cover no-repeat}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(29,48,65,.95),transparent 55%)}
+.hero .wrap{position:absolute;left:0;right:0;bottom:1.5rem;z-index:1}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem)}
+.hero p{font-size:1.4rem;color:var(--soft);margin:.4rem 0 0}
+
+/* Faktapanel */
+.panel{background:var(--panel);border-radius:26px;padding:2rem 1.5rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:2.5rem 0 4rem;text-align:center}
+.stat svg{width:44px;height:44px;stroke:var(--card);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stat h3{font-size:1.9rem;margin:.5rem 0}
+.stat p{margin:0 auto;max-width:28ch}
+
+/* Projektkort */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-bottom:5rem}
+.card{background:var(--card);border-radius:26px;padding:1.25rem;display:flex;flex-direction:column}
+.card .shot{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--bg)}
+.card .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{font-size:2.2rem;text-align:center;margin:1.2rem 0 .3rem}
+.card .meta{text-align:center;color:var(--soft);font-size:1.05rem}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.2rem;color:var(--soft);font-size:1rem;margin:auto 0 1rem}
+.btn{align-self:center;background:var(--steel);color:var(--text);text-decoration:none;padding:.6rem 1.6rem;border-radius:999px;font-weight:400}
+.btn:hover{background:var(--panel)}
+
+/* About */
+.about{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:start;margin-bottom:2.5rem}
+.photo{width:240px;height:240px;border-radius:50%;background:var(--panel) center/cover;overflow:hidden;margin:0 auto}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.about h2{font-size:2.6rem;margin-bottom:.75rem;color:var(--soft)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;margin-bottom:4rem}
+.info h3{font-size:1.9rem;padding-bottom:.4rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.info ul{margin:0;padding-left:1.1rem}
+.todo{opacity:.75;font-style:italic}
+
+/* Rekommendationer: tre på bredd */
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:5rem}
+.rec{background:var(--card);border-radius:22px;padding:1.5rem;font-size:1.05rem}
+.rec cite{display:block;margin-top:1rem;font-style:normal;color:var(--soft)}
+
+footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px solid var(--line)}
+
+/* Fade-in, bara när JS fungerar och användaren inte vill ha mindre rörelse */
+.js .fade{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.js .fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .fade{opacity:1;transform:none;transition:none}}
+
+@media (max-width:760px){
+  .top{flex-direction:column;align-items:flex-start}
+  .stats,.recs{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr}
+}
+</style>
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top">Fredrik Arvidsson</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#recommendations">Recommendations</a>
+    <a href="https://drive.google.com/file/d/1T9EPwI_9VJapQ-sz4_fFQ97PsIJtFPOl/view?usp=sharing">CV</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <!-- Byt bild: lägg din egen i mappen images och ändra src -->
+    <img src="https://darktide.fredrik-arvidsson.com/assets/images/image06.jpg?v=daaccdf2" alt="" onerror="this.remove()">
+    <div class="wrap">
+      <h1>Fredrik Arvidsson</h1>
+      <p>Lighting Artist &amp; Level Designer</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="panel stats fade">
+      <div class="stat">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 33h14M19 39h10M24 6a13 13 0 0 0-7 24h14A13 13 0 0 0 24 6z"/></svg>
+        <h3>Lighting</h3>
+        <p>Guiding the player with color, shadow, fog and silhouettes.</p>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18"/></svg>
+        <h3>Stingray &amp; Unreal</h3>
+        <p>Experience in two engines, from internship to team project.</p>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h14v8H8zM26 28h14v8H26zM22 16h6a4 4 0 0 1 4 4v8M15 20v8a4 4 0 0 0 4 4h7"/></svg>
+        <h3>Scripting</h3>
+        <p>Visual scripting of light events and level design blockouts.</p>
+      </div>
+    </div>
+
+    <h2 class="sec fade" id="projects">Projects</h2>
+    <div class="cards">
+      <article class="card fade">
+        <div class="shot"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image22.jpg?v=daaccdf2" alt="Darktide screenshot" onerror="this.remove()"></div>
+        <h3>Darktide</h3>
+        <p class="meta">Internship at Fatshark, 2025</p>
+        <p>4-player co-op horde shooter in the Warhammer 40,000 universe. I owned the lighting for Team Red's releases and worked on an unannounced level design project.</p>
+        <div class="facts"><span>8 months</span><span>Stingray</span><span>Lighting</span><span>Level design</span></div>
+        <a class="btn" href="darktide.html">See breakdown</a>
+      </article>
+      <article class="card fade">
+        <!-- Bild från din gamla Fuse-sida. Byt mot images/fuse.jpg senare -->
+        <div class="shot"><img src="https://fuse.fredrik-arvidsson.com/assets/images/image06.jpg?v=49bc0a43" alt="Fuse screenshot" onerror="this.remove()"></div>
+        <h3>Fuse</h3>
+        <p class="meta">Team project, Nov 2024 to May 2025</p>
+        <p>Cozy puzzle platformer where you play origami characters exploring a vast world through puzzles, combat and platforming.</p>
+        <div class="facts"><span>Unreal Engine</span><span>Lighting</span><span>Level design</span><span>Music &amp; SFX</span></div>
+        <a class="btn" href="http://fuse.fredrik-arvidsson.com">See project</a>
+      </article>
+    </div>
+
+    <section class="about fade" id="about">
+      <!-- Bild från din gamla About-sida. Byt mot images/fredrik.jpg senare -->
+      <div class="photo"><img src="https://about-me.fredrik-arvidsson.com/assets/images/image01.jpg?v=877e0023" alt="Fredrik Arvidsson" onerror="this.remove()"></div>
+      <div>
+        <h2>Hi, I’m Fredrik</h2>
+        <p>I grew up in Partille, just outside Gothenburg, and have lived in Stockholm since 2017. Games, music and lighting have always been my three big interests. I first studied composition, music production and singing and worked with music for a couple of years, then trained as a lighting designer. Both fields taught me to think about the design process early, and I bring that into games, most recently as an intern at Fatshark on Darktide.</p>
+        <p>One of my favourite memories is my five-year-old nephew asking me to watch him beat Bowser in Super Mario Odyssey, with the whole family cheering him on. It reminds me that games reach the people around the player too, and that is the kind of game I want to help make. I'm now looking for my next role in the games industry.</p>
+      </div>
+    </section>
+
+    <div class="panel info fade">
+      <div>
+        <h3>Engine &amp; tools</h3>
+        <ul>
+          <li>Stingray</li>
+          <li>Unreal Engine</li>
+          <li class="todo">TODO: add the rest of your tools</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <p>Game Design, Future Games<br>2023 to 2025</p>
+        <p>Lighting Design, STI<br>2020 to 2022</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a href="mailto:fredrik.arvidsson@gmail.com">fredrik.arvidsson@gmail.com</a><br>
+        <a href="https://www.linkedin.com/in/fredrik-arvidsson-160243153/">LinkedIn</a></p>
+      </div>
+    </div>
+
+    <h2 class="sec fade" id="recommendations">Recommendations</h2>
+    <div class="recs">
+      <blockquote class="rec fade" style="margin:0"><span class="todo">TODO: quote from a colleague or supervisor.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="rec fade" style="margin:0"><span class="todo">TODO: second quote.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="rec fade" style="margin:0"><span class="todo">TODO: third quote.</span><cite>Name, title</cite></blockquote>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">Fredrik Arvidsson</div></footer>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.fade');
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.15});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+</body>
+</html>
