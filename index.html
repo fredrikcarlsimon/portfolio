@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of Fredrik Arvidsson, lighting artist and level designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ===== FÄRGER: allt är nyanser av en stålblå. Byt --steel så följer resten med ===== */
 :root{
@@ -32,11 +32,11 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 
 /* Topp */
 /* Menyn följer med när man scrollar */
-.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:flex-end;gap:1rem;padding:1rem max(1.25rem,calc((100% - 1040px)/2 + 1.25rem));background:rgba(29,48,65,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:1rem;padding:1rem max(1.25rem,calc((100% - 1040px)/2 + 1.25rem));background:rgba(29,48,65,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .brand{background:var(--card);border-radius:18px;padding:.6rem 1.4rem;font:600 1.6rem "Barlow Condensed",sans-serif;text-decoration:none}
-.top nav{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:1rem}
-.top nav a{text-decoration:none;color:var(--soft)}
-.top nav a:hover{color:var(--text)}
+.top nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 2.6rem;font-size:1.05rem;font-weight:500;letter-spacing:.02em}
+.top nav a{text-decoration:none;color:var(--text);opacity:.85}
+.top nav a:hover{opacity:1}
 
 /* Hero */
 .hero{position:relative;height:min(62vh,520px);min-height:320px;background:var(--card) center/cover no-repeat}
@@ -117,12 +117,12 @@ h2.sec.small{font-size:clamp(1.8rem,4.5vw,2.4rem);margin-bottom:1.5rem}
 .overlap{position:relative;z-index:2;margin-top:-4.5rem !important;background:rgba(58,93,122,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 
 /* Faktapanel: mörkare band bakom rubrikerna, ljusare bakom texten */
-.stats.overlap{padding-top:1.2rem;background:linear-gradient(to bottom,rgba(20,34,48,.35) 0,rgba(20,34,48,.35) 5.2rem,rgba(58,93,122,.85) 5.2rem)}
+.stats.overlap{padding-top:1.2rem;background:linear-gradient(to bottom,rgba(20,34,48,.22) 0,rgba(20,34,48,.22) 5.2rem,rgba(58,93,122,.85) 5.2rem)}
 .stats .stat svg{stroke:var(--soft)}
 .stats .stat p{margin-top:1.35rem;font-size:.95rem}
 @media (max-width:1100px){
   .stats.overlap{padding-top:1.5rem;background:rgba(58,93,122,.85)}
-  .stats .stat .head{background:rgba(20,34,48,.35);border-radius:10px;padding:.55rem .5rem}
+  .stats .stat .head{background:rgba(20,34,48,.22);border-radius:10px;padding:.55rem .5rem}
   .stats .stat p{margin-top:.7rem}
 }
 
@@ -134,7 +134,8 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .fade{opacity:1;transform:none;transition:none}}
 
 @media (max-width:760px){
-  .top{flex-direction:column;align-items:flex-start}
+  .top{flex-direction:column;align-items:center}
+  .top nav{gap:.4rem 1.4rem}
   .recs{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1rem}
   .about{grid-template-columns:1fr}

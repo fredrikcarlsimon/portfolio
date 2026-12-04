@@ -8,7 +8,7 @@
 <meta name="description" content="Lighting and level design on Warhammer 40,000: Darktide during an internship at Fatshark, 2025.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ===== FÄRGER: samma som index.html. Ändrar du där, ändra här också ===== */
 :root{
@@ -34,11 +34,11 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 
 /* Topp (samma som startsidan) */
 /* Menyn följer med när man scrollar */
-.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:flex-end;gap:1rem;padding:1rem max(1.25rem,calc((100% - 1040px)/2 + 1.25rem));background:rgba(29,48,65,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:1rem;padding:1rem max(1.25rem,calc((100% - 1040px)/2 + 1.25rem));background:rgba(29,48,65,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .brand{background:var(--card);border-radius:18px;padding:.6rem 1.4rem;font:600 1.6rem "Barlow Condensed",sans-serif;text-decoration:none}
-.top nav{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:1rem}
-.top nav a{text-decoration:none;color:var(--soft)}
-.top nav a:hover{color:var(--text)}
+.top nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 2.6rem;font-size:1.05rem;font-weight:500;letter-spacing:.02em}
+.top nav a{text-decoration:none;color:var(--text);opacity:.85}
+.top nav a:hover{opacity:1}
 
 /* Hero */
 .hero{position:relative;height:min(62vh,520px);min-height:320px;background:var(--card)}
@@ -124,7 +124,8 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .fade{opacity:1;transform:none;transition:none}}
 
 @media (max-width:760px){
-  .top{flex-direction:column;align-items:flex-start}
+  .top{flex-direction:column;align-items:center}
+  .top nav{gap:.4rem 1.4rem}
   .factrow{grid-template-columns:repeat(2,1fr)}
   .resp{grid-template-columns:1fr 1fr}
   .challenges{grid-template-columns:1fr}
