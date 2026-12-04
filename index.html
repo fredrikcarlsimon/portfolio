@@ -79,6 +79,25 @@ h2.sec.small{font-size:clamp(1.8rem,4.5vw,2.4rem);margin-bottom:1.5rem}
 .mini .facts{justify-content:flex-start;margin:0;font-size:.9rem}
 @media (max-width:480px){.stats{grid-template-columns:1fr}.mini{grid-template-columns:1fr}.mini .shot{aspect-ratio:16/9}}
 
+/* Projekten ligger under varandra: bild till vänster, text till höger */
+.cards{grid-template-columns:1fr}
+.card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:1.75rem;align-content:start}
+.card .shot{grid-column:1;grid-row:1 / span 6;align-self:center}
+.card>*:not(.shot){grid-column:2}
+.card h3,.card .meta{text-align:left}
+.card h3{margin:.4rem 0 .2rem}
+.card .facts{justify-content:flex-start;margin:.25rem 0 1.1rem}
+.card .btn{justify-self:start;align-self:start}
+.others{grid-template-columns:1fr}
+.mini{grid-template-columns:260px minmax(0,1fr);gap:1.4rem;align-items:center}
+@media (max-width:760px){
+  .card{grid-template-columns:1fr}
+  .card .shot,.card>*:not(.shot){grid-column:1;grid-row:auto}
+  .card h3{margin-top:1rem}
+  .mini{grid-template-columns:42% minmax(0,1fr)}
+}
+@media (max-width:480px){.mini{grid-template-columns:1fr}}
+
 /* About */
 .about{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:start;margin-bottom:2.5rem}
 .photo{width:240px;height:240px;border-radius:50%;background:var(--panel) center/cover;overflow:hidden;margin:0 auto}
@@ -172,7 +191,6 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
         <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 14L7 24l10 10M31 14l10 10-10 10M27 10l-6 28"/></svg><h3>Scripting</h3></div>
         <p>C# and Blueprints in Unreal, plus scripted light events.</p>
       </div>
-    </div>
     </div>
 
     <h2 class="sec fade" id="projects">Projects</h2>
