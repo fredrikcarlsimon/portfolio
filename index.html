@@ -47,10 +47,11 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 
 /* Faktapanel */
 .panel{background:var(--panel);border-radius:26px;padding:2rem 1.5rem}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:2.5rem 0 4rem;text-align:center}
-.stat svg{width:44px;height:44px;stroke:var(--card);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.stat h3{font-size:1.9rem;margin:.5rem 0}
-.stat p{margin:0 auto;max-width:28ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2rem 2rem;margin:2.5rem 0 4rem;text-align:center}
+.stat .head{display:flex;align-items:center;justify-content:center;gap:.6rem}
+.stat svg{flex:none;width:34px;height:34px;stroke:var(--card);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stat h3{font-size:1.7rem;margin:0}
+.stat p{margin:.5rem auto 0;max-width:28ch}
 
 /* Projektkort */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-bottom:5rem}
@@ -74,7 +75,7 @@ h2.sec.small{font-size:clamp(1.8rem,4.5vw,2.4rem);margin-bottom:1.5rem}
 .mini .meta{color:var(--soft);font-size:.95rem;margin:0 0 .5rem}
 .mini p{font-size:1rem;line-height:1.55}
 .mini .facts{justify-content:flex-start;margin:0;font-size:.9rem}
-@media (max-width:480px){.mini{grid-template-columns:1fr}.mini .shot{aspect-ratio:16/9}}
+@media (max-width:480px){.stats{grid-template-columns:1fr}.mini{grid-template-columns:1fr}.mini .shot{aspect-ratio:16/9}}
 
 /* About */
 .about{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:start;margin-bottom:2.5rem}
@@ -100,7 +101,8 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
 @media (max-width:760px){
   .top{flex-direction:column;align-items:flex-start}
-  .stats,.recs{grid-template-columns:1fr}
+  .recs{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1rem}
   .about{grid-template-columns:1fr}
   .others{grid-template-columns:1fr}
 }
@@ -129,22 +131,33 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
   </div>
 
   <div class="wrap">
+    <!-- Faktapanel: sex rutor i två rader. Byt text i <h3> och <p> -->
     <div class="panel stats fade">
       <div class="stat">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 33h14M19 39h10M24 6a13 13 0 0 0-7 24h14A13 13 0 0 0 24 6z"/></svg>
-        <h3>Lighting</h3>
+        <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 4"/></svg><h3>2+ Years</h3></div>
+        <p>Lighting and level design, from school projects to a studio internship.</p>
+      </div>
+      <div class="stat">
+        <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c8 6 11 15 9 25H15C13 20 16 11 24 5zM15 30l-6 7h8M33 30l6 7h-8M20 37l4 6 4-6"/><circle cx="24" cy="19" r="3.5"/></svg><h3>2 Shipped games</h3></div>
+        <p>Including lighting for live releases of Warhammer 40,000: Darktide.</p>
+      </div>
+      <div class="stat">
+        <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 33h14M19 39h10M24 6a13 13 0 0 0-7 24h14A13 13 0 0 0 24 6z"/></svg><h3>Lighting</h3></div>
         <p>Guiding the player with color, shadow, fog and silhouettes.</p>
       </div>
       <div class="stat">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18"/></svg>
-        <h3>Game engines</h3>
+        <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M10 40V28h10v12M20 40V18h10v22M30 40V10h8v30"/></svg><h3>Level design</h3></div>
+        <p>Blockouts, player guidance and pacing, from paper design to playtest.</p>
+      </div>
+      <div class="stat">
+        <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18"/></svg><h3>Game engines</h3></div>
         <p>Stingray, Unreal, Unity and Godot.</p>
       </div>
       <div class="stat">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h14v8H8zM26 28h14v8H26zM22 16h6a4 4 0 0 1 4 4v8M15 20v8a4 4 0 0 0 4 4h7"/></svg>
-        <h3>Scripting</h3>
-        <p>Visual scripting of light events and level design blockouts.</p>
+        <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 14L7 24l10 10M31 14l10 10-10 10M27 10l-6 28"/></svg><h3>Scripting</h3></div>
+        <p>C# and Blueprints in Unreal, plus scripted light events.</p>
       </div>
+    </div>
     </div>
 
     <h2 class="sec fade" id="projects">Projects</h2>
