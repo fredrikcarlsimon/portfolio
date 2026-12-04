@@ -55,8 +55,9 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 /* Projektkort */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-bottom:5rem}
 .card{background:var(--card);border-radius:26px;padding:1.25rem;display:flex;flex-direction:column}
-.card .shot{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--bg)}
-.card .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.card .shot{display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--bg)}
+.card .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.card .shot:hover img{transform:scale(1.04)}
 .card h3{font-size:2.2rem;text-align:center;margin:1.2rem 0 .3rem}
 .card .meta{text-align:center;color:var(--soft);font-size:1.05rem}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.2rem;color:var(--soft);font-size:1rem;margin:auto 0 1rem}
@@ -136,7 +137,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
     <h2 class="sec fade" id="projects">Projects</h2>
     <div class="cards">
       <article class="card fade">
-        <div class="shot"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image22.jpg?v=daaccdf2" alt="Darktide screenshot" onerror="this.remove()"></div>
+        <a class="shot" href="darktide.html" aria-label="Darktide breakdown"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image22.jpg?v=daaccdf2" alt="Darktide screenshot" onerror="this.remove()"></a>
         <h3>Darktide</h3>
         <p class="meta">Internship at Fatshark, 2025</p>
         <p>4-player co-op horde shooter in the Warhammer 40,000 universe. I owned the lighting for Team Red's releases and worked on an unannounced level design project.</p>
@@ -145,7 +146,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
       </article>
       <article class="card fade">
         <!-- Bild från din gamla Fuse-sida. Byt mot images/fuse.jpg senare -->
-        <div class="shot"><img src="https://fuse.fredrik-arvidsson.com/assets/images/image06.jpg?v=49bc0a43" alt="Fuse screenshot" onerror="this.remove()"></div>
+        <a class="shot" href="http://fuse.fredrik-arvidsson.com" aria-label="Fuse project"><img src="https://fuse.fredrik-arvidsson.com/assets/images/image06.jpg?v=49bc0a43" alt="Fuse screenshot" onerror="this.remove()"></a>
         <h3>Fuse</h3>
         <p class="meta">Team project, Nov 2024 to May 2025</p>
         <p>Cozy puzzle platformer where you play origami characters exploring a vast world through puzzles, combat and platforming.</p>
