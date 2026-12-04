@@ -36,8 +36,9 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 /* Menyn följer med när man scrollar */
 .top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:1rem;padding:1rem max(1.25rem,calc((100% - 1040px)/2 + 1.25rem));background:rgba(29,48,65,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .brand{background:var(--card);border-radius:18px;padding:.6rem 1.4rem;font:600 1.6rem "Barlow Condensed",sans-serif;text-decoration:none}
-.top nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 4.4rem;font-size:1.2rem;font-weight:500;letter-spacing:.02em}
-.top nav a{text-decoration:none;color:#fff}
+.top nav{--navgap:4.4rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem var(--navgap);font-size:1.2rem;font-weight:500;letter-spacing:.02em}
+.top nav a{text-decoration:none;color:#fff;position:relative}
+.top nav a:not(:last-child)::after{content:"\2022";position:absolute;right:calc(var(--navgap) / -2);transform:translateX(50%);color:var(--steel);pointer-events:none}
 .top nav a:hover{text-decoration:underline;text-underline-offset:6px}
 
 /* Hero */
@@ -129,7 +130,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 @media (max-width:760px){
   .top{flex-direction:column;align-items:center}
   .top{padding-top:1.03rem;padding-bottom:1.03rem}
-  .top nav{flex-wrap:nowrap;gap:1.8rem;font-size:1rem;letter-spacing:0;white-space:nowrap}
+  .top nav{--navgap:1.8rem;flex-wrap:nowrap;gap:1.8rem;font-size:1rem;letter-spacing:0;white-space:nowrap}
   .factrow{grid-template-columns:repeat(2,1fr)}
   .resp{grid-template-columns:1fr}
   .challenges{grid-template-columns:1fr}
@@ -151,7 +152,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 <main>
   <div class="hero">
     <!-- Byt bild: lägg din egen i mappen images och ändra src -->
-    <img src="images/darktide-hero.jpg" style="object-position:center 25%" alt="" onerror="this.remove()">
+    <img src="images/darktide-hero.jpg" style="object-position:center 45%" alt="" onerror="this.remove()">
     <div class="wrap">
       <h1>Warhammer 40,000: Darktide</h1>
       <p>Lighting Artist &amp; Level Designer, internship at Fatshark</p>
@@ -209,16 +210,14 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
 
       <div class="gallery fade">
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image02.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image02.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image03.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image03.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image07.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image07.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image04.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image04.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image10.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image10.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image13.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image13.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image15.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image15.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image20.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image20.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image19.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image19.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image12.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image12.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-01.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-01-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-02.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-02-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-03.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-03-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-04.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-04-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-05.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-05-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-06.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-06-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-07.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-07-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-08.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-08-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
       </div>
 
       <h3 class="fade">Light sequence</h3>

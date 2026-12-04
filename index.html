@@ -34,8 +34,9 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 /* Menyn följer med när man scrollar */
 .top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:1rem;padding:1rem max(1.25rem,calc((100% - 1040px)/2 + 1.25rem));background:rgba(29,48,65,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .brand{background:var(--card);border-radius:18px;padding:.6rem 1.4rem;font:600 1.6rem "Barlow Condensed",sans-serif;text-decoration:none}
-.top nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 4.4rem;font-size:1.2rem;font-weight:500;letter-spacing:.02em}
-.top nav a{text-decoration:none;color:#fff}
+.top nav{--navgap:4.4rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem var(--navgap);font-size:1.2rem;font-weight:500;letter-spacing:.02em}
+.top nav a{text-decoration:none;color:#fff;position:relative}
+.top nav a:not(:last-child)::after{content:"\2022";position:absolute;right:calc(var(--navgap) / -2);transform:translateX(50%);color:var(--steel);pointer-events:none}
 .top nav a:hover{text-decoration:underline;text-underline-offset:6px}
 
 /* Hero */
@@ -142,7 +143,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 @media (max-width:760px){
   .top{flex-direction:column;align-items:center}
   .top{padding-top:1.03rem;padding-bottom:1.03rem}
-  .top nav{flex-wrap:nowrap;gap:1.8rem;font-size:1rem;letter-spacing:0;white-space:nowrap}
+  .top nav{--navgap:1.8rem;flex-wrap:nowrap;gap:1.8rem;font-size:1rem;letter-spacing:0;white-space:nowrap}
   .recs{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr;gap:1.4rem}
   .about{grid-template-columns:1fr}
@@ -164,7 +165,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 <main id="top">
   <div class="hero">
     <!-- Byt bild: lägg din egen i mappen images och ändra src -->
-    <img src="images/home-hero.jpg" style="object-position:center 30%" alt="" onerror="this.remove()">
+    <img src="images/home-hero.jpg" style="object-position:center 65%" alt="" onerror="this.remove()">
     <div class="wrap">
       <h1>Fredrik Arvidsson</h1>
       <p>Lighting Artist &amp; Level Designer</p>
