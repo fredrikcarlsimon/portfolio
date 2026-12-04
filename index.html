@@ -47,11 +47,13 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 
 /* Faktapanel */
 .panel{background:var(--panel);border-radius:26px;padding:2rem 1.5rem}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2rem 2rem;margin:2.5rem 0 4rem;text-align:center}
-.stat .head{display:flex;align-items:center;justify-content:center;gap:.6rem}
-.stat svg{flex:none;width:34px;height:34px;stroke:var(--card);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.stat h3{font-size:1.7rem;margin:0}
-.stat p{margin:.5rem auto 0;max-width:28ch}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5rem 1.25rem;margin:2.5rem 0 4rem;text-align:center;padding:2rem 1.25rem;
+  width:min(1200px,calc(100vw - 2.5rem));margin-left:calc((100% - min(1200px,calc(100vw - 2.5rem)))/2)}
+.stat .head{display:flex;align-items:center;justify-content:center;gap:.45rem;white-space:nowrap}
+.stat svg{flex:none;width:28px;height:28px;stroke:var(--card);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stat h3{font-size:1.45rem;margin:0}
+.stat p{margin:.5rem auto 0;font-size:1rem;line-height:1.5}
+@media (max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.5rem}}
 
 /* Projektkort */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-bottom:5rem}
@@ -139,7 +141,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
       </div>
       <div class="stat">
         <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c8 6 11 15 9 25H15C13 20 16 11 24 5zM15 30l-6 7h8M33 30l6 7h-8M20 37l4 6 4-6"/><circle cx="24" cy="19" r="3.5"/></svg><h3>2 Shipped games</h3></div>
-        <p>Including lighting for live releases of Warhammer 40,000: Darktide.</p>
+        <p>Lighting for live releases of Warhammer 40,000: Darktide, and Fuse.</p>
       </div>
       <div class="stat">
         <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 33h14M19 39h10M24 6a13 13 0 0 0-7 24h14A13 13 0 0 0 24 6z"/></svg><h3>Lighting</h3></div>
