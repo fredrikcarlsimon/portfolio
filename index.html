@@ -64,6 +64,18 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 .btn{align-self:center;background:var(--steel);color:var(--text);text-decoration:none;padding:.6rem 1.6rem;border-radius:999px;font-weight:400}
 .btn:hover{background:var(--panel)}
 
+/* Other projects: mindre kort, bild till vänster */
+h2.sec.small{font-size:clamp(1.8rem,4.5vw,2.4rem);margin-bottom:1.5rem}
+.others{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-bottom:5rem}
+.mini{background:var(--card);border-radius:22px;padding:1rem;display:grid;grid-template-columns:42% 1fr;gap:1rem;align-items:start}
+.mini .shot{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--bg)}
+.mini .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.mini h3{font-size:1.7rem;margin:.1rem 0 .1rem}
+.mini .meta{color:var(--soft);font-size:.95rem;margin:0 0 .5rem}
+.mini p{font-size:1rem;line-height:1.55}
+.mini .facts{justify-content:flex-start;margin:0;font-size:.9rem}
+@media (max-width:480px){.mini{grid-template-columns:1fr}.mini .shot{aspect-ratio:16/9}}
+
 /* About */
 .about{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:start;margin-bottom:2.5rem}
 .photo{width:240px;height:240px;border-radius:50%;background:var(--panel) center/cover;overflow:hidden;margin:0 auto}
@@ -90,6 +102,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
   .top{flex-direction:column;align-items:flex-start}
   .stats,.recs{grid-template-columns:1fr}
   .about{grid-template-columns:1fr}
+  .others{grid-template-columns:1fr}
 }
 </style>
 <script>document.documentElement.className+=" js"</script>
@@ -152,6 +165,31 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
         <p>Cozy puzzle platformer where you play origami characters exploring a vast world through puzzles, combat and platforming.</p>
         <div class="facts"><span>Unreal Engine</span><span>Lighting</span><span>Level design</span><span>Music &amp; SFX</span></div>
         <a class="btn" href="http://fuse.fredrik-arvidsson.com">See project</a>
+      </article>
+    </div>
+
+    <!-- ===== OTHER PROJECTS: mindre skolprojekt, ingen egen sida ===== -->
+    <h2 class="sec small fade" id="other-projects">Other projects</h2>
+    <div class="others">
+      <article class="mini fade">
+        <!-- Bild från Carrd. Byt mot images/bloodbound.jpg före 8 jan -->
+        <div class="shot"><img src="https://bloodbound.fredrik-arvidsson.com/assets/images/image06.jpg?v=5f98ceaa" alt="Bloodbound screenshot" loading="lazy" onerror="this.remove()"></div>
+        <div class="txt">
+          <h3>Bloodbound</h3>
+          <p class="meta">Future Games, 2024</p>
+          <p>Local co-op 2D platformer about twins bound by a thread, escaping a dark and eerie place. I designed the onboarding level and the final escape from the boss, and did the lighting and boss music.</p>
+          <div class="facts"><span>Unreal Engine</span><span>11 people</span><span>7 weeks</span></div>
+        </div>
+      </article>
+      <article class="mini fade">
+        <!-- Bild från Carrd. Byt mot images/sheepwatch.jpg före 8 jan -->
+        <div class="shot"><img src="https://sheepwatch.fredrik-arvidsson.com/assets/images/image06.jpg?v=58cd7b4e" alt="Sheepwatch screenshot" loading="lazy" onerror="this.remove()"></div>
+        <div class="txt">
+          <h3>Sheepwatch</h3>
+          <p class="meta">Future Games, 2024</p>
+          <p>Top-down shepherd game: graze and protect your flock by day, survive unseen threats at night. I did the level design with a focus on navigation, plus the music, sound design and UI.</p>
+          <div class="facts"><span>Unreal Engine</span><span>7 people</span><span>6 weeks</span></div>
+        </div>
       </article>
     </div>
 
