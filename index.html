@@ -40,8 +40,8 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 /* Hero */
 .hero{position:relative;height:min(62vh,520px);min-height:320px;background:var(--card) center/cover no-repeat}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(29,48,65,.95),transparent 55%)}
-.hero .wrap{position:absolute;left:0;right:0;bottom:1.5rem;z-index:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(29,48,65,1) 0,rgba(29,48,65,.55) 3.5rem,rgba(29,48,65,.35) 10rem,transparent 65%)}
+.hero .wrap{position:absolute;left:0;right:0;bottom:6rem;z-index:1}
 .hero h1{font-size:clamp(2.6rem,9vw,5rem)}
 .hero p{font-size:1.4rem;color:var(--soft);margin:.4rem 0 0}
 
@@ -51,7 +51,7 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
   width:min(1200px,calc(100vw - 2.5rem));margin-left:calc((100% - min(1200px,calc(100vw - 2.5rem)))/2)}
 .stat .head{display:flex;align-items:center;justify-content:center;gap:.45rem;white-space:nowrap}
 .stat svg{flex:none;width:28px;height:28px;stroke:var(--card);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.stat h3{font-size:1.45rem;margin:0;color:var(--card)}
+.stat h3{font-size:1.45rem;margin:0}
 .stat p{margin:.5rem auto 0;font-size:1rem;line-height:1.5}
 @media (max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.5rem}}
 
@@ -94,6 +94,9 @@ h2.sec.small{font-size:clamp(1.8rem,4.5vw,2.4rem);margin-bottom:1.5rem}
 .rec{background:var(--card);border-radius:22px;padding:1.5rem;font-size:1.05rem}
 .rec cite{display:block;margin-top:1rem;font-style:normal;color:var(--soft)}
 
+/* Panelen under hero-bilden ligger delvis över bilden och är halvgenomskinlig */
+.overlap{position:relative;z-index:2;margin-top:-4.5rem !important;background:rgba(58,93,122,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
 footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px solid var(--line)}
 
 /* Fade-in, bara när JS fungerar och användaren inte vill ha mindre rörelse */
@@ -134,7 +137,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
   <div class="wrap">
     <!-- Faktapanel: sex rutor i två rader. Byt text i <h3> och <p> -->
-    <div class="panel stats fade">
+    <div class="panel stats fade overlap">
       <div class="stat">
         <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 4"/></svg><h3>3+ Years</h3></div>
         <p>Lighting and level design, from school projects to a studio internship.</p>
