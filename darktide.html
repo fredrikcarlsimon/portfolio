@@ -84,6 +84,9 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 .gallery video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--card);display:block}
 .gallery.big{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 
+.clip{margin:0}
+.clip figcaption{color:var(--soft);font-size:.95rem;margin-top:.4rem}
+
 /* Utmaningar + reflektion */
 .challenges{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:4rem}
 .challenges div{background:var(--card);border-radius:22px;padding:1.5rem}
@@ -226,12 +229,20 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
         <a href="https://darktide.fredrik-arvidsson.com/assets/images/image12.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image12.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
       </div>
 
-      <h3 class="fade">Light sequence &amp; details</h3>
+      <h3 class="fade">Light sequence</h3>
+      <p class="fade">Pulling the lever in the room triggers a light sequence as the payoff for the player. I built it over three iterations together with the sound designer, so that light and sound land together. The videos show each version.</p>
       <div class="gallery big fade">
-        <video src="https://darktide.fredrik-arvidsson.com/assets/videos/video04.mp4?v=d2f0825c" muted loop playsinline controls preload="metadata"></video>
-        <video src="https://darktide.fredrik-arvidsson.com/assets/videos/video01.mp4?v=d2f0825c" muted loop playsinline controls preload="metadata"></video>
-        <video src="https://darktide.fredrik-arvidsson.com/assets/videos/video02.mp4?v=d2f0825c" muted loop playsinline controls preload="metadata"></video>
-        <video src="https://darktide.fredrik-arvidsson.com/assets/videos/video03.mp4?v=d2f0825c" muted loop playsinline controls preload="metadata"></video>
+        <figure class="clip"><video src="videos/bbd-light-sequence-v1.mp4" poster="videos/bbd-light-sequence-v1.jpg" playsinline controls preload="metadata"></video><figcaption>Iteration 1</figcaption></figure>
+        <figure class="clip"><video src="videos/bbd-light-sequence-v2.mp4" poster="videos/bbd-light-sequence-v2.jpg" playsinline controls preload="metadata"></video><figcaption>Iteration 2</figcaption></figure>
+        <figure class="clip"><video src="videos/bbd-light-sequence-v3.mp4" poster="videos/bbd-light-sequence-v3.jpg" playsinline controls preload="metadata"></video><figcaption>Iteration 3, final</figcaption></figure>
+      </div>
+
+      <h3 class="fade">Visual scripting</h3>
+      <p class="fade">The sequence in the level's visual script: an event from the lever starts a chain of delays that switch groups of lights and flicker on and off, one step at a time.</p>
+      <div class="gallery big fade">
+        <a href="images/bbd-nodes-1.jpg" target="_blank" rel="noopener"><img src="images/bbd-nodes-1.jpg" alt="Visual script nodes, part 1" loading="lazy"></a>
+        <a href="images/bbd-nodes-2.jpg" target="_blank" rel="noopener"><img src="images/bbd-nodes-2.jpg" alt="Visual script nodes, part 2" loading="lazy"></a>
+        <a href="images/bbd-nodes-3.jpg" target="_blank" rel="noopener"><img src="images/bbd-nodes-3.jpg" alt="Visual script nodes, part 3" loading="lazy"></a>
       </div>
     </section>
 
