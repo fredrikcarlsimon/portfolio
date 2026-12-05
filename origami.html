@@ -547,14 +547,15 @@ function frame(t){
     var maxS = document.documentElement.scrollHeight - vh;
     var downAt = Math.min(Math.max(A - vh*at, 140), maxS - 90);
     var upAt = Math.min(Math.max(A - vh*(at + .05), 60), downAt - 80);
-    if (!h.down && scrollY > downAt) h.down = true;            // ner så fort skylten kommer in i bild
+    if (!h.down && scrollY > downAt){ h.down = true; h.b = 0; }  // ner så fort skylten kommer in i bild
     else if (h.down && scrollY < upAt) h.down = false;         // upp
     var target = h.down ? 0 : hidden;
     if (h.y === null) h.y = target;
     if (h.down){
       // fritt fall med tyngdkraft och studsar som tappar höjd, som en riktig studs
       h.v += 1700*dt; h.y += h.v*dt;
-      if (h.y >= 0){ h.y = 0; h.v = h.v > 60 ? -h.v*.52 : 0; }
+      // första studsen har alltid samma faktiska höjd (39 px) oavsett fallhöjd, sedan tappar varje studs ungefär hälften
+      if (h.y >= 0){ h.y = 0; h.v = h.v > 60 ? (h.b++ === 0 ? -Math.min(h.v, Math.sqrt(2*1700*39)) : -h.v*.52) : 0; }
     } else {
       h.v += ((target - h.y)*90 - h.v*19) * dt; h.y += h.v*dt;   // upp: mjukt utan studs
     }
