@@ -537,7 +537,7 @@ function frame(t){
     else if (h.down && scrollY < upAt) h.down = false;         // upp
     var target = h.down ? 0 : hidden;
     if (h.y === null) h.y = target;
-    h.v += ((target - h.y)*170 - h.v*17) * dt; h.y += h.v*dt;
+    h.v += ((target - h.y)*75 - h.v*12) * dt; h.y += h.v*dt;
     h.drop.style.transform = 'translateY('+h.y.toFixed(1)+'px)';
     h.drop.style.visibility = (!h.down && Math.abs(h.y - hidden) < 2) ? 'hidden' : '';   // helt gömd i viloläge
   });
