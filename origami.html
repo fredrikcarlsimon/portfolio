@@ -60,9 +60,7 @@ p{margin:0 0 1rem}
 .sheet{position:relative;z-index:1;background:var(--paper);color:var(--ink);border-radius:5px;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:box-shadow .7s ease}
 .sheet.flat{box-shadow:none;transition:none}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:2rem 1.5rem;padding:2rem 1.5rem;text-align:center}
-.stat .ico{width:58px;height:58px;margin:0 auto;border-radius:50%;background:var(--fire);display:grid;place-items:center}
-.stat:nth-child(3n+2) .ico{background:var(--water)}
-.stat:nth-child(3n+3) .ico{background:var(--ink)}
+.stat .ico{width:58px;height:58px;margin:0 auto;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 .stat svg{width:34px;height:34px;stroke:var(--paper);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .stat h3{font-size:1.5rem;margin:.7rem 0 .4rem}
 .stat p{margin:0 auto;max-width:28ch;color:var(--ink-soft);font-size:1rem}
@@ -83,7 +81,8 @@ p{margin:0 0 1rem}
 .facts li+li::before{content:"·";margin:0 .6rem;color:var(--ink-soft)}
 .btn{align-self:center;background:var(--accent);color:var(--paper);text-decoration:none;padding:.6rem 1.7rem;border-radius:3px;font-weight:500;letter-spacing:.03em;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
-.card.fire{--accent:var(--fire)} .card.water{--accent:var(--water)}
+.card{--accent:var(--fire)}
+.card .btn{background:var(--water)}
 
 /* About */
 .about{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:center;margin:5rem 0 2.5rem}
@@ -186,7 +185,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
         <p class="meta">Internship at Fatshark, 2025</p>
         <p>4-player co-op horde shooter in the Warhammer 40,000 universe. I owned the lighting for Team Red's releases and worked on an unannounced level design project.</p>
         <ul class="facts"><li>8 months</li><li>Stingray</li><li>Lighting</li><li>Level design</li></ul>
-        <a class="btn" href="darktide.html">See breakdown</a>
+        <a class="btn" href="darktide.html">See project</a>
         </div>
       </article>
       <article class="sheet card water">
@@ -552,7 +551,13 @@ function frame(t){
     else if (h.down && scrollY < upAt) h.down = false;         // upp
     var target = h.down ? 0 : hidden;
     if (h.y === null) h.y = target;
-    h.v += ((target - h.y)*92 - h.v*13) * dt; h.y += h.v*dt;
+    if (h.down){
+      // fritt fall med tyngdkraft och studsar som tappar höjd, som en riktig studs
+      h.v += 1700*dt; h.y += h.v*dt;
+      if (h.y >= 0){ h.y = 0; h.v = h.v > 60 ? -h.v*.52 : 0; }
+    } else {
+      h.v += ((target - h.y)*90 - h.v*19) * dt; h.y += h.v*dt;   // upp: mjukt utan studs
+    }
     h.drop.style.transform = 'translateY('+h.y.toFixed(1)+'px)';
     // snörena slutar alltid bakom panelen ovanför och sticker aldrig upp ovanför den
     if (pr){ var len = Math.max(0, Math.min(140, r.top + h.y - pr.top - 4)).toFixed(0)+'px';
