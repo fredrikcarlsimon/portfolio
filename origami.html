@@ -547,7 +547,7 @@ function frame(t){
     var maxS = document.documentElement.scrollHeight - vh;
     var downAt = Math.min(Math.max(A - vh*at, 140), maxS - 90);
     var upAt = Math.min(Math.max(A - vh*(at + .05), 60), downAt - 80);
-    if (!h.down && scrollY > downAt){ h.down = true; h.b = 0; }  // ner så fort skylten kommer in i bild
+    if (!h.down && scrollY > downAt){ h.down = true; h.b = 0; h.v = 0; if (h.y !== null && h.y < -150) h.y = -150; }  // ner; alla skyltar faller samma sträcka
     else if (h.down && scrollY < upAt) h.down = false;         // upp
     var target = h.down ? 0 : hidden;
     if (h.y === null) h.y = target;
