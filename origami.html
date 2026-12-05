@@ -168,7 +168,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
     <div class="hang" id="projects"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Projects</h2></div></div></div>
     <div class="cards">
-      <article class="sheet card fire fold" data-fold="book">
+      <article class="sheet card fire">
         <a class="shot" href="darktide.html" aria-label="Darktide breakdown"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image22.jpg?v=daaccdf2" alt="Darktide screenshot" onerror="this.remove()"></a>
         <div class="body">
         <h3>Darktide</h3>
@@ -178,7 +178,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
         <a class="btn" href="darktide.html">See breakdown</a>
         </div>
       </article>
-      <article class="sheet card water fold" data-fold="book">
+      <article class="sheet card water">
         <a class="shot" href="http://fuse.fredrik-arvidsson.com" aria-label="Fuse project"><img src="https://fuse.fredrik-arvidsson.com/assets/images/image06.jpg?v=49bc0a43" alt="Fuse screenshot" onerror="this.remove()"></a>
         <div class="body">
         <h3>Fuse</h3>
@@ -222,9 +222,9 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
     <div class="hang" id="recommendations"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Recommendations</h2></div></div></div>
     <div class="recs">
-      <blockquote class="sheet rec fold" data-fold="book-h"><span class="todo">TODO: quote from a colleague or supervisor.</span><cite>Name, title</cite></blockquote>
-      <blockquote class="sheet rec fold" data-fold="book-h"><span class="todo">TODO: second quote.</span><cite>Name, title</cite></blockquote>
-      <blockquote class="sheet rec fold" data-fold="book-h"><span class="todo">TODO: third quote.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec"><span class="todo">TODO: quote from a colleague or supervisor.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec"><span class="todo">TODO: second quote.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec"><span class="todo">TODO: third quote.</span><cite>Name, title</cite></blockquote>
     </div>
   </div>
 </main>
@@ -414,9 +414,7 @@ function apply(F, p){
   if (!F.stage || F.dirty) build(F);
   if (F.state !== 'folding'){ F.stage.style.display=''; F.el.style.visibility='hidden'; F.state='folding'; }
   if (F.cascade){ applyCascade(F, p*F.H); return; }
-  var e = F.book ? 1 : ease(clamp(p/.1));
-  F.stage.style.opacity = e.toFixed(3);
-  F.stage.style.transform = F.book ? 'none' : 'translateY('+((1-e)*26).toFixed(1)+'px) scale('+(.93+.07*e).toFixed(4)+')';
+  // ingen in-toning: det hopvikta papperet ligger redan på plats
   var sb = ease(clamp((p-.1)/.84));
   if (Math.abs(sb - F.lastBase) > .002){
     F.lastBase = sb;
@@ -474,6 +472,12 @@ function bookProgress(r, vh, st){
   if (endB >= startB - 1) endB = startB - 1;
   return clamp(clamp((startB - r.bottom)/(startB - endB))*(1+st) - st);
 }
+function topProgress(r, vh, span){
+  var start = vh*.9, end = start - vh*span;
+  var tMax = r.top - (document.documentElement.scrollHeight - vh - scrollY);   // längsta det kan scrollas
+  end = Math.max(end, tMax + 2); if (end >= start - 1) end = start - 1;
+  return clamp((start - r.top)/(start - end));
+}
 var F = folds.map(function(el){
   var sib = el.parentNode ? [].slice.call(el.parentNode.children).filter(function(c){ return c.getAttribute('data-fold') === 'book-h'; }) : [];
   var st = el.getAttribute('data-fold') === 'book-h' && sib.length > 1 && sib[0].offsetTop === sib[1].offsetTop ? sib.indexOf(el)*.18 : 0;
@@ -505,7 +509,8 @@ function frame(t){
       : (kind === 'book' || kind === 'book-h')
         // börjar när hela kortet är i bild med lite bakgrund under, rekommendationerna lite förskjutna
         ? bookProgress(r, vh, f.stagger || 0)
-        : clamp((vh*.9 - r.top) / (vh*.38));
+        : kind === 'gate' ? topProgress(r, vh, .76)     // Engine & tools: dubbelt så lång scrollsträcka
+        : topProgress(r, vh, .38);
     if (f.p < 0) f.p = target;
     f.p += (target - f.p) * Math.min(1, dt*7);
     if (Math.abs(target - f.p) < .002) f.p = target;
