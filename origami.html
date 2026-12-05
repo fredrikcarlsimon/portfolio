@@ -536,8 +536,8 @@ function frame(t){
       // Engine & tools: en färdig animation som startar vid ett läge och viks ihop igen när man scrollar tillbaka
       var A = r.top + scrollY, maxS = document.documentElement.scrollHeight - vh;
       // fälls ut när hela den utvikta panelen ryms i bild, och viks ihop vid samma läge när man scrollar upp igen
-      var openAt = Math.min(Math.max(A + f.el.offsetHeight - vh*.86, 0), maxS - 40);
-      var closeAt = openAt - 24;
+      var openAt = Math.min(Math.max(A + f.el.offsetHeight - vh*.64, 0), maxS - 40);
+      var closeAt = openAt - 30;   // viks ihop när panelens nederkant är ungefär 2/3 ner på skärmen
       if (!f.open && scrollY >= openAt) f.open = true;
       else if (f.open && scrollY < closeAt) f.open = false;
       if (f.p < 0) f.p = f.open ? 1 : 0;
