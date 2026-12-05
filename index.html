@@ -561,7 +561,7 @@ var lastY = scrollY, lastT = performance.now(), vel = 0, sw = 0, swv = 0;
 function frame(t){
   var dt = Math.min(.05, (t-lastT)/1000) || .016; lastT = t;
   var y = scrollY; vel += ((y-lastY)/dt - vel) * .12; lastY = y;
-  var vh = innerHeight;
+  var vh = innerHeight, vw = innerWidth;
 
   F.forEach(function(f){
     var r = f.el.getBoundingClientRect();
@@ -599,7 +599,9 @@ function frame(t){
     var prevOpen = !h.prevF || h.prevF.state === 'open';
     // lägen räknade i scrollpixlar; skyltar högt upp på sidan kräver ändå en bit scroll
     var A = r.top + scrollY;
+    // på mobil fälls Recommendation ner tidigare (när skylten är ca 3/4 ner på skärmen); datorn oförändrad
     var at = parseFloat(h.el.getAttribute('data-drop-at') || '.97');
+    if (vw <= 760 && h.el.id === 'recommendations') at = .75;
     var maxS = document.documentElement.scrollHeight - vh;
     var downAt = Math.min(Math.max(A - vh*at, 140), maxS - 90);
     var upAt = Math.min(Math.max(A - vh*(at + .05), 60), downAt - 80);
