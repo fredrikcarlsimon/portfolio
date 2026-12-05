@@ -521,8 +521,11 @@ function frame(t){
     var r = h.el.getBoundingClientRect();
     var hidden = h.prev ? -(r.top - h.prev.getBoundingClientRect().bottom + h.drop.offsetHeight + 8) : -160;
     var prevOpen = !h.prevF || h.prevF.state === 'open';
-    if (!h.down && prevOpen && r.top < vh*.78) h.down = true;          // ner
-    else if (h.down && (r.top > vh*.9 || !prevOpen)) h.down = false;   // upp
+    // lägen räknade i scrollpixlar; skyltar högt upp på sidan kräver ändå en bit scroll
+    var A = r.top + scrollY;
+    var downAt = Math.max(A - vh*.78, 140), upAt = Math.max(A - vh*.9, 60);
+    if (!h.down && prevOpen && scrollY > downAt) h.down = true;            // ner
+    else if (h.down && (scrollY < upAt || !prevOpen)) h.down = false;      // upp
     var target = h.down ? 0 : hidden;
     if (h.y === null) h.y = target;
     h.v += ((target - h.y)*70 - h.v*10) * dt; h.y += h.v*dt;
