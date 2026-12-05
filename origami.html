@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fredrik Arvidsson | Lighting Artist & Level Designer</title>
+<meta name="description" content="Portfolio of Fredrik Arvidsson, lighting artist and level designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== EXPERIMENT: origami + målad eld/vatten. Originalet ligger kvar i index.html ===== */
+:root{
+  --night:#111c2e;     /* sidbakgrund */
+  --night2:#18263d;
+  --paper:#f2e9d8;     /* papperskort */
+  --paper2:#e2d5bc;    /* baksida / skugga */
+  --ink:#1a2233;
+  --ink-soft:#56607a;
+  --fire:#d9442a; --fire2:#f39a2c; --fire3:#ffe3a1;
+  --water:#2c66a8; --water2:#79bde8; --foam:#f4f8fb;
+  --text:#eef2f6; --soft:#b9c6d6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);overflow-x:hidden;
+  background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.2'%3E%3Cpath d='M0 32a32 32 0 0 1 64 0M8 32a24 24 0 0 1 48 0M16 32a16 16 0 0 1 32 0M24 32a8 8 0 0 1 16 0'/%3E%3Cpath d='M-32 16a32 32 0 0 1 64 0M-24 16a24 24 0 0 1 48 0M-16 16a16 16 0 0 1 32 0M32 16a32 32 0 0 1 64 0M40 16a24 24 0 0 1 48 0M48 16a16 16 0 0 1 32 0'/%3E%3C/g%3E%3C/svg%3E");
+  font:300 1.12rem/1.65 "Jost",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:800;line-height:1.08;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--fire2);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+p{margin:0 0 1rem}
+
+/* Topp */
+.top{display:flex;justify-content:flex-end;padding:1rem 1.25rem;max-width:1040px;margin:0 auto;position:relative;z-index:3}
+.top nav{display:flex;gap:1.4rem;font-size:1rem;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:var(--fire3)}
+
+/* Hero */
+.hero{position:relative;height:min(64vh,540px);min-height:340px;background:var(--night2)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,28,46,.9),rgba(17,28,46,.15) 60%,transparent)}
+.hero .wrap{position:absolute;left:0;right:0;bottom:4.2rem;z-index:2}
+.hero h1{font-size:clamp(2.5rem,8.5vw,4.8rem);text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.hero p{font-size:1.3rem;color:var(--fire3);margin:.5rem 0 0;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.seal{display:inline-grid;place-items:center;width:.95em;height:.95em;margin-left:.25em;vertical-align:.12em;
+  background:var(--fire);color:var(--paper);border-radius:6px;font-size:.5em;font-weight:800;transform:rotate(-4deg);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.hero-flames{position:absolute;right:0;bottom:34px;width:min(46%,520px);height:170px;z-index:1;pointer-events:none}
+.hero-waves{position:absolute;left:0;right:0;bottom:-2px;height:78px;overflow:hidden;z-index:2;pointer-events:none}
+
+/* Målad dekor */
+.paint{display:block;overflow:visible}
+.flicker{transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite alternate}
+.flicker.b{animation-duration:2.3s;animation-delay:-.7s}
+@keyframes flick{0%{transform:scaleY(1) skewX(0)}50%{transform:scaleY(1.07) skewX(-2deg)}100%{transform:scaleY(.95) skewX(2deg)}}
+.drift{width:3200px;height:100%;animation:drift 26s linear infinite}
+.drift.slow{animation-duration:40s;animation-direction:reverse}
+@keyframes drift{to{transform:translateX(-50%)}}
+.ember{position:absolute;bottom:40px;width:5px;height:5px;border-radius:50%;background:var(--fire3);box-shadow:0 0 8px var(--fire2);opacity:0;animation:rise 4s linear infinite}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(-30px,-170px)}}
+
+/* Snörgubben */
+.puppet{position:absolute;top:8px;right:10px;width:74px;z-index:4;pointer-events:none}
+.puppet svg{width:100%;height:auto;overflow:visible}
+@media (min-width:1260px){.puppet{position:fixed;top:70px;right:28px;width:108px}}
+
+/* Hängande skyltar */
+.hang{display:flex;justify-content:center;margin:4.5rem 0 2.2rem}
+.hang .drop{position:relative}
+.hang .swing{position:relative;transform-origin:50% -90px;transform:rotate(var(--sway,0deg))}
+.hang .str{position:absolute;bottom:100%;width:2px;height:84px;background:linear-gradient(to top,#d8cfbf,rgba(216,207,191,0))}
+.hang .str.l{left:22%}.hang .str.r{right:22%}
+.hang h2{position:relative;background:var(--paper);color:var(--ink);font-size:clamp(1.9rem,5.5vw,2.8rem);padding:.45rem 1.6rem .55rem;border-radius:4px;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);clip-path:polygon(0 0,100% 0,100% 72%,94% 100%,0 100%)}
+.hang h2::before,.hang h2::after{content:"";position:absolute;top:8px;width:7px;height:7px;border-radius:50%;background:#b08a3c;box-shadow:inset -1px -1px 0 rgba(0,0,0,.3)}
+.hang h2::before{left:calc(22% - 2px)}.hang h2::after{right:calc(22% - 2px)}
+.js .hang .drop{transform:translateY(-160px);opacity:0}
+.js .hang.in .drop{animation:dangle 1.1s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes dangle{0%{transform:translateY(-160px);opacity:0}25%{opacity:1}100%{transform:none;opacity:1}}
+
+/* Papperspaneler */
+.sheet{background:var(--paper);color:var(--ink);border-radius:5px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:2.5rem 0 0;padding:2rem 1.5rem;text-align:center}
+.stat .ico{width:58px;height:58px;margin:0 auto;border-radius:50%;background:var(--fire);display:grid;place-items:center}
+.stat:nth-child(2) .ico{background:var(--water)}
+.stat:nth-child(3) .ico{background:var(--ink)}
+.stat svg{width:34px;height:34px;stroke:var(--paper);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stat h3{font-size:1.7rem;margin:.7rem 0 .4rem}
+.stat p{margin:0 auto;max-width:28ch;color:var(--ink-soft)}
+
+/* Projektkort */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.75rem}
+.card{position:relative;padding:0 1.25rem 1.5rem;display:flex;flex-direction:column}
+.card .crest{height:58px;margin:0 -1.25rem;position:relative;overflow:hidden;border-radius:5px 5px 0 0}
+.card .crest svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.card .shot{display:block;aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:var(--paper2);border:2px solid var(--ink)}
+.card .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.card .shot:hover img{transform:scale(1.04)}
+.card h3{font-size:2.2rem;text-align:center;margin:1.1rem 0 .2rem}
+.card .meta{text-align:center;color:var(--ink-soft);font-size:1rem}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:auto 0 1.2rem;padding:0;list-style:none}
+.facts li{font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:3px;padding:.15rem .5rem;color:var(--accent)}
+.btn{align-self:center;background:var(--accent);color:var(--paper);text-decoration:none;padding:.6rem 1.7rem;border-radius:3px;font-weight:500;letter-spacing:.03em;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.card.fire{--accent:var(--fire)} .card.water{--accent:var(--water)}
+
+/* About */
+.about{display:grid;grid-template-columns:300px 1fr;gap:2.5rem;align-items:center;margin:5rem 0 2.5rem}
+.halo{position:relative;width:280px;height:280px;margin:0 auto}
+.halo svg{position:absolute;inset:-34px;width:calc(100% + 68px);height:calc(100% + 68px);overflow:visible}
+.photo{position:absolute;inset:30px;border-radius:50%;overflow:hidden;background:var(--night2);border:4px solid var(--ink);box-shadow:0 0 0 3px var(--paper)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.about h2{font-size:2.5rem;margin-bottom:.8rem;color:var(--fire3)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;padding:2rem 1.75rem}
+.info h3{font-size:1.6rem;padding-bottom:.4rem;border-bottom:2px solid var(--ink);margin-bottom:1rem}
+.info ul{margin:0;padding-left:1.1rem}
+.info a{color:var(--water)}
+.todo{opacity:.7;font-style:italic}
+
+/* Rekommendationer */
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:5rem}
+.rec{margin:0;padding:2.2rem 1.5rem 1.5rem;font-size:1.02rem;position:relative}
+.rec::before{content:"\201C";position:absolute;top:-.15em;left:.6rem;font:800 4rem/1 "Shippori Mincho B1",serif;color:var(--fire)}
+.rec:nth-child(2)::before{color:var(--water)}
+.rec cite{display:block;margin-top:1rem;font-style:normal;color:var(--ink-soft)}
+
+footer{position:relative;padding:4.5rem 0 3rem;text-align:center;color:var(--soft)}
+footer .hero-waves{top:0;bottom:auto;height:54px;opacity:.55}
+
+/* ===== Origami-vikning ===== */
+.js .fold{visibility:hidden}
+.fold-stage{position:absolute;inset:0;perspective:1500px;pointer-events:none;visibility:visible}
+.fs{position:absolute;left:0;right:0;transform-style:preserve-3d;transform-origin:50% 0}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ff{overflow:hidden}
+.fb{transform:rotateX(180deg);border-radius:4px}
+.fsh{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,15,10,.55),rgba(20,15,10,.2));opacity:0}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .fold{visibility:visible}
+  .js .hang .drop{transform:none;opacity:1}
+  .flicker,.drift,.ember{animation:none}
+}
+@media (max-width:760px){
+  .stats,.recs{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr}
+  .hero-flames{width:44%;height:96px}
+  .top nav{gap:1rem;padding-right:70px}
+}
+</style>
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+
+<header class="top">
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#recommendations">Recommendations</a>
+    <a href="https://drive.google.com/file/d/1T9EPwI_9VJapQ-sz4_fFQ97PsIJtFPOl/view?usp=sharing">CV</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <img src="images/home-hero.jpg" style="object-position:center 30%" alt="" onerror="this.remove()">
+    <div class="hero-flames" aria-hidden="true" data-paint="flames" data-n="9" data-seed="3"></div>
+    <div class="wrap">
+      <h1>Fredrik Arvidsson<span class="seal" aria-hidden="true">光</span></h1>
+      <p>Lighting Artist &amp; Level Designer</p>
+    </div>
+    <div class="hero-waves" aria-hidden="true" data-paint="waves"></div>
+
+    <!-- Snörgubbe: drar i snöret när du scrollar -->
+    <div class="puppet" aria-hidden="true">
+      <svg viewBox="0 0 120 200">
+        <line x1="60" y1="-900" x2="60" y2="22" stroke="#d8cfbf" stroke-width="1.4"/>
+        <g id="pp-body">
+          <g id="pp-strings" fill="none" stroke="#d8cfbf" stroke-width="1.2"></g>
+          <g id="pp-armL"><polygon points="44,55 50,60 33,98 26,94" fill="#f2e9d8" stroke="#1a2233" stroke-width="1.6" stroke-linejoin="round"/><polygon points="44,55 50,60 30,96" fill="#e2d5bc"/></g>
+          <g id="pp-armR"><polygon points="76,55 70,60 87,98 94,94" fill="#f2e9d8" stroke="#1a2233" stroke-width="1.6" stroke-linejoin="round"/><polygon points="76,55 70,60 90,96" fill="#e2d5bc"/></g>
+          <g id="pp-legL"><polygon points="50,104 57,107 48,150 40,148" fill="#2c66a8" stroke="#1a2233" stroke-width="1.6" stroke-linejoin="round"/><polygon points="50,104 57,107 44,149" fill="#245690"/></g>
+          <g id="pp-legR"><polygon points="70,104 63,107 72,150 80,148" fill="#2c66a8" stroke="#1a2233" stroke-width="1.6" stroke-linejoin="round"/><polygon points="70,104 63,107 76,149" fill="#245690"/></g>
+          <polygon points="60,46 79,54 74,110 46,110 41,54" fill="#d9442a" stroke="#1a2233" stroke-width="1.8" stroke-linejoin="round"/>
+          <polygon points="60,46 79,54 74,110 60,110" fill="#b8361f"/>
+          <polygon points="60,18 73,26 73,40 60,48 47,40 47,26" fill="#f2e9d8" stroke="#1a2233" stroke-width="1.8" stroke-linejoin="round"/>
+          <polygon points="60,18 73,26 73,40 60,48" fill="#e2d5bc"/>
+          <circle cx="55" cy="33" r="1.6" fill="#1a2233"/><circle cx="65" cy="33" r="1.6" fill="#1a2233"/>
+          <path d="M56 39q4 3 8 0" stroke="#1a2233" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <g fill="#c9a24a" stroke="#1a2233" stroke-width=".8"><circle cx="47" cy="58" r="2.6"/><circle cx="73" cy="58" r="2.6"/><circle cx="53.5" cy="106" r="2.6"/><circle cx="66.5" cy="106" r="2.6"/></g>
+        </g>
+        <g id="pp-pull"><line x1="60" y1="128" x2="60" y2="168" stroke="#d8cfbf" stroke-width="1.4"/><circle cx="60" cy="172" r="5" fill="#d9442a" stroke="#1a2233" stroke-width="1.4"/><path d="M57 177l-2 12M60 177v13M63 177l2 12" stroke="#d9442a" stroke-width="1.6" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sheet stats fold" data-back="#e2d5bc">
+      <div class="stat">
+        <div class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 33h14M19 39h10M24 6a13 13 0 0 0-7 24h14A13 13 0 0 0 24 6z"/></svg></div>
+        <h3>Lighting</h3>
+        <p>Guiding the player with color, shadow, fog and silhouettes.</p>
+      </div>
+      <div class="stat">
+        <div class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18"/></svg></div>
+        <h3>Stingray &amp; Unreal</h3>
+        <p>Experience in two engines, from internship to team project.</p>
+      </div>
+      <div class="stat">
+        <div class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h14v8H8zM26 28h14v8H26zM22 16h6a4 4 0 0 1 4 4v8M15 20v8a4 4 0 0 0 4 4h7"/></svg></div>
+        <h3>Scripting</h3>
+        <p>Visual scripting of light events and level design blockouts.</p>
+      </div>
+    </div>
+
+    <div class="hang" id="projects"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Projects</h2></div></div></div>
+    <div class="cards">
+      <article class="sheet card fire fold" data-back="#c23a22">
+        <div class="crest" aria-hidden="true" data-paint="flames" data-n="7" data-seed="11" data-short="1"></div>
+        <a class="shot" href="darktide.html" aria-label="Darktide breakdown"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image22.jpg?v=daaccdf2" alt="Darktide screenshot" onerror="this.remove()"></a>
+        <h3>Darktide</h3>
+        <p class="meta">Internship at Fatshark, 2025</p>
+        <p>4-player co-op horde shooter in the Warhammer 40,000 universe. I owned the lighting for Team Red's releases and worked on an unannounced level design project.</p>
+        <ul class="facts"><li>8 months</li><li>Stingray</li><li>Lighting</li><li>Level design</li></ul>
+        <a class="btn" href="darktide.html">See breakdown</a>
+      </article>
+      <article class="sheet card water fold" data-back="#2c66a8">
+        <div class="crest" aria-hidden="true" data-paint="waves" data-static="1"></div>
+        <a class="shot" href="http://fuse.fredrik-arvidsson.com" aria-label="Fuse project"><img src="https://fuse.fredrik-arvidsson.com/assets/images/image06.jpg?v=49bc0a43" alt="Fuse screenshot" onerror="this.remove()"></a>
+        <h3>Fuse</h3>
+        <p class="meta">Team project, Nov 2024 to May 2025</p>
+        <p>Cozy puzzle platformer where you play origami characters exploring a vast world through puzzles, combat and platforming.</p>
+        <ul class="facts"><li>Unreal Engine</li><li>Lighting</li><li>Level design</li><li>Music &amp; SFX</li></ul>
+        <a class="btn" href="http://fuse.fredrik-arvidsson.com">See project</a>
+      </article>
+    </div>
+
+    <section class="about" id="about">
+      <div class="halo">
+        <div aria-hidden="true" data-paint="halo"></div>
+        <div class="photo"><img src="https://about-me.fredrik-arvidsson.com/assets/images/image01.jpg?v=877e0023" alt="Fredrik Arvidsson" onerror="this.remove()"></div>
+      </div>
+      <div>
+        <h2>Hi, I’m Fredrik</h2>
+        <p>I grew up in Partille, just outside Gothenburg, and have lived in Stockholm since 2017. Games, music and lighting have always been my three big interests. I first studied composition, music production and singing and worked with music for a couple of years, then trained as a lighting designer. Both fields taught me to think about the design process early, and I bring that into games, most recently as an intern at Fatshark on Darktide.</p>
+        <p>One of my favourite memories is my five-year-old nephew asking me to watch him beat Bowser in Super Mario Odyssey, with the whole family cheering him on. It reminds me that games reach the people around the player too, and that is the kind of game I want to help make. I'm now looking for my next role in the games industry.</p>
+      </div>
+    </section>
+
+    <div class="sheet info fold" data-back="#e2d5bc">
+      <div>
+        <h3>Engine &amp; tools</h3>
+        <ul>
+          <li>Stingray</li>
+          <li>Unreal Engine</li>
+          <li class="todo">TODO: add the rest of your tools</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <p>Game Design, Future Games<br>2023 to 2025</p>
+        <p>Lighting Design, STI<br>2020 to 2022</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a href="mailto:fredrik.arvidsson@gmail.com">fredrik.arvidsson@gmail.com</a><br>
+        <a href="https://www.linkedin.com/in/fredrik-arvidsson-160243153/">LinkedIn</a></p>
+      </div>
+    </div>
+
+    <div class="hang" id="recommendations"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Recommendations</h2></div></div></div>
+    <div class="recs">
+      <blockquote class="sheet rec fold" data-back="#c23a22"><span class="todo">TODO: quote from a colleague or supervisor.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec fold" data-back="#2c66a8"><span class="todo">TODO: second quote.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec fold" data-back="#1a2233"><span class="todo">TODO: third quote.</span><cite>Name, title</cite></blockquote>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="hero-waves" aria-hidden="true" data-paint="waves"></div>
+  <div class="wrap">Fredrik Arvidsson</div>
+</footer>
+
+<script>
+(function(){
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Målad grafik (eld och vatten), ritas som SVG ---------- */
+function rng(seed){ var s = seed || 1; return function(){ s = (s*16807) % 2147483647; return (s-1)/2147483646; }; }
+var INK = '#1a2233';
+
+function tongue(cx, bw, th, tx, H){
+  return 'M'+(cx-bw)+','+H+
+    'C'+(cx-bw*.95)+','+(H-th*.45)+' '+(tx-bw*.7)+','+(H-th*.62)+' '+(tx-bw*.12)+','+(H-th*.86)+
+    'Q'+(tx-bw*.02)+','+(H-th*.95)+' '+tx+','+(H-th)+
+    'C'+(tx+bw*.45)+','+(H-th*.7)+' '+(cx+bw*1.05)+','+(H-th*.5)+' '+(cx+bw)+','+H+'Z';
+}
+function flamesSVG(W, H, n, seed, short){
+  var r = rng(seed), t = [];
+  for (var i=0;i<n;i++){
+    var cx = (i+.5)*W/n + (r()-.5)*W/n*.4;
+    var bw = W/n*(.62+r()*.25);
+    var th = H*(short ? .55+r()*.45 : .45+r()*.55);
+    var lean = (r()-.35)*bw*1.1;
+    t.push([cx,bw,th,lean]);
+  }
+  function layer(sb, st, fill, stroke){
+    return t.map(function(q){ return '<path d="'+tongue(q[0], q[1]*sb, q[2]*st, q[0]+q[3]*st, H+2)+'" fill="'+fill+'"'+(stroke?' stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"':'')+'/>'; }).join('');
+  }
+  var body = layer(1,1,'#d9442a',true) + layer(1,1,'#d9442a') + layer(.66,.8,'#f39a2c') + layer(.34,.55,'#ffe3a1');
+  return '<svg class="paint" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" width="100%" height="100%">'+
+    '<g class="flicker">'+body+'</g></svg>';
+}
+
+function wavesRow(W, H, n, top, yb, fill, light, phase){
+  var w = W/n, d = 'M0,'+H+' L0,'+yb, foam = '';
+  for (var i=0;i<n;i++){
+    var x = i*w + phase*w;
+    d += 'C'+(x+.3*w)+','+yb+' '+(x+.42*w)+','+top+' '+(x+.66*w)+','+top+
+         'C'+(x+.84*w)+','+top+' '+(x+.9*w)+','+(top+(yb-top)*.45)+' '+(x+w)+','+yb;
+    var a = top+(yb-top)*.1;
+    foam += '<path d="M'+(x+.34*w)+','+(top+(yb-top)*.55)+' Q'+(x+.5*w)+','+(a-2)+' '+(x+.7*w)+','+(a+1)+
+            ' Q'+(x+.88*w)+','+(a+4)+' '+(x+.82*w)+','+(a+(yb-top)*.42)+' Q'+(x+.76*w)+','+(a+(yb-top)*.6)+' '+(x+.69*w)+','+(a+(yb-top)*.38)+'" fill="none" stroke="#f4f8fb" stroke-width="2.6" stroke-linecap="round"/>'+
+            '<path d="M'+(x+.38*w)+','+(top+(yb-top)*.8)+' Q'+(x+.55*w)+','+(a+(yb-top)*.25)+' '+(x+.74*w)+','+(a+(yb-top)*.3)+'" fill="none" stroke="'+light+'" stroke-width="2" stroke-linecap="round"/>'+
+            '<circle cx="'+(x+.9*w)+'" cy="'+(a+(yb-top)*.2)+'" r="1.8" fill="#f4f8fb"/><circle cx="'+(x+.95*w)+'" cy="'+(a+(yb-top)*.45)+'" r="1.3" fill="#f4f8fb"/>';
+  }
+  d += 'L'+W+','+H+'Z';
+  return '<path d="'+d+'" fill="'+fill+'" stroke="'+INK+'" stroke-width="2.2" stroke-linejoin="round"/>'+foam;
+}
+function wavesSVG(W, H, n, animate){
+  var back = wavesRow(W, H, n, H*.08, H*.55, '#245690', '#79bde8', -.5);
+  var front = wavesRow(W, H, n, H*.32, H*.8, '#2c66a8', '#79bde8', 0);
+  var cls = animate ? 'drift' : '';
+  return '<svg class="paint '+cls+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="'+(animate?'':'width:100%;height:100%')+'">'+back+front+'</svg>';
+}
+
+function haloSVG(){
+  var S = 348, c = S/2, R = 150, out = '', n = 22, r = rng(7);
+  var layers = [['#d9442a',1,1,true],['#d9442a',1,1,false],['#f39a2c',.62,.75,false],['#ffe3a1',.32,.5,false]];
+  var tongues = [];
+  for (var i=0;i<n;i++) tongues.push([i*360/n + (r()-.5)*6, 14+r()*6, 22+r()*20, (r()-.3)*10]);
+  layers.forEach(function(L){
+    tongues.forEach(function(q, i){
+      var water = i % 2 === 1;
+      var fill = water ? (L[0]==='#d9442a' ? '#2c66a8' : L[0]==='#f39a2c' ? '#79bde8' : '#f4f8fb') : L[0];
+      out += '<path transform="rotate('+q[0]+' '+c+' '+c+') translate('+(c)+' '+(c-R)+')" d="'+tongue(0, q[1]*L[1], q[2]*L[2]*(water?.85:1), q[3]*L[2], 22)+'" fill="'+fill+'"'+
+        (L[3]?' stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"':'')+'/>';
+    });
+  });
+  return '<svg viewBox="0 0 '+S+' '+S+'"><g class="flicker b" style="transform-origin:50% 50%">'+out+'</g></svg>';
+}
+
+document.querySelectorAll('[data-paint]').forEach(function(el){
+  var k = el.getAttribute('data-paint');
+  if (k === 'flames') el.innerHTML = flamesSVG(400, 120, +el.dataset.n||8, +el.dataset.seed||1, el.dataset.short);
+  if (k === 'waves')  el.innerHTML = el.dataset.static ? wavesSVG(400, 58, 4, false) : wavesSVG(1600, 78, 14, true);
+  if (k === 'halo')   el.innerHTML = haloSVG();
+});
+// glöd som stiger ur heron
+if (!reduce){
+  var hf = document.querySelector('.hero-flames');
+  for (var e=0;e<7;e++){ var s=document.createElement('span'); s.className='ember';
+    s.style.left=(15+Math.random()*75)+'%'; s.style.animationDelay=(-Math.random()*4)+'s'; s.style.animationDuration=(3+Math.random()*2.5)+'s'; hf.appendChild(s); }
+}
+
+/* ---------- Origami: varje papper viks ut i remsor ---------- */
+function unfold(el, delay){
+  var W = el.offsetWidth, H = el.offsetHeight;
+  var n = Math.max(2, Math.min(4, Math.round(H/150)));
+  var h = H/n, back = el.getAttribute('data-back') || '#e2d5bc';
+  if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+  var stage = document.createElement('div'); stage.className = 'fold-stage'; stage.setAttribute('aria-hidden','true');
+  var slices = [];
+  for (var k=0;k<n;k++){
+    var fs = document.createElement('div'); fs.className='fs';
+    fs.style.top = (k*h)+'px'; fs.style.height = (h+(k<n-1?.6:0))+'px';
+    var ff = document.createElement('div'); ff.className='ff';
+    var cl = el.cloneNode(true); cl.classList.remove('fold'); cl.removeAttribute('id');
+    cl.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});
+    cl.style.cssText += ';position:absolute;left:0;top:'+(-k*h)+'px;width:'+W+'px;height:'+H+'px;margin:0;visibility:visible;box-shadow:none';
+    ff.appendChild(cl);
+    var sh = document.createElement('div'); sh.className='fsh'; ff.appendChild(sh);
+    var fb = document.createElement('div'); fb.className='fb';
+    fb.style.background = 'linear-gradient(to bottom, rgba(0,0,0,.18), rgba(255,255,255,.08) 45%, rgba(0,0,0,.12)),'+back;
+    fs.appendChild(ff); fs.appendChild(fb); stage.appendChild(fs);
+    if (k>0){ fs.style.visibility='hidden'; }
+    slices.push({fs:fs, sh:sh});
+  }
+  el.appendChild(stage);
+
+  var ease = 'cubic-bezier(.25,.8,.3,1.12)';
+  setTimeout(function(){
+    slices[0].fs.animate([{transform:'translateY(24px) scale(.82)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'ease-out',fill:'both'});
+    var i = 1;
+    function next(){
+      if (i >= n) return;
+      var s = slices[i]; s.fs.style.visibility='visible';
+      var dur = 520;
+      s.fs.animate([{transform:'rotateX(-180deg)'},{transform:'rotateX(0deg)'}],{duration:dur,easing:ease,fill:'both'});
+      var a = s.sh.animate([{opacity:.85},{opacity:0}],{duration:dur,easing:'ease-in',fill:'both'});
+      i++;
+      setTimeout(next, dur*.72);
+      if (i >= n) a.onfinish = function(){ el.style.visibility='visible'; stage.remove(); };
+    }
+    // första flappen syns redan hopvikt ovanpå
+    slices[1].fs.style.visibility='visible';
+    slices[1].fs.style.transform='rotateX(-180deg)';
+    setTimeout(next, 260);
+  }, delay);
+}
+
+var folds = document.querySelectorAll('.fold');
+var hangs = document.querySelectorAll('.hang');
+if (reduce || !('IntersectionObserver' in window) || !Element.prototype.animate){
+  folds.forEach(function(f){ f.style.visibility='visible'; });
+  hangs.forEach(function(x){ x.classList.add('in'); });
+} else {
+  var batch = 0, batchT;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      if (en.target.classList.contains('hang')){ en.target.classList.add('in'); return; }
+      unfold(en.target, batch*180); batch++;
+      clearTimeout(batchT); batchT = setTimeout(function(){ batch = 0; }, 60);
+    });
+  }, {threshold:.18, rootMargin:'0px 0px -6% 0px'});
+  folds.forEach(function(f){ io.observe(f); });
+  hangs.forEach(function(x){ io.observe(x); });
+}
+
+/* ---------- Snören: gubben och skyltarna reagerar på scrollfart ---------- */
+if (reduce) return;
+var q = function(id){ return document.getElementById(id); };
+var armL=q('pp-armL'), armR=q('pp-armR'), legL=q('pp-legL'), legR=q('pp-legR'), pull=q('pp-pull'), strs=q('pp-strings'), body=q('pp-body');
+var swings = document.querySelectorAll('.hang .swing');
+var lastY = scrollY, lastT = performance.now(), vel = 0;
+var p = 0, pv = 0, sw = 0, swv = 0;
+function rot(x, y, cx, cy, deg){ var a = deg*Math.PI/180, dx=x-cx, dy=y-cy; return [cx+dx*Math.cos(a)-dy*Math.sin(a), cy+dx*Math.sin(a)+dy*Math.cos(a)]; }
+function frame(t){
+  var dt = Math.min(.05, (t-lastT)/1000) || .016; lastT = t;
+  var y = scrollY, v = (y-lastY)/dt; lastY = y;
+  vel += (v - vel) * .18;
+  // gubben: snöret dras proportionellt mot farten, fjädrar tillbaka
+  var target = Math.min(1, Math.abs(vel)/1400);
+  pv += ((target - p)*140 - pv*9) * dt; p += pv*dt;
+  var pp = Math.max(-.15, Math.min(1.05, p));
+  var aA = pp*100, aL = pp*42;
+  armL.setAttribute('transform','rotate('+aA+' 47 58)');
+  armR.setAttribute('transform','rotate('+(-aA)+' 73 58)');
+  legL.setAttribute('transform','rotate('+aL+' 53.5 106)');
+  legR.setAttribute('transform','rotate('+(-aL)+' 66.5 106)');
+  pull.setAttribute('transform','translate(0 '+(pp*16)+')');
+  body.setAttribute('transform','translate(0 '+(pp*3)+')');
+  // trådar från lemmarnas inre flikar till dragsnöret
+  var j = [60, 128 + pp*16 - pp*3];
+  var tabs = [rot(50,60,47,58,aA), rot(70,60,73,58,-aA), rot(56,108,53.5,106,aL), rot(64,108,66.5,106,-aL)];
+  strs.innerHTML = tabs.map(function(o){ return '<path d="M'+o[0]+','+o[1]+' L'+j[0]+','+j[1]+'"/>'; }).join('');
+  // skyltarna gungar
+  var st = Math.max(-9, Math.min(9, -vel/160));
+  swv += ((st - sw)*60 - swv*4) * dt; sw += swv*dt;
+  for (var i=0;i<swings.length;i++) swings[i].style.setProperty('--sway', (sw*(i%2?1.15:1)).toFixed(2)+'deg');
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
