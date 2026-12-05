@@ -149,11 +149,11 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
   .about{grid-template-columns:1fr}
   .others{grid-template-columns:1fr}
 }
-/* Papperstextur: images/paper.jpg i gråskala, läggs ovanpå bakgrundsfärgen. Ändra styrkan med --paper (0 = av) */
+/* Papperstextur: images/paper.jpg i två lager med olika storlek, så att mönstret inte upprepas synligt. Ändra styrkan med --paper (0 = av) */
 :root{--paper:1}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:url("images/paper.jpg") 0 0/1000px 1000px repeat;
-  mix-blend-mode:overlay;opacity:calc(.5 * var(--paper))}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:overlay}
+body::before{background:url("images/paper.jpg") 0 0/1000px 1000px repeat;opacity:calc(.32 * var(--paper))}
+body::after{background:url("images/paper.jpg") 437px 611px/1370px 1370px repeat;opacity:calc(.28 * var(--paper))}
 </style>
 <script>document.documentElement.className+=" js"</script>
 </head>
