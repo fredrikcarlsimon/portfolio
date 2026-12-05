@@ -200,7 +200,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
       </div>
     </section>
 
-    <div class="sheet info fold" data-fold="gate">
+    <div class="sheet info fold" data-fold="fold-h">
       <div>
         <h3>Engine &amp; tools</h3>
         <ul>
@@ -221,7 +221,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
       </div>
     </div>
 
-    <div class="hang" id="recommendations"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Recommendation</h2></div></div></div>
+    <div class="hang" id="recommendations" data-drop-at=".2"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Recommendation</h2></div></div></div>
     <div class="recs">
       <blockquote class="sheet rec">
         <p>During his time at the studio, he showed a genuine interest and a strong engagement with the work. He approached his given tasks with curiosity, was very keen to learn, and regularly sought feedback on his work and artistic decisions.</p>
@@ -380,7 +380,7 @@ function build(F){
     flap([V(W,cy),V(W,H),V(cx,H)],  [W*.75,H*.75], [-W/2, H/2], 180, .1, .66);
     flap([V(cx,0),V(W,0),V(W,cy)],  [W*.75,H/4],   [ W/2, H/2], 180, .36, .94);
     flap([V(cx,H),V(0,H),V(0,cy)],  [W/4,H*.75],   [-W/2,-H/2], 180, .36, .94);
-  } else if (kind === 'book' || kind === 'book-h'){
+  } else if (kind === 'book' || kind === 'book-h' || kind === 'fold-h'){
     // ett papper vikt på mitten: höger halva lagd över den vänstra (book), eller nedre över övre (book-h)
     F.book = true;
     if (kind === 'book'){
@@ -512,7 +512,7 @@ function frame(t){
       : (kind === 'book' || kind === 'book-h')
         // börjar när hela kortet är i bild med lite bakgrund under, rekommendationerna lite förskjutna
         ? bookProgress(r, vh, f.stagger || 0)
-        : kind === 'gate' ? topProgress(r, vh, .7, .97)  // Engine & tools: börjar så fort panelen kommer in i bild
+        : (kind === 'gate' || kind === 'fold-h') ? topProgress(r, vh, .7, .97)  // Engine & tools: börjar så fort panelen kommer in i bild
         : topProgress(r, vh, .38);
     if (f.p < 0) f.p = target;
     f.p += (target - f.p) * Math.min(1, dt*7);
@@ -522,17 +522,24 @@ function frame(t){
 
   hangs.forEach(function(h){
     var r = h.el.getBoundingClientRect();
-    var hidden = h.prev ? -(r.top - h.prev.getBoundingClientRect().bottom + h.drop.offsetHeight + 8) : -160;
+    // gömd bakom panelen ovanför; är den hopvikt räknas bara den övre halvan som syns
+    var pr = h.prev ? h.prev.getBoundingClientRect() : null;
+    var prevVisBottom = pr ? (h.prevF && h.prevF.state !== 'open' ? pr.top + pr.height/2 : pr.bottom) : 0;
+    var hidden = pr ? -(r.top - prevVisBottom + h.drop.offsetHeight + 8) : -160;
     var prevOpen = !h.prevF || h.prevF.state === 'open';
     // lägen räknade i scrollpixlar; skyltar högt upp på sidan kräver ändå en bit scroll
     var A = r.top + scrollY;
-    var downAt = Math.max(A - vh*.97, 140), upAt = Math.max(A - vh*1.02, 60);
+    var at = parseFloat(h.el.getAttribute('data-drop-at') || '.97');
+    var maxS = document.documentElement.scrollHeight - vh;
+    var downAt = Math.min(Math.max(A - vh*at, 140), maxS - 90);
+    var upAt = Math.min(Math.max(A - vh*(at + .05), 60), downAt - 80);
     if (!h.down && scrollY > downAt) h.down = true;            // ner så fort skylten kommer in i bild
     else if (h.down && scrollY < upAt) h.down = false;         // upp
     var target = h.down ? 0 : hidden;
     if (h.y === null) h.y = target;
     h.v += ((target - h.y)*170 - h.v*17) * dt; h.y += h.v*dt;
     h.drop.style.transform = 'translateY('+h.y.toFixed(1)+'px)';
+    h.drop.style.visibility = (!h.down && Math.abs(h.y - hidden) < 2) ? 'hidden' : '';   // helt gömd i viloläge
   });
   var st = Math.max(-2.5, Math.min(2.5, -vel/500));
   swv += ((st - sw)*40 - swv*8) * dt; sw += swv*dt;
