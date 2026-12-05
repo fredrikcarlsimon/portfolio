@@ -168,7 +168,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
     <div class="hang" id="projects"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Projects</h2></div></div></div>
     <div class="cards">
-      <article class="sheet card fire fold" data-fold="cascade">
+      <article class="sheet card fire fold" data-fold="book">
         <a class="shot" href="darktide.html" aria-label="Darktide breakdown"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image22.jpg?v=daaccdf2" alt="Darktide screenshot" onerror="this.remove()"></a>
         <div class="body">
         <h3>Darktide</h3>
@@ -178,7 +178,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
         <a class="btn" href="darktide.html">See breakdown</a>
         </div>
       </article>
-      <article class="sheet card water fold" data-fold="cascade">
+      <article class="sheet card water fold" data-fold="book">
         <a class="shot" href="http://fuse.fredrik-arvidsson.com" aria-label="Fuse project"><img src="https://fuse.fredrik-arvidsson.com/assets/images/image06.jpg?v=49bc0a43" alt="Fuse screenshot" onerror="this.remove()"></a>
         <div class="body">
         <h3>Fuse</h3>
@@ -222,9 +222,9 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
     <div class="hang" id="recommendations"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Recommendations</h2></div></div></div>
     <div class="recs">
-      <blockquote class="sheet rec fold" data-fold="diagonal"><span class="todo">TODO: quote from a colleague or supervisor.</span><cite>Name, title</cite></blockquote>
-      <blockquote class="sheet rec fold" data-fold="diagonal"><span class="todo">TODO: second quote.</span><cite>Name, title</cite></blockquote>
-      <blockquote class="sheet rec fold" data-fold="diagonal"><span class="todo">TODO: third quote.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec fold" data-fold="book-h"><span class="todo">TODO: quote from a colleague or supervisor.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec fold" data-fold="book-h"><span class="todo">TODO: second quote.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec fold" data-fold="book-h"><span class="todo">TODO: third quote.</span><cite>Name, title</cite></blockquote>
     </div>
   </div>
 </main>
@@ -265,6 +265,12 @@ function rpath(v, rc, rs){
   return 'path("'+d+'Z")';
 }
 
+// mitten av mellanrummen mellan tre kolumner (null om de ligger staplade, t.ex. på mobil)
+function gateCols(el){
+  var k = [].slice.call(el.children).filter(function(c){ return !c.classList.contains('fold-stage'); });
+  if (k.length !== 3 || Math.abs(k[0].offsetTop - k[1].offsetTop) > 4) return [];
+  return [(k[0].offsetLeft + k[0].offsetWidth + k[1].offsetLeft)/2, (k[1].offsetLeft + k[1].offsetWidth + k[2].offsetLeft)/2];
+}
 function build(F){
   var el = F.el, W = el.offsetWidth, H = el.offsetHeight, kind = el.getAttribute('data-fold') || 'accordion';
   if (F.stage) F.stage.remove();
@@ -371,10 +377,22 @@ function build(F){
     flap([V(W,cy),V(W,H),V(cx,H)],  [W*.75,H*.75], [-W/2, H/2], 180, .1, .66);
     flap([V(cx,0),V(W,0),V(W,cy)],  [W*.75,H/4],   [ W/2, H/2], 180, .36, .94);
     flap([V(cx,H),V(0,H),V(0,cy)],  [W/4,H*.75],   [-W/2,-H/2], 180, .36, .94);
-  } else if (kind === 'gate'){
-    base([V(W/4,0),V(W*.75,0),V(W*.75,H),V(W/4,H)]);
-    flap([V(0,0),V(W/4,0),V(W/4,H),V(0,H)],     [W/4,H/2],   [0,1],  180, .1, .94);
-    flap([V(W*.75,0),V(W,0),V(W,H),V(W*.75,H)], [W*.75,H/2], [0,1], -180, .1, .94);
+  } else if (kind === 'book' || kind === 'book-h'){
+    // ett papper vikt på mitten: höger halva lagd över den vänstra (book), eller nedre över övre (book-h)
+    F.book = true;
+    if (kind === 'book'){
+      base([V(0,0),V(W/2,0),V(W/2,H),V(0,H)]);
+      flap([V(W/2,0),V(W,0),V(W,H),V(W/2,H)], [W/2,H/2], [0,1], -180, .04, .96);
+    } else {
+      base([V(0,0),V(W,0),V(W,H/2),V(0,H/2)]);
+      flap([V(0,H/2),V(W,H/2),V(W,H),V(0,H)], [W/2,H/2], [1,0], 180, .04, .96);
+    }
+  } else if (kind === 'gate' && gateCols(el).length === 2){
+    // gångjärnen ligger i mellanrummen mellan kolumnerna; vänster sida öppnas lite före den högra
+    var g = gateCols(el), x1 = g[0], x2 = g[1];
+    base([V(x1,0),V(x2,0),V(x2,H),V(x1,H)]);
+    flap([V(0,0),V(x1,0),V(x1,H),V(0,H)], [x1,H/2], [0,1],  180, .08, .72);
+    flap([V(x2,0),V(W,0),V(W,H),V(x2,H)], [x2,H/2], [0,1], -180, .28, .96);
   } else {
     var n = Math.max(2, Math.min(3, Math.round(H/220))), h = H/n;
     base([V(0,0),V(W,0),V(W,h),V(0,h)]);
@@ -396,14 +414,14 @@ function apply(F, p){
   if (!F.stage || F.dirty) build(F);
   if (F.state !== 'folding'){ F.stage.style.display=''; F.el.style.visibility='hidden'; F.state='folding'; }
   if (F.cascade){ applyCascade(F, p*F.H); return; }
-  var e = ease(clamp(p/.1));
+  var e = F.book ? 1 : ease(clamp(p/.1));
   F.stage.style.opacity = e.toFixed(3);
-  F.stage.style.transform = 'translateY('+((1-e)*26).toFixed(1)+'px) scale('+(.93+.07*e).toFixed(4)+')';
+  F.stage.style.transform = F.book ? 'none' : 'translateY('+((1-e)*26).toFixed(1)+'px) scale('+(.93+.07*e).toFixed(4)+')';
   var sb = ease(clamp((p-.1)/.84));
   if (Math.abs(sb - F.lastBase) > .002){
     F.lastBase = sb;
     F.base.style.clipPath = rpath(F.baseV, R, R*(1-sb));
-    F.blank.style.opacity = (1 - ease(clamp((p-.2)/.6))).toFixed(3);
+    F.blank.style.opacity = F.book ? '0' : (1 - ease(clamp((p-.2)/.6))).toFixed(3);
   }
   F.flaps.forEach(function(f){
     var t = clamp((p-f.a)/(f.b-f.a)); if (t === f.last) return; f.last = t;
@@ -448,7 +466,19 @@ function applyCascade(F, ext){
   });
 }
 
-var F = folds.map(function(el){ return {el:el, p:-1, shown:-1}; });
+// för kort långt ner på sidan krymps sträckan så att de hinner vikas ut helt innan sidan tar slut
+function bookProgress(r, vh, st){
+  var startB = vh*.93, endB = startB - vh*.24*(1+st);
+  var bMax = r.bottom - (document.documentElement.scrollHeight - vh - scrollY);
+  endB = Math.max(endB, bMax + 2);
+  if (endB >= startB - 1) endB = startB - 1;
+  return clamp(clamp((startB - r.bottom)/(startB - endB))*(1+st) - st);
+}
+var F = folds.map(function(el){
+  var sib = el.parentNode ? [].slice.call(el.parentNode.children).filter(function(c){ return c.getAttribute('data-fold') === 'book-h'; }) : [];
+  var st = el.getAttribute('data-fold') === 'book-h' && sib.length > 1 && sib[0].offsetTop === sib[1].offsetTop ? sib.indexOf(el)*.18 : 0;
+  return {el:el, p:-1, shown:-1, stagger:st};
+});
 if ('ResizeObserver' in window){
   var ro = new ResizeObserver(function(list){
     list.forEach(function(en){ F.forEach(function(f){ if (f.el === en.target && f.W && (Math.abs(f.W-f.el.offsetWidth)>1 || Math.abs(f.H-f.el.offsetHeight)>1)) f.dirty = true; }); });
@@ -470,9 +500,12 @@ function frame(t){
 
   F.forEach(function(f){
     var r = f.el.getBoundingClientRect();
-    var target = f.el.getAttribute('data-fold') === 'cascade'
-      ? clamp((vh*.86 - r.top) / f.el.offsetHeight)          // nederkanten följer 86 % av skärmen
-      : clamp((vh*.9 - r.top) / (vh*.38));
+    var kind = f.el.getAttribute('data-fold');
+    var target = kind === 'cascade' ? clamp((vh*.86 - r.top) / f.el.offsetHeight)
+      : (kind === 'book' || kind === 'book-h')
+        // börjar när hela kortet är i bild med lite bakgrund under, rekommendationerna lite förskjutna
+        ? bookProgress(r, vh, f.stagger || 0)
+        : clamp((vh*.9 - r.top) / (vh*.38));
     if (f.p < 0) f.p = target;
     f.p += (target - f.p) * Math.min(1, dt*7);
     if (Math.abs(target - f.p) < .002) f.p = target;
