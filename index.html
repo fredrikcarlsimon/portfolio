@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fredrik Arvidsson | Lighting Artist & Level Designer</title>
 <meta name="description" content="Portfolio of Fredrik Arvidsson, lighting artist and level designer.">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -309,32 +312,31 @@ body::after{background:url("images/paper.jpg") 437px 611px/1370px 1370px repeat;
 })();
 
 /* Spela YouTube-klipp när musen hålls över en projektbild.
-   Spelaren laddas i förväg när kortet syns, buffrar från startpunkten och pausas,
-   så att den startar direkt vid hovring. Fungerar på Netlify, inte när filen öppnas lokalt. */
+   Spelaren laddas direkt med sidan, startar ljudlöst vid startpunkten och pausas så fort den faktiskt spelar,
+   så att den är buffrad och startar direkt vid hovring. Fungerar på Netlify, inte när filen öppnas lokalt. */
 (function(){
   if(location.protocol==='file:'||!window.matchMedia('(hover:hover)').matches) return;
-  function cmd(f,func,args){ try{ f.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:args||[]}),'*'); }catch(e){} }
+  var players=[];
+  function cmd(p,func,args){ try{ p.f.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:args||[]}),'*'); }catch(e){} }
+  window.addEventListener('message',function(e){
+    if(!/^https:\/\/(www\.)?youtube(-nocookie)?\.com$/.test(e.origin)) return;
+    var d; try{ d=typeof e.data==='string'?JSON.parse(e.data):e.data; }catch(x){ return; }
+    var p=players.filter(function(p){ return p.f.contentWindow===e.source; })[0]; if(!p||!d) return;
+    if(d.event==='onReady'){ cmd(p,'mute'); cmd(p,'playVideo'); }
+    var st=d.info&&d.info.playerState;
+    if(st===1&&!p.ready){ p.ready=true; if(p.a.matches(':hover')) p.f.classList.add('on'); else { cmd(p,'pauseVideo'); cmd(p,'seekTo',[p.st,true]); } }
+  });
   document.querySelectorAll('.shot[data-yt]').forEach(function(a){
-    var f=null, ready=false, st=+(a.dataset.start||0);
-    function load(){
-      if(f) return;
-      f=document.createElement('iframe'); f.className='hovervid'; f.title='Video preview'; f.tabIndex=-1;
-      f.allow='autoplay; encrypted-media'; f.referrerPolicy='strict-origin-when-cross-origin';
-      f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?enablejsapi=1&autoplay=1&mute=1&start='+st+'&controls=0&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&origin='+encodeURIComponent(location.origin);
-      f.addEventListener('load',function(){
-        // låt den buffra en stund, pausa sedan vid startpunkten
-        setTimeout(function(){ cmd(f,'pauseVideo'); cmd(f,'seekTo',[st,true]); ready=true; if(a.matches(':hover')) play(); },2500);
-      });
-      a.appendChild(f);
-    }
-    function play(){ if(!f) return load(); if(!ready) return; cmd(f,'playVideo'); f.classList.add('on'); }
-    function stop(){ if(!f||!ready) return; f.classList.remove('on'); cmd(f,'pauseVideo'); cmd(f,'seekTo',[st,true]); }
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ load(); io.disconnect(); } },{rootMargin:'300px'});
-      io.observe(a);
-    } else load();
-    a.addEventListener('mouseenter',play);
-    a.addEventListener('mouseleave',stop);
+    var p={a:a,ready:false,st:+(a.dataset.start||0)};
+    var f=p.f=document.createElement('iframe'); f.className='hovervid'; f.title='Video preview'; f.tabIndex=-1;
+    f.allow='autoplay; encrypted-media'; f.referrerPolicy='strict-origin-when-cross-origin';
+    f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?enablejsapi=1&autoplay=1&mute=1&start='+p.st+'&controls=0&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&origin='+encodeURIComponent(location.origin);
+    f.addEventListener('load',function(){ try{ f.contentWindow.postMessage(JSON.stringify({event:'listening',id:players.indexOf(p),channel:'widget'}),'*'); }catch(e){} });
+    players.push(p); a.appendChild(f);
+    // reserv om spelaren inte svarar
+    setTimeout(function(){ if(!p.ready){ p.ready=true; if(!a.matches(':hover')){ cmd(p,'pauseVideo'); cmd(p,'seekTo',[p.st,true]); } } },6000);
+    a.addEventListener('mouseenter',function(){ if(p.ready){ cmd(p,'playVideo'); f.classList.add('on'); } });
+    a.addEventListener('mouseleave',function(){ f.classList.remove('on'); if(p.ready){ cmd(p,'pauseVideo'); cmd(p,'seekTo',[p.st,true]); } });
   });
 })();
 </script>
