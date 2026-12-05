@@ -168,7 +168,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
     <div class="hang" id="projects"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Projects</h2></div></div></div>
     <div class="cards">
-      <article class="sheet card fire fold" data-fold="diagonal">
+      <article class="sheet card fire fold" data-fold="cascade">
         <a class="shot" href="darktide.html" aria-label="Darktide breakdown"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image22.jpg?v=daaccdf2" alt="Darktide screenshot" onerror="this.remove()"></a>
         <div class="body">
         <h3>Darktide</h3>
@@ -178,7 +178,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
         <a class="btn" href="darktide.html">See breakdown</a>
         </div>
       </article>
-      <article class="sheet card water fold" data-fold="diagonal">
+      <article class="sheet card water fold" data-fold="cascade">
         <a class="shot" href="http://fuse.fredrik-arvidsson.com" aria-label="Fuse project"><img src="https://fuse.fredrik-arvidsson.com/assets/images/image06.jpg?v=49bc0a43" alt="Fuse screenshot" onerror="this.remove()"></a>
         <div class="body">
         <h3>Fuse</h3>
@@ -311,6 +311,59 @@ function build(F){
     F.flaps.push({el:c, fr:fr, bk:bk, sh:sh, v:vg, axis:axis, start:start, a:a, b:b, hide:hideBefore, last:-1, back:null});
   }
 
+  if (kind === 'cascade'){
+    // Viks ut uppifrån och ner i band, vartannat rakt och vartannat diagonalt (X-vikning).
+    // Senare delar ligger vikta bakom de tidigare och svänger ner i takt med scrollen.
+    var nb = Math.max(3, Math.min(6, Math.round(H/170))), bh = H/nb, ys = [];
+    for (var i=0;i<=nb;i++) ys.push(i*bh);
+    F.bandT = [];                       // första bitens framsteg per band (styr hörnrundningen)
+    F.cascade = true; F.pieces = [];
+    var edgeR = function(x, y){         // radie för en punkt på kortets kant
+      var onSide = x < 1 || x > W-1;
+      if (!onSide) return function(){ return 0; };
+      if (y < 1 || y > H-1) return function(){ return R; };
+      var j = Math.round(y/bh);
+      return function(){ return R*(1 - (F.bandT[j] || 0)); };
+    };
+    var piece = function(pts, hinge, s0, s1, band, first){
+      var v = pts.map(function(q){ return [q[0], q[1], edgeR(q[0], q[1])]; });
+      var f = {v:v, s0:s0, s1:s1, band:band, first:first, last:-1};
+      if (hinge){
+        var u = [hinge[1][0]-hinge[0][0], hinge[1][1]-hinge[0][1]];
+        var gx = pts.reduce(function(t,q){return t+q[0]},0)/pts.length, gy = pts.reduce(function(t,q){return t+q[1]},0)/pts.length;
+        var cr = u[0]*(gy-hinge[0][1]) - u[1]*(gx-hinge[0][0]);
+        f.axis = u; f.sign = cr > 0 ? -1 : 1;     // välj riktningen där biten svänger bort från betraktaren
+        f.origin = hinge[0];
+      }
+      F.pieces.push(f); return f;
+    };
+    piece([[0,0],[W,0],[W,ys[1]],[0,ys[1]]], null, 0, ys[1]*.6, 0, true);
+    for (var k=1;k<nb;k++){
+      var y0 = ys[k], y1 = ys[k+1], h = y1-y0;
+      if (k % 2 === 1){
+        piece([[0,y0],[W,y0],[W,y1],[0,y1]], [[0,y0],[W,y0]], y0, y1, k, true);
+      } else {
+        var C = [W/2, y0 + h*.5];
+        piece([[0,y0],[W,y0],C], [[0,y0],[W,y0]],                y0,          y0+h*.45, k, true);
+        piece([[0,y0],C,[0,y1]], [[0,y0],C],                     y0+h*.3,     y0+h*.8,  k, false);
+        piece([[W,y0],[W,y1],C], [[W,y0],C],                     y0+h*.3,     y0+h*.8,  k, false);
+        piece([[0,y1],C,[W,y1]], [[0,y1],C],                     y0+h*.65,    y1,       k, false);
+      }
+    }
+    // senare bitar först i DOM så att de ligger bakom de tidigare
+    for (var q=F.pieces.length-1;q>=0;q--){
+      var pc = F.pieces[q];
+      var face = document.createElement('div'); face.className='fface'; face.appendChild(clone());
+      var shd = document.createElement('div'); shd.className='fshade'; face.appendChild(shd);
+      pc.face = face; pc.sh = shd;
+      if (pc.axis){
+        var wrap = document.createElement('div'); wrap.className='fflap';
+        wrap.style.transformOrigin = pc.origin[0]+'px '+pc.origin[1]+'px';
+        wrap.appendChild(face); stage.appendChild(wrap); pc.el = wrap; wrap.style.visibility='hidden';
+      } else { stage.appendChild(face); pc.el = face; }
+    }
+    el.appendChild(stage); F.dirty = false; return;
+  }
   if (kind === 'diagonal'){
     var cx=W/2, cy=H/2;
     base([V(cx,0),V(W,cy),V(cx,H),V(0,cy)]);
@@ -342,6 +395,7 @@ function apply(F, p){
   }
   if (!F.stage || F.dirty) build(F);
   if (F.state !== 'folding'){ F.stage.style.display=''; F.el.style.visibility='hidden'; F.state='folding'; }
+  if (F.cascade){ applyCascade(F, p*F.H); return; }
   var e = ease(clamp(p/.1));
   F.stage.style.opacity = e.toFixed(3);
   F.stage.style.transform = 'translateY('+((1-e)*26).toFixed(1)+'px) scale('+(.93+.07*e).toFixed(4)+')';
@@ -361,6 +415,36 @@ function apply(F, p){
       f.sh.style.opacity = (.3*Math.pow(1-s, 1.4)).toFixed(3);
     }
     if (f.hide) f.el.style.visibility = t > 0 ? 'visible' : 'hidden';
+  });
+}
+
+function applyCascade(F, ext){
+  var e0 = ease(clamp(ext/(F.H/ (F.pieces.length ? 6 : 1))));
+  F.stage.style.opacity = e0.toFixed(3);
+  F.stage.style.transform = 'translateY('+((1-e0)*18).toFixed(1)+'px)';
+  F.pieces.forEach(function(pc){
+    var t = pc.axis ? clamp((ext - pc.s0)/(pc.s1 - pc.s0)) : 1;
+    pc.t = t;
+    if (pc.first) F.bandT[pc.band] = pc.axis ? t : 1;
+  });
+  F.pieces.forEach(function(pc){
+    var r = pc.v.map(function(q){ return q[2](); }).join(',') + '|' + pc.t;
+    if (r === pc.last) return; pc.last = r;
+    var d = '', n = pc.v.length;
+    for (var i=0;i<n;i++){
+      var P = pc.v[(i+n-1)%n], V0 = pc.v[i], N = pc.v[(i+1)%n], rr = V0[2]();
+      var lp = Math.hypot(P[0]-V0[0], P[1]-V0[1]) || 1, ln = Math.hypot(N[0]-V0[0], N[1]-V0[1]) || 1;
+      var a = Math.min(rr/lp, .45), b = Math.min(rr/ln, .45);
+      d += (i?'L':'M') + (V0[0]+(P[0]-V0[0])*a).toFixed(1)+' '+(V0[1]+(P[1]-V0[1])*a).toFixed(1) + 'Q'+V0[0].toFixed(1)+' '+V0[1].toFixed(1)+' '+(V0[0]+(N[0]-V0[0])*b).toFixed(1)+' '+(V0[1]+(N[1]-V0[1])*b).toFixed(1);
+    }
+    pc.face.style.clipPath = 'path("'+d+'Z")';
+    if (pc.axis){
+      var sv = ease(pc.t), ang = pc.sign*180*(1-sv);
+      pc.el.style.visibility = pc.t > 0 ? 'visible' : 'hidden';
+      pc.el.style.transform = 'rotate3d('+pc.axis[0]+','+pc.axis[1]+',0,'+ang.toFixed(2)+'deg)';
+      pc.face.style.display = Math.abs(ang) < 90 ? '' : 'none';
+      pc.sh.style.opacity = (.42*Math.pow(1-sv, 1.3)).toFixed(3);
+    }
   });
 }
 
@@ -386,7 +470,9 @@ function frame(t){
 
   F.forEach(function(f){
     var r = f.el.getBoundingClientRect();
-    var target = clamp((vh*.9 - r.top) / (vh*.38));
+    var target = f.el.getAttribute('data-fold') === 'cascade'
+      ? clamp((vh*.86 - r.top) / f.el.offsetHeight)          // nederkanten följer 86 % av skärmen
+      : clamp((vh*.9 - r.top) / (vh*.38));
     if (f.p < 0) f.p = target;
     f.p += (target - f.p) * Math.min(1, dt*7);
     if (Math.abs(target - f.p) < .002) f.p = target;
