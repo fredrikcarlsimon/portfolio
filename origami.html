@@ -315,8 +315,13 @@ function build(F){
     c.appendChild(fr); c.appendChild(bk); stage.appendChild(c);
     // framsidan växer en knapp pixel inåt mot bassidan så vikkanten aldrig syns som en tunn linje
     var gx = v.reduce(function(s,p){return s+p[0]},0)/v.length, gy = v.reduce(function(s,p){return s+p[1]},0)/v.length;
-    var vg = v.map(function(p){ var dx=p[0]-gx, dy=p[1]-gy, l=Math.hypot(dx,dy)||1;
-      return [Math.max(0,Math.min(W,p[0]+dx/l*1.2)), Math.max(0,Math.min(H,p[1]+dy/l*1.2)), p[2]]; });
+    var al = Math.hypot(axis[0], axis[1]) || 1, nx = -axis[1]/al, ny = axis[0]/al;
+    if ((gx-hinge[0])*nx + (gy-hinge[1])*ny > 0){ nx = -nx; ny = -ny; }   // normalen pekar från fliken mot bassidan
+    var vg = v.map(function(p){
+      var dist = Math.abs((p[0]-hinge[0])*nx + (p[1]-hinge[1])*ny);
+      if (dist > 1) return p;                                               // bara punkter på vikkanten flyttas
+      return [Math.max(0,Math.min(W,p[0]+nx*2)), Math.max(0,Math.min(H,p[1]+ny*2)), p[2]];
+    });
     F.flaps.push({el:c, fr:fr, bk:bk, sh:sh, v:vg, axis:axis, start:start, a:a, b:b, hide:hideBefore, last:-1, back:null});
   }
 
@@ -410,7 +415,7 @@ function build(F){
 }
 
 function apply(F, p){
-  if (p >= .999){
+  if (p >= .985){
     if (F.state !== 'open'){ if (F.stage) F.stage.style.display='none'; F.el.style.visibility='visible'; F.state='open'; }
     return;
   }
@@ -496,7 +501,7 @@ if ('ResizeObserver' in window){
 /* ---------- Skyltar: fälls ner helt vid en viss position, upp igen vid en annan ---------- */
 var hangs = hangEls.map(function(h){
   var prev = h.previousElementSibling;
-  return {el:h, prev:prev, prevF:F.filter(function(f){ return f.el === prev; })[0], drop:h.querySelector('.drop'), swing:h.querySelector('.swing'), y:null, v:0, down:false};
+  return {el:h, prev:prev, prevF:F.filter(function(f){ return f.el === prev; })[0], drop:h.querySelector('.drop'), swing:h.querySelector('.swing'), strs:[].slice.call(h.querySelectorAll('.str')), y:null, v:0, down:false};
 });
 
 var lastY = scrollY, lastT = performance.now(), vel = 0, sw = 0, swv = 0;
@@ -537,8 +542,11 @@ function frame(t){
     else if (h.down && scrollY < upAt) h.down = false;         // upp
     var target = h.down ? 0 : hidden;
     if (h.y === null) h.y = target;
-    h.v += ((target - h.y)*75 - h.v*12) * dt; h.y += h.v*dt;
+    h.v += ((target - h.y)*115 - h.v*14) * dt; h.y += h.v*dt;
     h.drop.style.transform = 'translateY('+h.y.toFixed(1)+'px)';
+    // snörena slutar alltid bakom panelen ovanför och sticker aldrig upp ovanför den
+    if (pr){ var len = Math.max(0, Math.min(140, r.top + h.y - pr.top - 4)).toFixed(0)+'px';
+      if (len !== h.len){ h.len = len; h.strs.forEach(function(x){ x.style.height = len; }); } }
     h.drop.style.visibility = (!h.down && Math.abs(h.y - hidden) < 2) ? 'hidden' : '';   // helt gömd i viloläge
   });
   var st = Math.max(-2.5, Math.min(2.5, -vel/500));
