@@ -528,14 +528,13 @@ function frame(t){
     var prevOpen = !h.prevF || h.prevF.state === 'open';
     // lägen räknade i scrollpixlar; skyltar högt upp på sidan kräver ändå en bit scroll
     var A = r.top + scrollY;
-    var downAt = Math.max(A - vh*.78, 140), upAt = Math.max(A - vh*.9, 60);
-    if (!h.down && prevOpen && scrollY > downAt) h.down = true;            // ner
-    else if (h.down && (scrollY < upAt || !prevOpen)) h.down = false;      // upp
+    var downAt = Math.max(A - vh*.97, 140), upAt = Math.max(A - vh*1.02, 60);
+    if (!h.down && scrollY > downAt) h.down = true;            // ner så fort skylten kommer in i bild
+    else if (h.down && scrollY < upAt) h.down = false;         // upp
     var target = h.down ? 0 : hidden;
     if (h.y === null) h.y = target;
-    h.v += ((target - h.y)*70 - h.v*10) * dt; h.y += h.v*dt;
+    h.v += ((target - h.y)*170 - h.v*17) * dt; h.y += h.v*dt;
     h.drop.style.transform = 'translateY('+h.y.toFixed(1)+'px)';
-    h.drop.style.visibility = (!prevOpen && Math.abs(h.y - hidden) < 3) ? 'hidden' : '';
   });
   var st = Math.max(-2.5, Math.min(2.5, -vel/500));
   swv += ((st - sw)*40 - swv*8) * dt; sw += swv*dt;
