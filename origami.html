@@ -102,7 +102,8 @@ p{margin:0 0 1rem}
 .rec::before{content:"\201C";position:absolute;top:-.15em;left:.6rem;font:800 4rem/1 "Shippori Mincho B1",serif;color:var(--fire)}
 .rec:nth-child(2)::before{color:var(--water)}
 .rec:nth-child(3)::before{color:var(--ink)}
-.rec cite{display:block;margin-top:1rem;font-style:normal;color:var(--ink-soft)}
+.rec cite{display:block;margin-top:1rem;font-style:normal;font-weight:500;color:var(--ink-soft)}
+.rec p{margin:0 0 .8rem}
 
 footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px solid rgba(255,255,255,.1)}
 
@@ -222,7 +223,11 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
     <div class="hang" id="recommendations"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Recommendations</h2></div></div></div>
     <div class="recs">
-      <blockquote class="sheet rec"><span class="todo">TODO: quote from a colleague or supervisor.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec">
+        <p>During his time at the studio, he showed a genuine interest and a strong engagement with the work. He approached his given tasks with curiosity, was very keen to learn, and regularly sought feedback on his work and artistic decisions.</p>
+        <p>Fredrik was well liked by his colleagues, integrated well into the team, and contributed positively to the studio environment. His positive attitude and approachability were clear strengths during his time with us.</p>
+        <cite>Gustav Mattson, mentor at Fatshark</cite>
+      </blockquote>
       <blockquote class="sheet rec"><span class="todo">TODO: second quote.</span><cite>Name, title</cite></blockquote>
       <blockquote class="sheet rec"><span class="todo">TODO: third quote.</span><cite>Name, title</cite></blockquote>
     </div>
