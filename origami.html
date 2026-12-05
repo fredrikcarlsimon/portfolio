@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* ===== EXPERIMENT: origami + målad eld/vatten. Originalet ligger kvar i index.html ===== */
+/* ===== EXPERIMENT: origami. Originalet ligger kvar i index.html ===== */
 :root{
   --night:#111c2e;     /* sidbakgrund */
   --night2:#18263d;
@@ -17,8 +17,8 @@
   --paper2:#e2d5bc;    /* baksida / skugga */
   --ink:#1a2233;
   --ink-soft:#56607a;
-  --fire:#d9442a; --fire2:#f39a2c; --fire3:#ffe3a1;
-  --water:#2c66a8; --water2:#79bde8; --foam:#f4f8fb;
+  --fire:#d9442a; --fire3:#ffe3a1;
+  --water:#2c66a8;
   --text:#eef2f6; --soft:#b9c6d6;
 }
 *{box-sizing:border-box}
@@ -28,7 +28,7 @@ body{margin:0;color:var(--text);overflow-x:hidden;
   font:300 1.12rem/1.65 "Jost",ui-sans-serif,system-ui,sans-serif}
 h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:800;line-height:1.08;margin:0}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--fire2);outline-offset:3px}
+:focus-visible{outline:2px solid var(--fire3);outline-offset:3px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
 p{margin:0 0 1rem}
 
@@ -38,51 +38,31 @@ p{margin:0 0 1rem}
 .top nav a{text-decoration:none;color:var(--soft)}
 .top nav a:hover{color:var(--fire3)}
 
-/* Hero */
-.hero{position:relative;height:min(64vh,540px);min-height:340px;background:var(--night2)}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,28,46,.9),rgba(17,28,46,.15) 60%,transparent)}
-.hero .wrap{position:absolute;left:0;right:0;bottom:4.2rem;z-index:2}
-.hero h1{font-size:clamp(2.5rem,8.5vw,4.8rem);text-shadow:0 2px 18px rgba(0,0,0,.4)}
-.hero p{font-size:1.3rem;color:var(--fire3);margin:.5rem 0 0;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+/* Hero: papperstrana i rörligt ljus */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:1rem;min-height:min(72vh,600px);padding:1rem 0 2rem}
+.hero h1{font-size:clamp(2.6rem,7.5vw,4.6rem);text-wrap:balance}
+.hero .role{font-size:1.3rem;color:var(--fire3);margin:.7rem 0 1.4rem;letter-spacing:.03em}
+.hero .lede{color:var(--soft);max-width:34ch}
 .seal{display:inline-grid;place-items:center;width:.95em;height:.95em;margin-left:.25em;vertical-align:.12em;
-  background:var(--fire);color:var(--paper);border-radius:6px;font-size:.5em;font-weight:800;transform:rotate(-4deg);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
-.hero-flames{position:absolute;right:0;bottom:34px;width:min(46%,520px);height:170px;z-index:1;pointer-events:none}
-.hero-waves{position:absolute;left:0;right:0;bottom:-2px;height:78px;overflow:hidden;z-index:2;pointer-events:none}
-
-/* Målad dekor */
-.paint{display:block;overflow:visible}
-.flicker{transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite alternate}
-.flicker.b{animation-duration:2.3s;animation-delay:-.7s}
-@keyframes flick{0%{transform:scaleY(1) skewX(0)}50%{transform:scaleY(1.07) skewX(-2deg)}100%{transform:scaleY(.95) skewX(2deg)}}
-.drift{width:3200px;height:100%;animation:drift 26s linear infinite}
-.drift.slow{animation-duration:40s;animation-direction:reverse}
-@keyframes drift{to{transform:translateX(-50%)}}
-.ember{position:absolute;bottom:40px;width:5px;height:5px;border-radius:50%;background:var(--fire3);box-shadow:0 0 8px var(--fire2);opacity:0;animation:rise 4s linear infinite}
-@keyframes rise{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(-30px,-170px)}}
-
-/* Snörgubben */
-.puppet{position:absolute;top:8px;right:10px;width:74px;z-index:4;pointer-events:none}
-.puppet svg{width:100%;height:auto;overflow:visible}
-@media (min-width:1260px){.puppet{position:fixed;top:70px;right:28px;width:108px}}
+  background:var(--fire);color:var(--paper);border-radius:6px;font-size:.45em;font-weight:800;transform:rotate(-4deg)}
+.crane{position:relative;aspect-ratio:48/36;width:100%}
+.crane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 
 /* Hängande skyltar */
-.hang{display:flex;justify-content:center;margin:4.5rem 0 2.2rem}
-.hang .drop{position:relative}
-.hang .swing{position:relative;transform-origin:50% -90px;transform:rotate(var(--sway,0deg))}
+.hang{display:flex;justify-content:center;margin:4.5rem 0 2.2rem;position:relative;z-index:0}
+.hang .drop{position:relative;will-change:transform}
+.hang .swing{position:relative;transform-origin:50% -84px;transform:rotate(var(--sway,0deg))}
 .hang .str{position:absolute;bottom:100%;width:2px;height:84px;background:linear-gradient(to top,#d8cfbf,rgba(216,207,191,0))}
 .hang .str.l{left:22%}.hang .str.r{right:22%}
 .hang h2{position:relative;background:var(--paper);color:var(--ink);font-size:clamp(1.9rem,5.5vw,2.8rem);padding:.45rem 1.6rem .55rem;border-radius:4px;
   box-shadow:0 10px 24px rgba(0,0,0,.35);clip-path:polygon(0 0,100% 0,100% 72%,94% 100%,0 100%)}
 .hang h2::before,.hang h2::after{content:"";position:absolute;top:8px;width:7px;height:7px;border-radius:50%;background:#b08a3c;box-shadow:inset -1px -1px 0 rgba(0,0,0,.3)}
 .hang h2::before{left:calc(22% - 2px)}.hang h2::after{right:calc(22% - 2px)}
-.js .hang .drop{transform:translateY(-160px);opacity:0}
-.js .hang.in .drop{animation:dangle 1.1s cubic-bezier(.3,1.6,.5,1) forwards}
-@keyframes dangle{0%{transform:translateY(-160px);opacity:0}25%{opacity:1}100%{transform:none;opacity:1}}
 
 /* Papperspaneler */
-.sheet{background:var(--paper);color:var(--ink);border-radius:5px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:2.5rem 0 0;padding:2rem 1.5rem;text-align:center}
+.sheet{position:relative;z-index:1;background:var(--paper);color:var(--ink);border-radius:5px;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:box-shadow .7s ease}
+.sheet.flat{box-shadow:none;transition:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding:2rem 1.5rem;text-align:center}
 .stat .ico{width:58px;height:58px;margin:0 auto;border-radius:50%;background:var(--fire);display:grid;place-items:center}
 .stat:nth-child(2) .ico{background:var(--water)}
 .stat:nth-child(3) .ico{background:var(--ink)}
@@ -92,9 +72,7 @@ p{margin:0 0 1rem}
 
 /* Projektkort */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.75rem}
-.card{position:relative;padding:0 1.25rem 1.5rem;display:flex;flex-direction:column}
-.card .crest{height:58px;margin:0 -1.25rem;position:relative;overflow:hidden;border-radius:5px 5px 0 0}
-.card .crest svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.card{position:relative;padding:1.25rem 1.25rem 1.5rem;display:flex;flex-direction:column}
 .card .shot{display:block;aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:var(--paper2);border:2px solid var(--ink)}
 .card .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
 .card .shot:hover img{transform:scale(1.04)}
@@ -107,10 +85,8 @@ p{margin:0 0 1rem}
 .card.fire{--accent:var(--fire)} .card.water{--accent:var(--water)}
 
 /* About */
-.about{display:grid;grid-template-columns:300px 1fr;gap:2.5rem;align-items:center;margin:5rem 0 2.5rem}
-.halo{position:relative;width:280px;height:280px;margin:0 auto}
-.halo svg{position:absolute;inset:-34px;width:calc(100% + 68px);height:calc(100% + 68px);overflow:visible}
-.photo{position:absolute;inset:30px;border-radius:50%;overflow:hidden;background:var(--night2);border:4px solid var(--ink);box-shadow:0 0 0 3px var(--paper)}
+.about{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:center;margin:5rem 0 2.5rem}
+.photo{width:240px;height:240px;margin:0 auto;border-radius:50%;overflow:hidden;background:var(--night2);border:4px solid var(--ink);box-shadow:0 0 0 6px var(--paper),10px 10px 0 6px var(--fire)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 .about h2{font-size:2.5rem;margin-bottom:.8rem;color:var(--fire3)}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;padding:2rem 1.75rem}
@@ -124,31 +100,27 @@ p{margin:0 0 1rem}
 .rec{margin:0;padding:2.2rem 1.5rem 1.5rem;font-size:1.02rem;position:relative}
 .rec::before{content:"\201C";position:absolute;top:-.15em;left:.6rem;font:800 4rem/1 "Shippori Mincho B1",serif;color:var(--fire)}
 .rec:nth-child(2)::before{color:var(--water)}
+.rec:nth-child(3)::before{color:var(--ink)}
 .rec cite{display:block;margin-top:1rem;font-style:normal;color:var(--ink-soft)}
 
-footer{position:relative;padding:4.5rem 0 3rem;text-align:center;color:var(--soft)}
-footer .hero-waves{top:0;bottom:auto;height:54px;opacity:.55}
+footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px solid rgba(255,255,255,.1)}
 
 /* ===== Origami-vikning ===== */
 .js .fold{visibility:hidden}
-.fold-stage{position:absolute;inset:0;perspective:1500px;pointer-events:none;visibility:visible}
-.fs{position:absolute;left:0;right:0;transform-style:preserve-3d;transform-origin:50% 0}
-.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.ff{overflow:hidden}
-.fb{transform:rotateX(180deg);border-radius:4px}
-.fsh{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,15,10,.55),rgba(20,15,10,.2));opacity:0}
+.fold-stage{position:absolute;inset:0;perspective:1800px;pointer-events:none;visibility:visible}
+.fface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fflap{position:absolute;inset:0;transform-style:preserve-3d}
+.fshade{position:absolute;inset:0;background:#1a120c;opacity:0}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .fold{visibility:visible}
-  .js .hang .drop{transform:none;opacity:1}
-  .flicker,.drift,.ember{animation:none}
 }
 @media (max-width:760px){
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:0}
+  .crane{order:-1;max-width:330px;margin:0 auto}
   .stats,.recs{grid-template-columns:1fr}
   .about{grid-template-columns:1fr}
-  .hero-flames{width:44%;height:96px}
-  .top nav{gap:1rem;padding-right:70px}
 }
 </style>
 <script>document.documentElement.className+=" js"</script>
@@ -165,40 +137,18 @@ footer .hero-waves{top:0;bottom:auto;height:54px;opacity:.55}
 </header>
 
 <main id="top">
-  <div class="hero">
-    <img src="images/home-hero.jpg" style="object-position:center 30%" alt="" onerror="this.remove()">
-    <div class="hero-flames" aria-hidden="true" data-paint="flames" data-n="9" data-seed="3"></div>
-    <div class="wrap">
-      <h1>Fredrik Arvidsson<span class="seal" aria-hidden="true">光</span></h1>
-      <p>Lighting Artist &amp; Level Designer</p>
-    </div>
-    <div class="hero-waves" aria-hidden="true" data-paint="waves"></div>
-
-    <!-- Snörgubbe: drar i snöret när du scrollar -->
-    <div class="puppet" aria-hidden="true">
-      <svg viewBox="0 0 120 200">
-        <line x1="60" y1="-900" x2="60" y2="22" stroke="#d8cfbf" stroke-width="1.4"/>
-        <g id="pp-body">
-          <g id="pp-strings" fill="none" stroke="#d8cfbf" stroke-width="1.2"></g>
-          <g id="pp-armL"><polygon points="44,55 50,60 33,98 26,94" fill="#f2e9d8" stroke="#1a2233" stroke-width="1.6" stroke-linejoin="round"/><polygon points="44,55 50,60 30,96" fill="#e2d5bc"/></g>
-          <g id="pp-armR"><polygon points="76,55 70,60 87,98 94,94" fill="#f2e9d8" stroke="#1a2233" stroke-width="1.6" stroke-linejoin="round"/><polygon points="76,55 70,60 90,96" fill="#e2d5bc"/></g>
-          <g id="pp-legL"><polygon points="50,104 57,107 48,150 40,148" fill="#2c66a8" stroke="#1a2233" stroke-width="1.6" stroke-linejoin="round"/><polygon points="50,104 57,107 44,149" fill="#245690"/></g>
-          <g id="pp-legR"><polygon points="70,104 63,107 72,150 80,148" fill="#2c66a8" stroke="#1a2233" stroke-width="1.6" stroke-linejoin="round"/><polygon points="70,104 63,107 76,149" fill="#245690"/></g>
-          <polygon points="60,46 79,54 74,110 46,110 41,54" fill="#d9442a" stroke="#1a2233" stroke-width="1.8" stroke-linejoin="round"/>
-          <polygon points="60,46 79,54 74,110 60,110" fill="#b8361f"/>
-          <polygon points="60,18 73,26 73,40 60,48 47,40 47,26" fill="#f2e9d8" stroke="#1a2233" stroke-width="1.8" stroke-linejoin="round"/>
-          <polygon points="60,18 73,26 73,40 60,48" fill="#e2d5bc"/>
-          <circle cx="55" cy="33" r="1.6" fill="#1a2233"/><circle cx="65" cy="33" r="1.6" fill="#1a2233"/>
-          <path d="M56 39q4 3 8 0" stroke="#1a2233" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-          <g fill="#c9a24a" stroke="#1a2233" stroke-width=".8"><circle cx="47" cy="58" r="2.6"/><circle cx="73" cy="58" r="2.6"/><circle cx="53.5" cy="106" r="2.6"/><circle cx="66.5" cy="106" r="2.6"/></g>
-        </g>
-        <g id="pp-pull"><line x1="60" y1="128" x2="60" y2="168" stroke="#d8cfbf" stroke-width="1.4"/><circle cx="60" cy="172" r="5" fill="#d9442a" stroke="#1a2233" stroke-width="1.4"/><path d="M57 177l-2 12M60 177v13M63 177l2 12" stroke="#d9442a" stroke-width="1.6" stroke-linecap="round"/></g>
-      </svg>
-    </div>
-  </div>
-
   <div class="wrap">
-    <div class="sheet stats fold" data-back="#e2d5bc">
+    <section class="hero">
+      <div>
+        <h1>Fredrik Arvidsson<span class="seal" aria-hidden="true">光</span></h1>
+        <p class="role">Lighting Artist &amp; Level Designer</p>
+        <p class="lede">Guiding players with light, shadow and space. Most recently at Fatshark on Darktide.</p>
+      </div>
+      <!-- Papperstrana: ljuset vandrar över ytorna (följer musen / scrollen) -->
+      <div class="crane" aria-hidden="true"><svg viewBox="0 0 480 360" id="crane"></svg></div>
+    </section>
+
+    <div class="sheet stats fold" data-fold="accordion" data-back="#e2d5bc">
       <div class="stat">
         <div class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 33h14M19 39h10M24 6a13 13 0 0 0-7 24h14A13 13 0 0 0 24 6z"/></svg></div>
         <h3>Lighting</h3>
@@ -218,8 +168,7 @@ footer .hero-waves{top:0;bottom:auto;height:54px;opacity:.55}
 
     <div class="hang" id="projects"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Projects</h2></div></div></div>
     <div class="cards">
-      <article class="sheet card fire fold" data-back="#c23a22">
-        <div class="crest" aria-hidden="true" data-paint="flames" data-n="7" data-seed="11" data-short="1"></div>
+      <article class="sheet card fire fold" data-fold="diagonal" data-back="#c23a22">
         <a class="shot" href="darktide.html" aria-label="Darktide breakdown"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image22.jpg?v=daaccdf2" alt="Darktide screenshot" onerror="this.remove()"></a>
         <h3>Darktide</h3>
         <p class="meta">Internship at Fatshark, 2025</p>
@@ -227,8 +176,7 @@ footer .hero-waves{top:0;bottom:auto;height:54px;opacity:.55}
         <ul class="facts"><li>8 months</li><li>Stingray</li><li>Lighting</li><li>Level design</li></ul>
         <a class="btn" href="darktide.html">See breakdown</a>
       </article>
-      <article class="sheet card water fold" data-back="#2c66a8">
-        <div class="crest" aria-hidden="true" data-paint="waves" data-static="1"></div>
+      <article class="sheet card water fold" data-fold="diagonal" data-back="#2c66a8">
         <a class="shot" href="http://fuse.fredrik-arvidsson.com" aria-label="Fuse project"><img src="https://fuse.fredrik-arvidsson.com/assets/images/image06.jpg?v=49bc0a43" alt="Fuse screenshot" onerror="this.remove()"></a>
         <h3>Fuse</h3>
         <p class="meta">Team project, Nov 2024 to May 2025</p>
@@ -239,10 +187,7 @@ footer .hero-waves{top:0;bottom:auto;height:54px;opacity:.55}
     </div>
 
     <section class="about" id="about">
-      <div class="halo">
-        <div aria-hidden="true" data-paint="halo"></div>
-        <div class="photo"><img src="https://about-me.fredrik-arvidsson.com/assets/images/image01.jpg?v=877e0023" alt="Fredrik Arvidsson" onerror="this.remove()"></div>
-      </div>
+      <div class="photo"><img src="https://about-me.fredrik-arvidsson.com/assets/images/image01.jpg?v=877e0023" alt="Fredrik Arvidsson" onerror="this.remove()"></div>
       <div>
         <h2>Hi, I’m Fredrik</h2>
         <p>I grew up in Partille, just outside Gothenburg, and have lived in Stockholm since 2017. Games, music and lighting have always been my three big interests. I first studied composition, music production and singing and worked with music for a couple of years, then trained as a lighting designer. Both fields taught me to think about the design process early, and I bring that into games, most recently as an intern at Fatshark on Darktide.</p>
@@ -250,7 +195,7 @@ footer .hero-waves{top:0;bottom:auto;height:54px;opacity:.55}
       </div>
     </section>
 
-    <div class="sheet info fold" data-back="#e2d5bc">
+    <div class="sheet info fold" data-fold="gate" data-back="#2c66a8">
       <div>
         <h3>Engine &amp; tools</h3>
         <ul>
@@ -273,197 +218,188 @@ footer .hero-waves{top:0;bottom:auto;height:54px;opacity:.55}
 
     <div class="hang" id="recommendations"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Recommendations</h2></div></div></div>
     <div class="recs">
-      <blockquote class="sheet rec fold" data-back="#c23a22"><span class="todo">TODO: quote from a colleague or supervisor.</span><cite>Name, title</cite></blockquote>
-      <blockquote class="sheet rec fold" data-back="#2c66a8"><span class="todo">TODO: second quote.</span><cite>Name, title</cite></blockquote>
-      <blockquote class="sheet rec fold" data-back="#1a2233"><span class="todo">TODO: third quote.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec fold" data-fold="diagonal" data-back="#c23a22"><span class="todo">TODO: quote from a colleague or supervisor.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec fold" data-fold="diagonal" data-back="#2c66a8"><span class="todo">TODO: second quote.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec fold" data-fold="diagonal" data-back="#e2d5bc"><span class="todo">TODO: third quote.</span><cite>Name, title</cite></blockquote>
     </div>
   </div>
 </main>
 
-<footer>
-  <div class="hero-waves" aria-hidden="true" data-paint="waves"></div>
-  <div class="wrap">Fredrik Arvidsson</div>
-</footer>
+<footer><div class="wrap">Fredrik Arvidsson</div></footer>
 
 <script>
 (function(){
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Målad grafik (eld och vatten), ritas som SVG ---------- */
-function rng(seed){ var s = seed || 1; return function(){ s = (s*16807) % 2147483647; return (s-1)/2147483646; }; }
-var INK = '#1a2233';
-
-function tongue(cx, bw, th, tx, H){
-  return 'M'+(cx-bw)+','+H+
-    'C'+(cx-bw*.95)+','+(H-th*.45)+' '+(tx-bw*.7)+','+(H-th*.62)+' '+(tx-bw*.12)+','+(H-th*.86)+
-    'Q'+(tx-bw*.02)+','+(H-th*.95)+' '+tx+','+(H-th)+
-    'C'+(tx+bw*.45)+','+(H-th*.7)+' '+(cx+bw*1.05)+','+(H-th*.5)+' '+(cx+bw)+','+H+'Z';
-}
-function flamesSVG(W, H, n, seed, short){
-  var r = rng(seed), t = [];
-  for (var i=0;i<n;i++){
-    var cx = (i+.5)*W/n + (r()-.5)*W/n*.4;
-    var bw = W/n*(.62+r()*.25);
-    var th = H*(short ? .55+r()*.45 : .45+r()*.55);
-    var lean = (r()-.35)*bw*1.1;
-    t.push([cx,bw,th,lean]);
-  }
-  function layer(sb, st, fill, stroke){
-    return t.map(function(q){ return '<path d="'+tongue(q[0], q[1]*sb, q[2]*st, q[0]+q[3]*st, H+2)+'" fill="'+fill+'"'+(stroke?' stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"':'')+'/>'; }).join('');
-  }
-  var body = layer(1,1,'#d9442a',true) + layer(1,1,'#d9442a') + layer(.66,.8,'#f39a2c') + layer(.34,.55,'#ffe3a1');
-  return '<svg class="paint" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" width="100%" height="100%">'+
-    '<g class="flicker">'+body+'</g></svg>';
-}
-
-function wavesRow(W, H, n, top, yb, fill, light, phase){
-  var w = W/n, d = 'M0,'+H+' L0,'+yb, foam = '';
-  for (var i=0;i<n;i++){
-    var x = i*w + phase*w;
-    d += 'C'+(x+.3*w)+','+yb+' '+(x+.42*w)+','+top+' '+(x+.66*w)+','+top+
-         'C'+(x+.84*w)+','+top+' '+(x+.9*w)+','+(top+(yb-top)*.45)+' '+(x+w)+','+yb;
-    var a = top+(yb-top)*.1;
-    foam += '<path d="M'+(x+.34*w)+','+(top+(yb-top)*.55)+' Q'+(x+.5*w)+','+(a-2)+' '+(x+.7*w)+','+(a+1)+
-            ' Q'+(x+.88*w)+','+(a+4)+' '+(x+.82*w)+','+(a+(yb-top)*.42)+' Q'+(x+.76*w)+','+(a+(yb-top)*.6)+' '+(x+.69*w)+','+(a+(yb-top)*.38)+'" fill="none" stroke="#f4f8fb" stroke-width="2.6" stroke-linecap="round"/>'+
-            '<path d="M'+(x+.38*w)+','+(top+(yb-top)*.8)+' Q'+(x+.55*w)+','+(a+(yb-top)*.25)+' '+(x+.74*w)+','+(a+(yb-top)*.3)+'" fill="none" stroke="'+light+'" stroke-width="2" stroke-linecap="round"/>'+
-            '<circle cx="'+(x+.9*w)+'" cy="'+(a+(yb-top)*.2)+'" r="1.8" fill="#f4f8fb"/><circle cx="'+(x+.95*w)+'" cy="'+(a+(yb-top)*.45)+'" r="1.3" fill="#f4f8fb"/>';
-  }
-  d += 'L'+W+','+H+'Z';
-  return '<path d="'+d+'" fill="'+fill+'" stroke="'+INK+'" stroke-width="2.2" stroke-linejoin="round"/>'+foam;
-}
-function wavesSVG(W, H, n, animate){
-  var back = wavesRow(W, H, n, H*.08, H*.55, '#245690', '#79bde8', -.5);
-  var front = wavesRow(W, H, n, H*.32, H*.8, '#2c66a8', '#79bde8', 0);
-  var cls = animate ? 'drift' : '';
-  return '<svg class="paint '+cls+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="'+(animate?'':'width:100%;height:100%')+'">'+back+front+'</svg>';
-}
-
-function haloSVG(){
-  var S = 348, c = S/2, R = 150, out = '', n = 22, r = rng(7);
-  var layers = [['#d9442a',1,1,true],['#d9442a',1,1,false],['#f39a2c',.62,.75,false],['#ffe3a1',.32,.5,false]];
-  var tongues = [];
-  for (var i=0;i<n;i++) tongues.push([i*360/n + (r()-.5)*6, 14+r()*6, 22+r()*20, (r()-.3)*10]);
-  layers.forEach(function(L){
-    tongues.forEach(function(q, i){
-      var water = i % 2 === 1;
-      var fill = water ? (L[0]==='#d9442a' ? '#2c66a8' : L[0]==='#f39a2c' ? '#79bde8' : '#f4f8fb') : L[0];
-      out += '<path transform="rotate('+q[0]+' '+c+' '+c+') translate('+(c)+' '+(c-R)+')" d="'+tongue(0, q[1]*L[1], q[2]*L[2]*(water?.85:1), q[3]*L[2], 22)+'" fill="'+fill+'"'+
-        (L[3]?' stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"':'')+'/>';
-    });
+/* ---------- Papperstrana: varje yta får färg efter var ljuset står ---------- */
+var CR = [ // [punkter, normal]  ritordning: bakre vinge, hals, stjärt, kropp, främre vinge
+  ['240,205 180,210 116,46',  [-.62,-.35,.7]],
+  ['240,205 116,46 214,150',  [-.18,-.55,.8]],
+  ['184,214 214,228 66,112',  [-.55,-.62,.56]],
+  ['66,112 86,116 46,150',    [-.75,.35,.56]],
+  ['266,228 298,214 446,100', [.52,-.62,.58]],
+  ['266,228 446,100 300,236', [.3,.3,.9]],
+  ['180,210 240,205 240,258', [-.45,.5,.74]],
+  ['240,205 300,210 240,258', [.45,.5,.74]],
+  ['240,205 300,210 392,28',  [.62,-.42,.66]],
+  ['240,205 392,28 276,142',  [.15,-.25,.95]]
+];
+function hex(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
+function mix(a,b,t){ return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'; }
+var COOL = hex('#29497a'), PAPER = hex('#e9dcc3'), WARM = hex('#ffd29a');
+var svg = document.getElementById('crane');
+svg.innerHTML =
+  '<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".32"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>'+
+  '<radialGradient id="floor"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>'+
+  '<circle id="cr-glow" cx="240" cy="160" r="190" fill="url(#glow)"/>'+
+  '<ellipse id="cr-floor" cx="250" cy="300" rx="150" ry="16" fill="url(#floor)"/>'+
+  CR.map(function(f,i){ return '<polygon id="cf'+i+'" points="'+f[0]+'" stroke="#1a2233" stroke-opacity=".55" stroke-width="1.3" stroke-linejoin="round"/>'; }).join('');
+var faces = CR.map(function(f,i){ return document.getElementById('cf'+i); });
+var glow = document.getElementById('cr-glow'), floor = document.getElementById('cr-floor');
+var lightA = -2.2, lightTarget = -2.2, pointer = null;
+function shade(a){
+  var L = [Math.cos(a), Math.sin(a), .75], n = Math.hypot(L[0],L[1],L[2]); L = L.map(function(v){return v/n});
+  CR.forEach(function(f,i){
+    var N = f[1], d = N[0]*L[0]+N[1]*L[1]+N[2]*L[2];
+    var b = Math.max(0, Math.min(1, (d+.15)/1.1));
+    faces[i].setAttribute('fill', b < .55 ? mix(COOL, PAPER, b/.55) : mix(PAPER, WARM, (b-.55)/.45));
   });
-  return '<svg viewBox="0 0 '+S+' '+S+'"><g class="flicker b" style="transform-origin:50% 50%">'+out+'</g></svg>';
+  glow.setAttribute('cx', 240 + Math.cos(a)*110); glow.setAttribute('cy', 160 + Math.sin(a)*80);
+  floor.setAttribute('cx', 250 - Math.cos(a)*40);
 }
-
-document.querySelectorAll('[data-paint]').forEach(function(el){
-  var k = el.getAttribute('data-paint');
-  if (k === 'flames') el.innerHTML = flamesSVG(400, 120, +el.dataset.n||8, +el.dataset.seed||1, el.dataset.short);
-  if (k === 'waves')  el.innerHTML = el.dataset.static ? wavesSVG(400, 58, 4, false) : wavesSVG(1600, 78, 14, true);
-  if (k === 'halo')   el.innerHTML = haloSVG();
-});
-// glöd som stiger ur heron
+shade(lightA);
 if (!reduce){
-  var hf = document.querySelector('.hero-flames');
-  for (var e=0;e<7;e++){ var s=document.createElement('span'); s.className='ember';
-    s.style.left=(15+Math.random()*75)+'%'; s.style.animationDelay=(-Math.random()*4)+'s'; s.style.animationDuration=(3+Math.random()*2.5)+'s'; hf.appendChild(s); }
+  window.addEventListener('pointermove', function(e){
+    var r = svg.getBoundingClientRect();
+    pointer = Math.atan2(e.clientY-(r.top+r.height*.45), e.clientX-(r.left+r.width/2));
+  }, {passive:true});
 }
 
-/* ---------- Origami: varje papper viks ut i remsor ---------- */
+/* ---------- Origami: papperet viks ut på tre sätt ----------
+   accordion = remsor uppifrån och ner
+   gate      = två flikar öppnas symmetriskt från mitten
+   diagonal  = fyra hörn vikta in mot mitten öppnas parvis (romb till rektangel) */
+function poly(pts){ return 'polygon('+pts.map(function(p){return p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px'}).join(',')+')'; }
+function grow(pts, cx, cy, px){ return pts.map(function(p){ var dx=p[0]-cx, dy=p[1]-cy, l=Math.hypot(dx,dy)||1; return [p[0]+dx/l*px, p[1]+dy/l*px]; }); }
+
 function unfold(el, delay){
-  var W = el.offsetWidth, H = el.offsetHeight;
-  var n = Math.max(2, Math.min(4, Math.round(H/150)));
-  var h = H/n, back = el.getAttribute('data-back') || '#e2d5bc';
+  var W = el.offsetWidth, H = el.offsetHeight, kind = el.getAttribute('data-fold') || 'accordion';
+  var back = el.getAttribute('data-back') || '#e2d5bc';
   if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
   var stage = document.createElement('div'); stage.className = 'fold-stage'; stage.setAttribute('aria-hidden','true');
-  var slices = [];
-  for (var k=0;k<n;k++){
-    var fs = document.createElement('div'); fs.className='fs';
-    fs.style.top = (k*h)+'px'; fs.style.height = (h+(k<n-1?.6:0))+'px';
-    var ff = document.createElement('div'); ff.className='ff';
-    var cl = el.cloneNode(true); cl.classList.remove('fold'); cl.removeAttribute('id');
-    cl.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});
-    cl.style.cssText += ';position:absolute;left:0;top:'+(-k*h)+'px;width:'+W+'px;height:'+H+'px;margin:0;visibility:visible;box-shadow:none';
-    ff.appendChild(cl);
-    var sh = document.createElement('div'); sh.className='fsh'; ff.appendChild(sh);
-    var fb = document.createElement('div'); fb.className='fb';
-    fb.style.background = 'linear-gradient(to bottom, rgba(0,0,0,.18), rgba(255,255,255,.08) 45%, rgba(0,0,0,.12)),'+back;
-    fs.appendChild(ff); fs.appendChild(fb); stage.appendChild(fs);
-    if (k>0){ fs.style.visibility='hidden'; }
-    slices.push({fs:fs, sh:sh});
+
+  function clone(){
+    var c = el.cloneNode(true); c.classList.remove('fold'); c.removeAttribute('id');
+    c.querySelectorAll('[id]').forEach(function(x){ x.removeAttribute('id'); });
+    c.style.cssText += ';position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px;margin:0;visibility:visible;box-shadow:none;transition:none';
+    return c;
+  }
+  function base(pts){
+    var f = document.createElement('div'); f.className='fface'; f.style.clipPath = poly(pts);
+    f.appendChild(clone()); stage.appendChild(f);
+  }
+  // en flik: framsida (innehåll) + baksida (färgat papper), roterar kring ett gångjärn
+  function flap(pts, hinge, axis, start){
+    var c = document.createElement('div'); c.className='fflap';
+    c.style.transformOrigin = hinge[0]+'px '+hinge[1]+'px';
+    var fr = document.createElement('div'); fr.className='fface'; fr.style.clipPath = poly(pts);
+    fr.appendChild(clone());
+    var sh = document.createElement('div'); sh.className='fshade'; fr.appendChild(sh);
+    var bk = document.createElement('div'); bk.className='fface';
+    bk.style.clipPath = poly(pts.map(function(p){ return [W-p[0], p[1]]; }));
+    bk.style.transform = 'rotateY(180deg)';
+    bk.style.background = 'linear-gradient(135deg, rgba(255,255,255,.10), rgba(0,0,0,.14)),' + back;
+    c.appendChild(fr); c.appendChild(bk); stage.appendChild(c);
+    var rot = function(d){ return 'rotate3d('+axis[0]+','+axis[1]+',0,'+d+'deg)'; };
+    c.style.transform = rot(start);
+    return {el:c, sh:sh, from:rot(start), to:rot(0)};
+  }
+
+  var steps = [], hidden = [];
+  if (kind === 'diagonal'){
+    var cx=W/2, cy=H/2;
+    base(grow([[cx,0],[W,cy],[cx,H],[0,cy]], cx, cy, .8));
+    var tl = flap([[0,0],[cx,0],[0,cy]],   [W/4,H/4],     [ W/2,-H/2], 180);
+    var tr = flap([[cx,0],[W,0],[W,cy]],   [W*.75,H/4],   [ W/2, H/2], 180);
+    var br = flap([[W,cy],[W,H],[cx,H]],   [W*.75,H*.75], [-W/2, H/2], 180);
+    var bl = flap([[cx,H],[0,H],[0,cy]],   [W/4,H*.75],   [-W/2,-H/2], 180);
+    steps = [[tl,br],[tr,bl]];
+  } else if (kind === 'gate'){
+    base([[W/4-.5,0],[W*.75+.5,0],[W*.75+.5,H],[W/4-.5,H]]);
+    var L = flap([[0,0],[W/4,0],[W/4,H],[0,H]],       [W/4,H/2],   [0,1],  180);
+    var R = flap([[W*.75,0],[W,0],[W,H],[W*.75,H]],   [W*.75,H/2], [0,1], -180);
+    steps = [[L,R]];
+  } else {
+    var n = Math.max(2, Math.min(3, Math.round(H/200))), h = H/n;
+    base([[0,0],[W,0],[W,h+.6],[0,h+.6]]);
+    for (var k=1;k<n;k++){
+      var f = flap([[0,k*h],[W,k*h],[W,(k+1)*h+(k<n-1?.6:0)],[0,(k+1)*h+(k<n-1?.6:0)]], [W/2,k*h], [1,0], -180);
+      steps.push([f]); if (k>1){ f.el.style.visibility='hidden'; hidden.push(f); }
+    }
   }
   el.appendChild(stage);
 
-  var ease = 'cubic-bezier(.25,.8,.3,1.12)';
+  var DUR = 1000, EASE = 'cubic-bezier(.6,.02,.3,1)', GAP = kind === 'diagonal' ? 380 : 620;
   setTimeout(function(){
-    slices[0].fs.animate([{transform:'translateY(24px) scale(.82)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'ease-out',fill:'both'});
-    var i = 1;
-    function next(){
-      if (i >= n) return;
-      var s = slices[i]; s.fs.style.visibility='visible';
-      var dur = 520;
-      s.fs.animate([{transform:'rotateX(-180deg)'},{transform:'rotateX(0deg)'}],{duration:dur,easing:ease,fill:'both'});
-      var a = s.sh.animate([{opacity:.85},{opacity:0}],{duration:dur,easing:'ease-in',fill:'both'});
-      i++;
-      setTimeout(next, dur*.72);
-      if (i >= n) a.onfinish = function(){ el.style.visibility='visible'; stage.remove(); };
-    }
-    // första flappen syns redan hopvikt ovanpå
-    slices[1].fs.style.visibility='visible';
-    slices[1].fs.style.transform='rotateX(-180deg)';
-    setTimeout(next, 260);
+    stage.animate([{opacity:0, transform:'translateY(22px) scale(.96)'},{opacity:1, transform:'none'}],{duration:600, easing:'cubic-bezier(.2,.7,.3,1)', fill:'both'});
+    var last;
+    steps.forEach(function(group, si){
+      group.forEach(function(f){
+        var opt = {duration:DUR, delay:380 + si*GAP, easing:EASE, fill:'both'};
+        if (f.el.style.visibility === 'hidden') setTimeout(function(){ f.el.style.visibility='visible'; }, opt.delay);
+        last = f.el.animate([{transform:f.from},{transform:f.to}], opt);
+        f.sh.animate([{opacity:.38},{opacity:.38, offset:.4},{opacity:0}], opt);
+      });
+    });
+    last.onfinish = function(){
+      el.classList.add('flat'); el.style.visibility='visible'; stage.remove();
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.remove('flat'); }); });
+    };
   }, delay);
 }
 
 var folds = document.querySelectorAll('.fold');
-var hangs = document.querySelectorAll('.hang');
 if (reduce || !('IntersectionObserver' in window) || !Element.prototype.animate){
   folds.forEach(function(f){ f.style.visibility='visible'; });
-  hangs.forEach(function(x){ x.classList.add('in'); });
 } else {
   var batch = 0, batchT;
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
       if (!en.isIntersecting) return;
       io.unobserve(en.target);
-      if (en.target.classList.contains('hang')){ en.target.classList.add('in'); return; }
-      unfold(en.target, batch*180); batch++;
-      clearTimeout(batchT); batchT = setTimeout(function(){ batch = 0; }, 60);
+      unfold(en.target, batch*260); batch++;
+      clearTimeout(batchT); batchT = setTimeout(function(){ batch = 0; }, 80);
     });
-  }, {threshold:.18, rootMargin:'0px 0px -6% 0px'});
+  }, {threshold:.2, rootMargin:'0px 0px -8% 0px'});
   folds.forEach(function(f){ io.observe(f); });
-  hangs.forEach(function(x){ io.observe(x); });
 }
 
-/* ---------- Snören: gubben och skyltarna reagerar på scrollfart ---------- */
+/* ---------- Skyltar sänks ner i takt med scrollen, gungar lite ---------- */
 if (reduce) return;
-var q = function(id){ return document.getElementById(id); };
-var armL=q('pp-armL'), armR=q('pp-armR'), legL=q('pp-legL'), legR=q('pp-legR'), pull=q('pp-pull'), strs=q('pp-strings'), body=q('pp-body');
-var swings = document.querySelectorAll('.hang .swing');
-var lastY = scrollY, lastT = performance.now(), vel = 0;
-var p = 0, pv = 0, sw = 0, swv = 0;
-function rot(x, y, cx, cy, deg){ var a = deg*Math.PI/180, dx=x-cx, dy=y-cy; return [cx+dx*Math.cos(a)-dy*Math.sin(a), cy+dx*Math.sin(a)+dy*Math.cos(a)]; }
+var hangs = [].map.call(document.querySelectorAll('.hang'), function(h){
+  return {el:h, drop:h.querySelector('.drop'), swing:h.querySelector('.swing'), y:-150, v:0};
+});
+var lastY = scrollY, lastT = performance.now(), vel = 0, sw = 0, swv = 0;
 function frame(t){
   var dt = Math.min(.05, (t-lastT)/1000) || .016; lastT = t;
-  var y = scrollY, v = (y-lastY)/dt; lastY = y;
-  vel += (v - vel) * .18;
-  // gubben: snöret dras proportionellt mot farten, fjädrar tillbaka
-  var target = Math.min(1, Math.abs(vel)/1400);
-  pv += ((target - p)*140 - pv*9) * dt; p += pv*dt;
-  var pp = Math.max(-.15, Math.min(1.05, p));
-  var aA = pp*100, aL = pp*42;
-  armL.setAttribute('transform','rotate('+aA+' 47 58)');
-  armR.setAttribute('transform','rotate('+(-aA)+' 73 58)');
-  legL.setAttribute('transform','rotate('+aL+' 53.5 106)');
-  legR.setAttribute('transform','rotate('+(-aL)+' 66.5 106)');
-  pull.setAttribute('transform','translate(0 '+(pp*16)+')');
-  body.setAttribute('transform','translate(0 '+(pp*3)+')');
-  // trådar från lemmarnas inre flikar till dragsnöret
-  var j = [60, 128 + pp*16 - pp*3];
-  var tabs = [rot(50,60,47,58,aA), rot(70,60,73,58,-aA), rot(56,108,53.5,106,aL), rot(64,108,66.5,106,-aL)];
-  strs.innerHTML = tabs.map(function(o){ return '<path d="M'+o[0]+','+o[1]+' L'+j[0]+','+j[1]+'"/>'; }).join('');
-  // skyltarna gungar
-  var st = Math.max(-9, Math.min(9, -vel/160));
-  swv += ((st - sw)*60 - swv*4) * dt; sw += swv*dt;
-  for (var i=0;i<swings.length;i++) swings[i].style.setProperty('--sway', (sw*(i%2?1.15:1)).toFixed(2)+'deg');
+  var y = scrollY; vel += ((y-lastY)/dt - vel) * .12; lastY = y;
+  var vh = innerHeight;
+  hangs.forEach(function(h){
+    var top = h.el.getBoundingClientRect().top;
+    var prog = Math.max(0, Math.min(1, (vh*1.02 - top) / (vh*.32)));
+    var target = (1-prog) * -150;
+    h.v += ((target - h.y)*90 - h.v*11) * dt; h.y += h.v*dt;   // lätt fjädring
+    h.drop.style.transform = 'translateY('+h.y.toFixed(1)+'px)';
+    h.drop.style.opacity = Math.max(0, Math.min(1, 1 + h.y/60)).toFixed(2);
+  });
+  var st = Math.max(-3, Math.min(3, -vel/450));
+  swv += ((st - sw)*40 - swv*7) * dt; sw += swv*dt;
+  hangs.forEach(function(h, i){ h.swing.style.setProperty('--sway', (sw*(i%2?1.1:1)).toFixed(2)+'deg'); });
+  // ljuset på tranan: följer musen om den finns, annars scrollen + långsam drift
+  lightTarget = pointer !== null ? pointer : -2.2 + Math.sin(t/4000)*.5 + y/500;
+  var d = Math.atan2(Math.sin(lightTarget-lightA), Math.cos(lightTarget-lightA));
+  lightA += d * Math.min(1, dt*3);
+  shade(lightA);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
