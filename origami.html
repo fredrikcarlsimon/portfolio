@@ -24,7 +24,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--text);overflow-x:hidden;
-  background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.2'%3E%3Cpath d='M0 32a32 32 0 0 1 64 0M8 32a24 24 0 0 1 48 0M16 32a16 16 0 0 1 32 0M24 32a8 8 0 0 1 16 0'/%3E%3Cpath d='M-32 16a32 32 0 0 1 64 0M-24 16a24 24 0 0 1 48 0M-16 16a16 16 0 0 1 32 0M32 16a32 32 0 0 1 64 0M40 16a24 24 0 0 1 48 0M48 16a16 16 0 0 1 32 0'/%3E%3C/g%3E%3C/svg%3E");
+  background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='%23111c2e' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.2'%3E%3Cpath d='M-32 16a32 32 0 0 1 64 0z'/%3E%3Cpath fill='none' d='M-21 16a21 21 0 0 1 42 0M-10 16a10 10 0 0 1 20 0'/%3E%3Cpath d='M32 16a32 32 0 0 1 64 0z'/%3E%3Cpath fill='none' d='M43 16a21 21 0 0 1 42 0M54 16a10 10 0 0 1 20 0'/%3E%3Cpath d='M0 32a32 32 0 0 1 64 0z'/%3E%3Cpath fill='none' d='M11 32a21 21 0 0 1 42 0M22 32a10 10 0 0 1 20 0'/%3E%3Cpath d='M-32 48a32 32 0 0 1 64 0z'/%3E%3Cpath fill='none' d='M-21 48a21 21 0 0 1 42 0M-10 48a10 10 0 0 1 20 0'/%3E%3Cpath d='M32 48a32 32 0 0 1 64 0z'/%3E%3Cpath fill='none' d='M43 48a21 21 0 0 1 42 0M54 48a10 10 0 0 1 20 0'/%3E%3C/g%3E%3C/svg%3E");
   font:300 1.12rem/1.65 "Jost",ui-sans-serif,system-ui,sans-serif}
 h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:800;line-height:1.08;margin:0}
 a{color:inherit}
@@ -39,20 +39,20 @@ p{margin:0 0 1rem}
 .top nav a:hover{color:var(--fire3)}
 
 /* Hero: papperstrana i rörligt ljus */
-.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:1rem;min-height:min(72vh,600px);padding:1rem 0 2rem}
-.hero h1{font-size:clamp(2.6rem,7.5vw,4.6rem);text-wrap:balance}
-.hero .role{font-size:1.3rem;color:var(--fire3);margin:.7rem 0 1.4rem;letter-spacing:.03em}
-.hero .lede{color:var(--soft);max-width:34ch}
-.seal{display:inline-grid;place-items:center;width:.95em;height:.95em;margin-left:.25em;vertical-align:.12em;
-  background:var(--fire);color:var(--paper);border-radius:6px;font-size:.45em;font-weight:800;transform:rotate(-4deg)}
-.crane{position:relative;aspect-ratio:48/36;width:100%}
-.crane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero{text-align:center;padding:clamp(3rem,12vh,7rem) 0 clamp(3rem,9vh,5rem)}
+.hero h1{font-size:clamp(2.8rem,9vw,5.2rem);text-wrap:balance}
+.hero .role{font-size:1.35rem;color:var(--fire3);margin:.8rem 0 1.2rem;letter-spacing:.03em}
+.hero .lede{color:var(--soft);max-width:38ch;margin:0 auto 2rem}
+.hero .cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero .cta a{text-decoration:none;padding:.6rem 1.6rem;border-radius:3px;font-weight:500}
+.hero .cta .main{background:var(--fire);color:var(--paper);box-shadow:3px 3px 0 #000}
+.hero .cta .ghost{border:1.5px solid var(--soft);color:var(--text)}
 
 /* Hängande skyltar */
 .hang{display:flex;justify-content:center;margin:4.5rem 0 2.2rem;position:relative;z-index:0}
 .hang .drop{position:relative;will-change:transform}
-.hang .swing{position:relative;transform-origin:50% -84px;transform:rotate(var(--sway,0deg))}
-.hang .str{position:absolute;bottom:100%;width:2px;height:84px;background:linear-gradient(to top,#d8cfbf,rgba(216,207,191,0))}
+.hang .swing{position:relative;transform-origin:50% -120px;transform:rotate(var(--sway,0deg))}
+.hang .str{position:absolute;bottom:100%;width:2px;height:104px;background:#cfc6b6}
 .hang .str.l{left:22%}.hang .str.r{right:22%}
 .hang h2{position:relative;background:var(--paper);color:var(--ink);font-size:clamp(1.9rem,5.5vw,2.8rem);padding:.45rem 1.6rem .55rem;border-radius:4px;
   box-shadow:0 10px 24px rgba(0,0,0,.35);clip-path:polygon(0 0,100% 0,100% 72%,94% 100%,0 100%)}
@@ -78,8 +78,9 @@ p{margin:0 0 1rem}
 .card .shot:hover img{transform:scale(1.04)}
 .card h3{font-size:2.2rem;text-align:center;margin:1.1rem 0 .2rem}
 .card .meta{text-align:center;color:var(--ink-soft);font-size:1rem}
-.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:auto 0 1.2rem;padding:0;list-style:none}
-.facts li{font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:3px;padding:.15rem .5rem;color:var(--accent)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 0;margin:auto 0 1.2rem;padding:0;list-style:none}
+.facts li{font-size:.82rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.facts li+li::before{content:"·";margin:0 .6rem;color:var(--ink-soft)}
 .btn{align-self:center;background:var(--accent);color:var(--paper);text-decoration:none;padding:.6rem 1.7rem;border-radius:3px;font-weight:500;letter-spacing:.03em;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
 .card.fire{--accent:var(--fire)} .card.water{--accent:var(--water)}
@@ -111,14 +112,13 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 .fface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .fflap{position:absolute;inset:0;transform-style:preserve-3d}
 .fshade{position:absolute;inset:0;background:#1a120c;opacity:0}
+.fblank{position:absolute;inset:0;background:var(--paper)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .fold{visibility:visible}
 }
 @media (max-width:760px){
-  .hero{grid-template-columns:1fr;min-height:0;padding-top:0}
-  .crane{order:-1;max-width:330px;margin:0 auto}
   .stats,.recs{grid-template-columns:1fr}
   .about{grid-template-columns:1fr}
 }
@@ -139,13 +139,10 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 <main id="top">
   <div class="wrap">
     <section class="hero">
-      <div>
-        <h1>Fredrik Arvidsson<span class="seal" aria-hidden="true">光</span></h1>
-        <p class="role">Lighting Artist &amp; Level Designer</p>
-        <p class="lede">Guiding players with light, shadow and space. Most recently at Fatshark on Darktide.</p>
-      </div>
-      <!-- Papperstrana: ljuset vandrar över ytorna (följer musen / scrollen) -->
-      <div class="crane" aria-hidden="true"><svg viewBox="0 0 480 360" id="crane"></svg></div>
+      <h1>Fredrik Arvidsson</h1>
+      <p class="role">Lighting Artist &amp; Level Designer</p>
+      <p class="lede">Guiding players with light, shadow and space. Most recently at Fatshark on Darktide.</p>
+      <div class="cta"><a class="main" href="#projects">See projects</a><a class="ghost" href="https://drive.google.com/file/d/1T9EPwI_9VJapQ-sz4_fFQ97PsIJtFPOl/view?usp=sharing">CV</a></div>
     </section>
 
     <div class="sheet stats fold" data-fold="accordion" data-back="#e2d5bc">
@@ -230,76 +227,44 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 <script>
 (function(){
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- Papperstrana: varje yta får färg efter var ljuset står ---------- */
-var CR = [ // [punkter, normal]  ritordning: bakre vinge, hals, stjärt, kropp, främre vinge
-  ['240,205 180,210 116,46',  [-.62,-.35,.7]],
-  ['240,205 116,46 214,150',  [-.18,-.55,.8]],
-  ['184,214 214,228 66,112',  [-.55,-.62,.56]],
-  ['66,112 86,116 46,150',    [-.75,.35,.56]],
-  ['266,228 298,214 446,100', [.52,-.62,.58]],
-  ['266,228 446,100 300,236', [.3,.3,.9]],
-  ['180,210 240,205 240,258', [-.45,.5,.74]],
-  ['240,205 300,210 240,258', [.45,.5,.74]],
-  ['240,205 300,210 392,28',  [.62,-.42,.66]],
-  ['240,205 392,28 276,142',  [.15,-.25,.95]]
-];
-function hex(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
-function mix(a,b,t){ return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'; }
-var COOL = hex('#29497a'), PAPER = hex('#e9dcc3'), WARM = hex('#ffd29a');
-var svg = document.getElementById('crane');
-svg.innerHTML =
-  '<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".32"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>'+
-  '<radialGradient id="floor"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>'+
-  '<circle id="cr-glow" cx="240" cy="160" r="190" fill="url(#glow)"/>'+
-  '<ellipse id="cr-floor" cx="250" cy="300" rx="150" ry="16" fill="url(#floor)"/>'+
-  CR.map(function(f,i){ return '<polygon id="cf'+i+'" points="'+f[0]+'" stroke="#1a2233" stroke-opacity=".55" stroke-width="1.3" stroke-linejoin="round"/>'; }).join('');
-var faces = CR.map(function(f,i){ return document.getElementById('cf'+i); });
-var glow = document.getElementById('cr-glow'), floor = document.getElementById('cr-floor');
-var lightA = -2.2, lightTarget = -2.2, pointer = null;
-function shade(a){
-  var L = [Math.cos(a), Math.sin(a), .75], n = Math.hypot(L[0],L[1],L[2]); L = L.map(function(v){return v/n});
-  CR.forEach(function(f,i){
-    var N = f[1], d = N[0]*L[0]+N[1]*L[1]+N[2]*L[2];
-    var b = Math.max(0, Math.min(1, (d+.15)/1.1));
-    faces[i].setAttribute('fill', b < .55 ? mix(COOL, PAPER, b/.55) : mix(PAPER, WARM, (b-.55)/.45));
-  });
-  glow.setAttribute('cx', 240 + Math.cos(a)*110); glow.setAttribute('cy', 160 + Math.sin(a)*80);
-  floor.setAttribute('cx', 250 - Math.cos(a)*40);
-}
-shade(lightA);
-if (!reduce){
-  window.addEventListener('pointermove', function(e){
-    var r = svg.getBoundingClientRect();
-    pointer = Math.atan2(e.clientY-(r.top+r.height*.45), e.clientX-(r.left+r.width/2));
-  }, {passive:true});
+var folds = [].slice.call(document.querySelectorAll('.fold'));
+var hangEls = [].slice.call(document.querySelectorAll('.hang'));
+if (reduce || !Element.prototype.animate){
+  folds.forEach(function(f){ f.style.visibility='visible'; });
+  return;
 }
 
-/* ---------- Origami: papperet viks ut på tre sätt ----------
+/* ---------- Origami, styrd av scrollpositionen ----------
+   Varje papper viks ut i takt med att det scrollas upp i bild och viks ihop igen när du scrollar tillbaka.
    accordion = remsor uppifrån och ner
    gate      = två flikar öppnas symmetriskt från mitten
    diagonal  = fyra hörn vikta in mot mitten öppnas parvis (romb till rektangel) */
+function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; }
 function poly(pts){ return 'polygon('+pts.map(function(p){return p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px'}).join(',')+')'; }
 function grow(pts, cx, cy, px){ return pts.map(function(p){ var dx=p[0]-cx, dy=p[1]-cy, l=Math.hypot(dx,dy)||1; return [p[0]+dx/l*px, p[1]+dy/l*px]; }); }
 
-function unfold(el, delay){
-  var W = el.offsetWidth, H = el.offsetHeight, kind = el.getAttribute('data-fold') || 'accordion';
+function build(F){
+  var el = F.el, W = el.offsetWidth, H = el.offsetHeight, kind = el.getAttribute('data-fold') || 'accordion';
   var back = el.getAttribute('data-back') || '#e2d5bc';
-  if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+  if (F.stage) F.stage.remove();
   var stage = document.createElement('div'); stage.className = 'fold-stage'; stage.setAttribute('aria-hidden','true');
+  F.stage = stage; F.flaps = []; F.W = W; F.H = H; F.state = '';
 
   function clone(){
     var c = el.cloneNode(true); c.classList.remove('fold'); c.removeAttribute('id');
     c.querySelectorAll('[id]').forEach(function(x){ x.removeAttribute('id'); });
+    var st = c.querySelector('.fold-stage'); if (st) st.remove();
     c.style.cssText += ';position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px;margin:0;visibility:visible;box-shadow:none;transition:none';
     return c;
   }
   function base(pts){
     var f = document.createElement('div'); f.className='fface'; f.style.clipPath = poly(pts);
-    f.appendChild(clone()); stage.appendChild(f);
+    f.appendChild(clone());
+    var b = document.createElement('div'); b.className='fblank'; f.appendChild(b);  // innehållet "trycks fram" när papperet öppnas
+    stage.appendChild(f); F.blank = b;
   }
-  // en flik: framsida (innehåll) + baksida (färgat papper), roterar kring ett gångjärn
-  function flap(pts, hinge, axis, start){
+  function flap(pts, hinge, axis, start, a, b, hideBefore){
     var c = document.createElement('div'); c.className='fflap';
     c.style.transformOrigin = hinge[0]+'px '+hinge[1]+'px';
     var fr = document.createElement('div'); fr.className='fface'; fr.style.clipPath = poly(pts);
@@ -310,96 +275,96 @@ function unfold(el, delay){
     bk.style.transform = 'rotateY(180deg)';
     bk.style.background = 'linear-gradient(135deg, rgba(255,255,255,.10), rgba(0,0,0,.14)),' + back;
     c.appendChild(fr); c.appendChild(bk); stage.appendChild(c);
-    var rot = function(d){ return 'rotate3d('+axis[0]+','+axis[1]+',0,'+d+'deg)'; };
-    c.style.transform = rot(start);
-    return {el:c, sh:sh, from:rot(start), to:rot(0)};
+    F.flaps.push({el:c, sh:sh, axis:axis, start:start, a:a, b:b, hide:hideBefore, last:-1});
   }
 
-  var steps = [], hidden = [];
   if (kind === 'diagonal'){
     var cx=W/2, cy=H/2;
     base(grow([[cx,0],[W,cy],[cx,H],[0,cy]], cx, cy, .8));
-    var tl = flap([[0,0],[cx,0],[0,cy]],   [W/4,H/4],     [ W/2,-H/2], 180);
-    var tr = flap([[cx,0],[W,0],[W,cy]],   [W*.75,H/4],   [ W/2, H/2], 180);
-    var br = flap([[W,cy],[W,H],[cx,H]],   [W*.75,H*.75], [-W/2, H/2], 180);
-    var bl = flap([[cx,H],[0,H],[0,cy]],   [W/4,H*.75],   [-W/2,-H/2], 180);
-    steps = [[tl,br],[tr,bl]];
+    flap([[0,0],[cx,0],[0,cy]],  [W/4,H/4],     [ W/2,-H/2], 180, .1, .66);
+    flap([[W,cy],[W,H],[cx,H]],  [W*.75,H*.75], [-W/2, H/2], 180, .1, .66);
+    flap([[cx,0],[W,0],[W,cy]],  [W*.75,H/4],   [ W/2, H/2], 180, .36, .94);
+    flap([[cx,H],[0,H],[0,cy]],  [W/4,H*.75],   [-W/2,-H/2], 180, .36, .94);
   } else if (kind === 'gate'){
     base([[W/4-.5,0],[W*.75+.5,0],[W*.75+.5,H],[W/4-.5,H]]);
-    var L = flap([[0,0],[W/4,0],[W/4,H],[0,H]],       [W/4,H/2],   [0,1],  180);
-    var R = flap([[W*.75,0],[W,0],[W,H],[W*.75,H]],   [W*.75,H/2], [0,1], -180);
-    steps = [[L,R]];
+    flap([[0,0],[W/4,0],[W/4,H],[0,H]],     [W/4,H/2],   [0,1],  180, .1, .94);
+    flap([[W*.75,0],[W,0],[W,H],[W*.75,H]], [W*.75,H/2], [0,1], -180, .1, .94);
   } else {
-    var n = Math.max(2, Math.min(3, Math.round(H/200))), h = H/n;
+    var n = Math.max(2, Math.min(3, Math.round(H/220))), h = H/n;
     base([[0,0],[W,0],[W,h+.6],[0,h+.6]]);
+    var span = (.94-.1)/(n-1);
     for (var k=1;k<n;k++){
-      var f = flap([[0,k*h],[W,k*h],[W,(k+1)*h+(k<n-1?.6:0)],[0,(k+1)*h+(k<n-1?.6:0)]], [W/2,k*h], [1,0], -180);
-      steps.push([f]); if (k>1){ f.el.style.visibility='hidden'; hidden.push(f); }
+      var a = .1 + (k-1)*span*.85, b = Math.min(.94, a + span*1.15);
+      flap([[0,k*h],[W,k*h],[W,(k+1)*h+(k<n-1?.6:0)],[0,(k+1)*h+(k<n-1?.6:0)]], [W/2,k*h], [1,0], -180, a, b, k>1);
     }
   }
   el.appendChild(stage);
-
-  var DUR = 1000, EASE = 'cubic-bezier(.6,.02,.3,1)', GAP = kind === 'diagonal' ? 380 : 620;
-  setTimeout(function(){
-    stage.animate([{opacity:0, transform:'translateY(22px) scale(.96)'},{opacity:1, transform:'none'}],{duration:600, easing:'cubic-bezier(.2,.7,.3,1)', fill:'both'});
-    var last;
-    steps.forEach(function(group, si){
-      group.forEach(function(f){
-        var opt = {duration:DUR, delay:380 + si*GAP, easing:EASE, fill:'both'};
-        if (f.el.style.visibility === 'hidden') setTimeout(function(){ f.el.style.visibility='visible'; }, opt.delay);
-        last = f.el.animate([{transform:f.from},{transform:f.to}], opt);
-        f.sh.animate([{opacity:.38},{opacity:.38, offset:.4},{opacity:0}], opt);
-      });
-    });
-    last.onfinish = function(){
-      el.classList.add('flat'); el.style.visibility='visible'; stage.remove();
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.remove('flat'); }); });
-    };
-  }, delay);
+  F.dirty = false;
 }
 
-var folds = document.querySelectorAll('.fold');
-if (reduce || !('IntersectionObserver' in window) || !Element.prototype.animate){
-  folds.forEach(function(f){ f.style.visibility='visible'; });
-} else {
-  var batch = 0, batchT;
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (!en.isIntersecting) return;
-      io.unobserve(en.target);
-      unfold(en.target, batch*260); batch++;
-      clearTimeout(batchT); batchT = setTimeout(function(){ batch = 0; }, 80);
-    });
-  }, {threshold:.2, rootMargin:'0px 0px -8% 0px'});
-  folds.forEach(function(f){ io.observe(f); });
+function apply(F, p){
+  if (p >= .999){
+    if (F.state !== 'open'){ if (F.stage) F.stage.style.display='none'; F.el.style.visibility='visible'; F.state='open'; }
+    return;
+  }
+  if (!F.stage || F.dirty) build(F);
+  if (F.state !== 'folding'){ F.stage.style.display=''; F.el.style.visibility='hidden'; F.state='folding'; }
+  var e = ease(clamp(p/.1));
+  F.stage.style.opacity = e.toFixed(3);
+  F.stage.style.transform = 'translateY('+((1-e)*26).toFixed(1)+'px) scale('+(.93+.07*e).toFixed(4)+')';
+  F.blank.style.opacity = (1 - ease(clamp((p-.2)/.6))).toFixed(3);
+  F.flaps.forEach(function(f){
+    var t = clamp((p-f.a)/(f.b-f.a)); if (t === f.last) return; f.last = t;
+    var s = ease(t), ang = f.start*(1-s);
+    f.el.style.transform = 'rotate3d('+f.axis[0]+','+f.axis[1]+',0,'+ang.toFixed(2)+'deg)';
+    f.sh.style.opacity = (.34*Math.pow(1-s, 1.4)).toFixed(3);
+    if (f.hide) f.el.style.visibility = t > 0 ? 'visible' : 'hidden';
+  });
 }
 
-/* ---------- Skyltar sänks ner i takt med scrollen, gungar lite ---------- */
-if (reduce) return;
-var hangs = [].map.call(document.querySelectorAll('.hang'), function(h){
-  return {el:h, drop:h.querySelector('.drop'), swing:h.querySelector('.swing'), y:-150, v:0};
+var F = folds.map(function(el){ return {el:el, p:-1, shown:-1}; });
+if ('ResizeObserver' in window){
+  var ro = new ResizeObserver(function(list){
+    list.forEach(function(en){ F.forEach(function(f){ if (f.el === en.target && f.W && (Math.abs(f.W-f.el.offsetWidth)>1 || Math.abs(f.H-f.el.offsetHeight)>1)) f.dirty = true; }); });
+  });
+  folds.forEach(function(el){ ro.observe(el); });
+}
+
+/* ---------- Skyltar: sänks ner från rutan ovanför i takt med scrollen ---------- */
+var hangs = hangEls.map(function(h){
+  var prev = h.previousElementSibling;
+  return {el:h, prev:prev, prevF:F.filter(function(f){ return f.el === prev; })[0], drop:h.querySelector('.drop'), swing:h.querySelector('.swing'), y:null, v:0};
 });
+
 var lastY = scrollY, lastT = performance.now(), vel = 0, sw = 0, swv = 0;
 function frame(t){
   var dt = Math.min(.05, (t-lastT)/1000) || .016; lastT = t;
   var y = scrollY; vel += ((y-lastY)/dt - vel) * .12; lastY = y;
   var vh = innerHeight;
-  hangs.forEach(function(h){
-    var top = h.el.getBoundingClientRect().top;
-    var prog = Math.max(0, Math.min(1, (vh*1.02 - top) / (vh*.32)));
-    var target = (1-prog) * -150;
-    h.v += ((target - h.y)*90 - h.v*11) * dt; h.y += h.v*dt;   // lätt fjädring
-    h.drop.style.transform = 'translateY('+h.y.toFixed(1)+'px)';
-    h.drop.style.opacity = Math.max(0, Math.min(1, 1 + h.y/60)).toFixed(2);
+
+  F.forEach(function(f){
+    var r = f.el.getBoundingClientRect();
+    var target = clamp((vh*.98 - r.top) / (vh*.36));
+    if (f.p < 0) f.p = target;
+    f.p += (target - f.p) * Math.min(1, dt*7);
+    if (Math.abs(target - f.p) < .002) f.p = target;
+    if (f.p !== f.shown || f.dirty){ apply(f, f.p); f.shown = f.p; }
   });
-  var st = Math.max(-3, Math.min(3, -vel/450));
-  swv += ((st - sw)*40 - swv*7) * dt; sw += swv*dt;
+
+  hangs.forEach(function(h){
+    var r = h.el.getBoundingClientRect();
+    var hidden = h.prev ? -(r.top - h.prev.getBoundingClientRect().bottom + h.drop.offsetHeight + 8) : -160;
+    var prevOpen = !h.prevF || h.prevF.state === 'open';
+    var prog = prevOpen ? clamp((vh*.98 - r.top) / (vh*.3)) : 0;
+    h.drop.style.visibility = (!prevOpen && Math.abs(h.y - hidden) < 3) ? 'hidden' : '';
+    var target = (1-ease(prog)) * hidden;
+    if (h.y === null) h.y = target;
+    h.v += ((target - h.y)*80 - h.v*12) * dt; h.y += h.v*dt;
+    h.drop.style.transform = 'translateY('+h.y.toFixed(1)+'px)';
+  });
+  var st = Math.max(-2.5, Math.min(2.5, -vel/500));
+  swv += ((st - sw)*40 - swv*8) * dt; sw += swv*dt;
   hangs.forEach(function(h, i){ h.swing.style.setProperty('--sway', (sw*(i%2?1.1:1)).toFixed(2)+'deg'); });
-  // ljuset på tranan: följer musen om den finns, annars scrollen + långsam drift
-  lightTarget = pointer !== null ? pointer : -2.2 + Math.sin(t/4000)*.5 + y/500;
-  var d = Math.atan2(Math.sin(lightTarget-lightA), Math.cos(lightTarget-lightA));
-  lightA += d * Math.min(1, dt*3);
-  shade(lightA);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
