@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of Fredrik Arvidsson, lighting artist and level designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ===== EXPERIMENT: origami. Originalet ligger kvar i index.html ===== */
 :root{
@@ -33,20 +33,17 @@ a{color:inherit}
 p{margin:0 0 1rem}
 
 /* Topp */
-.top{display:flex;justify-content:flex-end;padding:1rem 1.25rem;max-width:1040px;margin:0 auto;position:relative;z-index:3}
-.top nav{display:flex;gap:1.4rem;font-size:1rem;flex-wrap:wrap}
-.top nav a{text-decoration:none;color:var(--soft)}
+.top{display:flex;justify-content:center;padding:1.6rem 1.25rem 0;position:relative;z-index:3}
+.top nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 2.6rem;padding:.7rem 2.2rem;background:var(--night2);
+  border:1.5px solid #cfc6b6;border-radius:5px;outline:1px solid rgba(207,198,182,.35);outline-offset:4px}
+.top nav a{text-decoration:none;color:var(--text);font-weight:600;font-size:1.02rem;letter-spacing:.06em}
 .top nav a:hover{color:var(--fire3)}
 
 /* Hero: papperstrana i rörligt ljus */
 .hero{text-align:center;padding:clamp(3rem,12vh,7rem) 0 clamp(3rem,9vh,5rem)}
 .hero h1{font-size:clamp(2.8rem,9vw,5.2rem);text-wrap:balance}
 .hero .role{font-size:1.35rem;color:var(--fire3);margin:.8rem 0 1.2rem;letter-spacing:.03em}
-.hero .lede{color:var(--soft);max-width:38ch;margin:0 auto 2rem}
-.hero .cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-.hero .cta a{text-decoration:none;padding:.6rem 1.6rem;border-radius:3px;font-weight:500}
-.hero .cta .main{background:var(--fire);color:var(--paper);box-shadow:3px 3px 0 #000}
-.hero .cta .ghost{border:1.5px solid var(--soft);color:var(--text)}
+.hero .lede{color:var(--soft);max-width:38ch;margin:0 auto}
 
 /* Hängande skyltar */
 .hang{display:flex;justify-content:center;margin:4.5rem 0 2.2rem;position:relative;z-index:0}
@@ -71,14 +68,17 @@ p{margin:0 0 1rem}
 .stat p{margin:0 auto;max-width:28ch;color:var(--ink-soft)}
 
 /* Projektkort */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.75rem}
-.card{position:relative;padding:1.25rem 1.25rem 1.5rem;display:flex;flex-direction:column}
+.cards{display:grid;grid-template-columns:1fr;gap:2.5rem}
+.card{position:relative;padding:1.5rem;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 2rem;align-items:center}
+.card .shot{align-self:center}
+.card .body{display:flex;flex-direction:column}
+.card .body h3{margin-top:0}
 .card .shot{display:block;aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:var(--paper2);border:2px solid var(--ink)}
 .card .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
 .card .shot:hover img{transform:scale(1.04)}
 .card h3{font-size:2.2rem;text-align:center;margin:1.1rem 0 .2rem}
 .card .meta{text-align:center;color:var(--ink-soft);font-size:1rem}
-.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 0;margin:auto 0 1.2rem;padding:0;list-style:none}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 0;margin:.3rem 0 1.4rem;padding:0;list-style:none}
 .facts li{font-size:.82rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .facts li+li::before{content:"·";margin:0 .6rem;color:var(--ink-soft)}
 .btn{align-self:center;background:var(--accent);color:var(--paper);text-decoration:none;padding:.6rem 1.7rem;border-radius:3px;font-weight:500;letter-spacing:.03em;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
@@ -119,6 +119,10 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
   .js .fold{visibility:visible}
 }
 @media (max-width:760px){
+  .card{grid-template-columns:1fr}
+  .card .shot{grid-row:auto;margin-bottom:.4rem}
+  .card .body h3{margin-top:1rem}
+  .top nav{gap:.4rem 1.4rem;padding:.6rem 1.2rem}
   .stats,.recs{grid-template-columns:1fr}
   .about{grid-template-columns:1fr}
 }
@@ -142,10 +146,9 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
       <h1>Fredrik Arvidsson</h1>
       <p class="role">Lighting Artist &amp; Level Designer</p>
       <p class="lede">Guiding players with light, shadow and space. Most recently at Fatshark on Darktide.</p>
-      <div class="cta"><a class="main" href="#projects">See projects</a><a class="ghost" href="https://drive.google.com/file/d/1T9EPwI_9VJapQ-sz4_fFQ97PsIJtFPOl/view?usp=sharing">CV</a></div>
     </section>
 
-    <div class="sheet stats fold" data-fold="accordion" data-back="#e2d5bc">
+    <div class="sheet stats fold" data-fold="accordion">
       <div class="stat">
         <div class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 33h14M19 39h10M24 6a13 13 0 0 0-7 24h14A13 13 0 0 0 24 6z"/></svg></div>
         <h3>Lighting</h3>
@@ -165,21 +168,25 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
     <div class="hang" id="projects"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Projects</h2></div></div></div>
     <div class="cards">
-      <article class="sheet card fire fold" data-fold="diagonal" data-back="#c23a22">
+      <article class="sheet card fire fold" data-fold="diagonal">
         <a class="shot" href="darktide.html" aria-label="Darktide breakdown"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image22.jpg?v=daaccdf2" alt="Darktide screenshot" onerror="this.remove()"></a>
+        <div class="body">
         <h3>Darktide</h3>
         <p class="meta">Internship at Fatshark, 2025</p>
         <p>4-player co-op horde shooter in the Warhammer 40,000 universe. I owned the lighting for Team Red's releases and worked on an unannounced level design project.</p>
         <ul class="facts"><li>8 months</li><li>Stingray</li><li>Lighting</li><li>Level design</li></ul>
         <a class="btn" href="darktide.html">See breakdown</a>
+        </div>
       </article>
-      <article class="sheet card water fold" data-fold="diagonal" data-back="#2c66a8">
+      <article class="sheet card water fold" data-fold="diagonal">
         <a class="shot" href="http://fuse.fredrik-arvidsson.com" aria-label="Fuse project"><img src="https://fuse.fredrik-arvidsson.com/assets/images/image06.jpg?v=49bc0a43" alt="Fuse screenshot" onerror="this.remove()"></a>
+        <div class="body">
         <h3>Fuse</h3>
         <p class="meta">Team project, Nov 2024 to May 2025</p>
         <p>Cozy puzzle platformer where you play origami characters exploring a vast world through puzzles, combat and platforming.</p>
         <ul class="facts"><li>Unreal Engine</li><li>Lighting</li><li>Level design</li><li>Music &amp; SFX</li></ul>
         <a class="btn" href="http://fuse.fredrik-arvidsson.com">See project</a>
+        </div>
       </article>
     </div>
 
@@ -192,7 +199,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
       </div>
     </section>
 
-    <div class="sheet info fold" data-fold="gate" data-back="#2c66a8">
+    <div class="sheet info fold" data-fold="gate">
       <div>
         <h3>Engine &amp; tools</h3>
         <ul>
@@ -215,9 +222,9 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
     <div class="hang" id="recommendations"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Recommendations</h2></div></div></div>
     <div class="recs">
-      <blockquote class="sheet rec fold" data-fold="diagonal" data-back="#c23a22"><span class="todo">TODO: quote from a colleague or supervisor.</span><cite>Name, title</cite></blockquote>
-      <blockquote class="sheet rec fold" data-fold="diagonal" data-back="#2c66a8"><span class="todo">TODO: second quote.</span><cite>Name, title</cite></blockquote>
-      <blockquote class="sheet rec fold" data-fold="diagonal" data-back="#e2d5bc"><span class="todo">TODO: third quote.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec fold" data-fold="diagonal"><span class="todo">TODO: quote from a colleague or supervisor.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec fold" data-fold="diagonal"><span class="todo">TODO: second quote.</span><cite>Name, title</cite></blockquote>
+      <blockquote class="sheet rec fold" data-fold="diagonal"><span class="todo">TODO: third quote.</span><cite>Name, title</cite></blockquote>
     </div>
   </div>
 </main>
@@ -229,7 +236,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 var folds = [].slice.call(document.querySelectorAll('.fold'));
 var hangEls = [].slice.call(document.querySelectorAll('.hang'));
-if (reduce || !Element.prototype.animate){
+if (reduce){
   folds.forEach(function(f){ f.style.visibility='visible'; });
   return;
 }
@@ -239,17 +246,32 @@ if (reduce || !Element.prototype.animate){
    accordion = remsor uppifrån och ner
    gate      = två flikar öppnas symmetriskt från mitten
    diagonal  = fyra hörn vikta in mot mitten öppnas parvis (romb till rektangel) */
+var BACK = '#e0d4bd';   // baksidan: en mörkare nyans av papperet
+var R = 5;              // hörnradie, samma som korten
 function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
 function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; }
-function poly(pts){ return 'polygon('+pts.map(function(p){return p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px'}).join(',')+')'; }
-function grow(pts, cx, cy, px){ return pts.map(function(p){ var dx=p[0]-cx, dy=p[1]-cy, l=Math.hypot(dx,dy)||1; return [p[0]+dx/l*px, p[1]+dy/l*px]; }); }
+// rundad polygon som clip-path. v = [x, y, ärHörn]. Hörn på kortets ytterkant får radie R,
+// vikkanter får radien rs (rundade när papperet är hopvikt, raka när det är utvikt)
+function rpath(v, rc, rs){
+  var n = v.length, d = '';
+  for (var i=0;i<n;i++){
+    var P = v[(i+n-1)%n], V = v[i], N = v[(i+1)%n];
+    var r = V[2] ? rc : rs;
+    var lp = Math.hypot(P[0]-V[0], P[1]-V[1]) || 1, ln = Math.hypot(N[0]-V[0], N[1]-V[1]) || 1;
+    var a = Math.min(r/lp, .45), b = Math.min(r/ln, .45);
+    var A = [V[0]+(P[0]-V[0])*a, V[1]+(P[1]-V[1])*a], B = [V[0]+(N[0]-V[0])*b, V[1]+(N[1]-V[1])*b];
+    d += (i ? 'L' : 'M') + A[0].toFixed(1)+' '+A[1].toFixed(1) + 'Q' + V[0].toFixed(1)+' '+V[1].toFixed(1)+' '+B[0].toFixed(1)+' '+B[1].toFixed(1);
+  }
+  return 'path("'+d+'Z")';
+}
 
 function build(F){
   var el = F.el, W = el.offsetWidth, H = el.offsetHeight, kind = el.getAttribute('data-fold') || 'accordion';
-  var back = el.getAttribute('data-back') || '#e2d5bc';
   if (F.stage) F.stage.remove();
   var stage = document.createElement('div'); stage.className = 'fold-stage'; stage.setAttribute('aria-hidden','true');
-  F.stage = stage; F.flaps = []; F.W = W; F.H = H; F.state = '';
+  F.stage = stage; F.flaps = []; F.W = W; F.H = H; F.state = ''; F.lastBase = -1;
+  function isCorner(x,y){ return (x<1||x>W-1) && (y<1||y>H-1); }
+  function V(x,y){ return [x, y, isCorner(x,y)]; }
 
   function clone(){
     var c = el.cloneNode(true); c.classList.remove('fold'); c.removeAttribute('id');
@@ -258,44 +280,55 @@ function build(F){
     c.style.cssText += ';position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px;margin:0;visibility:visible;box-shadow:none;transition:none';
     return c;
   }
-  function base(pts){
-    var f = document.createElement('div'); f.className='fface'; f.style.clipPath = poly(pts);
+  function base(v){
+    // väx bassidan en halv pixel mot vikkanterna så inga springor syns, men aldrig utanför kortet
+    var cx = W/2, cy = H/2;
+    F.baseV = v.map(function(p){
+      var dx=p[0]-cx, dy=p[1]-cy, l=Math.hypot(dx,dy)||1;
+      return [Math.max(0,Math.min(W,p[0]+dx/l*.6)), Math.max(0,Math.min(H,p[1]+dy/l*.6)), p[2]];
+    });
+    var f = document.createElement('div'); f.className='fface';
     f.appendChild(clone());
-    var b = document.createElement('div'); b.className='fblank'; f.appendChild(b);  // innehållet "trycks fram" när papperet öppnas
-    stage.appendChild(f); F.blank = b;
+    var b = document.createElement('div'); b.className='fblank'; b.style.background = BACK; f.appendChild(b);
+    stage.appendChild(f); F.base = f; F.blank = b;
   }
-  function flap(pts, hinge, axis, start, a, b, hideBefore){
+  function flap(v, hinge, axis, start, a, b, hideBefore){
     var c = document.createElement('div'); c.className='fflap';
     c.style.transformOrigin = hinge[0]+'px '+hinge[1]+'px';
-    var fr = document.createElement('div'); fr.className='fface'; fr.style.clipPath = poly(pts);
+    var fr = document.createElement('div'); fr.className='fface';
     fr.appendChild(clone());
     var sh = document.createElement('div'); sh.className='fshade'; fr.appendChild(sh);
     var bk = document.createElement('div'); bk.className='fface';
-    bk.style.clipPath = poly(pts.map(function(p){ return [W-p[0], p[1]]; }));
+    bk.style.clipPath = rpath(v.map(function(p){ return [W-p[0], p[1], true]; }), R, R);
     bk.style.transform = 'rotateY(180deg)';
-    bk.style.background = 'linear-gradient(135deg, rgba(255,255,255,.10), rgba(0,0,0,.14)),' + back;
+    bk.style.background = 'linear-gradient(135deg, rgba(255,255,255,.08), rgba(0,0,0,.06)),' + BACK;
+    bk.style.display = 'none';
     c.appendChild(fr); c.appendChild(bk); stage.appendChild(c);
-    F.flaps.push({el:c, sh:sh, axis:axis, start:start, a:a, b:b, hide:hideBefore, last:-1});
+    // framsidan växer en knapp pixel inåt mot bassidan så vikkanten aldrig syns som en tunn linje
+    var gx = v.reduce(function(s,p){return s+p[0]},0)/v.length, gy = v.reduce(function(s,p){return s+p[1]},0)/v.length;
+    var vg = v.map(function(p){ var dx=p[0]-gx, dy=p[1]-gy, l=Math.hypot(dx,dy)||1;
+      return [Math.max(0,Math.min(W,p[0]+dx/l*1.2)), Math.max(0,Math.min(H,p[1]+dy/l*1.2)), p[2]]; });
+    F.flaps.push({el:c, fr:fr, bk:bk, sh:sh, v:vg, axis:axis, start:start, a:a, b:b, hide:hideBefore, last:-1, back:null});
   }
 
   if (kind === 'diagonal'){
     var cx=W/2, cy=H/2;
-    base(grow([[cx,0],[W,cy],[cx,H],[0,cy]], cx, cy, .8));
-    flap([[0,0],[cx,0],[0,cy]],  [W/4,H/4],     [ W/2,-H/2], 180, .1, .66);
-    flap([[W,cy],[W,H],[cx,H]],  [W*.75,H*.75], [-W/2, H/2], 180, .1, .66);
-    flap([[cx,0],[W,0],[W,cy]],  [W*.75,H/4],   [ W/2, H/2], 180, .36, .94);
-    flap([[cx,H],[0,H],[0,cy]],  [W/4,H*.75],   [-W/2,-H/2], 180, .36, .94);
+    base([V(cx,0),V(W,cy),V(cx,H),V(0,cy)]);
+    flap([V(0,0),V(cx,0),V(0,cy)],  [W/4,H/4],     [ W/2,-H/2], 180, .1, .66);
+    flap([V(W,cy),V(W,H),V(cx,H)],  [W*.75,H*.75], [-W/2, H/2], 180, .1, .66);
+    flap([V(cx,0),V(W,0),V(W,cy)],  [W*.75,H/4],   [ W/2, H/2], 180, .36, .94);
+    flap([V(cx,H),V(0,H),V(0,cy)],  [W/4,H*.75],   [-W/2,-H/2], 180, .36, .94);
   } else if (kind === 'gate'){
-    base([[W/4-.5,0],[W*.75+.5,0],[W*.75+.5,H],[W/4-.5,H]]);
-    flap([[0,0],[W/4,0],[W/4,H],[0,H]],     [W/4,H/2],   [0,1],  180, .1, .94);
-    flap([[W*.75,0],[W,0],[W,H],[W*.75,H]], [W*.75,H/2], [0,1], -180, .1, .94);
+    base([V(W/4,0),V(W*.75,0),V(W*.75,H),V(W/4,H)]);
+    flap([V(0,0),V(W/4,0),V(W/4,H),V(0,H)],     [W/4,H/2],   [0,1],  180, .1, .94);
+    flap([V(W*.75,0),V(W,0),V(W,H),V(W*.75,H)], [W*.75,H/2], [0,1], -180, .1, .94);
   } else {
     var n = Math.max(2, Math.min(3, Math.round(H/220))), h = H/n;
-    base([[0,0],[W,0],[W,h+.6],[0,h+.6]]);
+    base([V(0,0),V(W,0),V(W,h),V(0,h)]);
     var span = (.94-.1)/(n-1);
     for (var k=1;k<n;k++){
-      var a = .1 + (k-1)*span*.85, b = Math.min(.94, a + span*1.15);
-      flap([[0,k*h],[W,k*h],[W,(k+1)*h+(k<n-1?.6:0)],[0,(k+1)*h+(k<n-1?.6:0)]], [W/2,k*h], [1,0], -180, a, b, k>1);
+      var a = .1 + (k-1)*span*.85, b = Math.min(.94, a + span*1.15), y2 = (k+1)*h + (k<n-1 ? .6 : 0);
+      flap([V(0,k*h),V(W,k*h),V(W,Math.min(H,y2)),V(0,Math.min(H,y2))], [W/2,k*h], [1,0], -180, a, b, k>1);
     }
   }
   el.appendChild(stage);
@@ -312,12 +345,21 @@ function apply(F, p){
   var e = ease(clamp(p/.1));
   F.stage.style.opacity = e.toFixed(3);
   F.stage.style.transform = 'translateY('+((1-e)*26).toFixed(1)+'px) scale('+(.93+.07*e).toFixed(4)+')';
-  F.blank.style.opacity = (1 - ease(clamp((p-.2)/.6))).toFixed(3);
+  var sb = ease(clamp((p-.1)/.84));
+  if (Math.abs(sb - F.lastBase) > .002){
+    F.lastBase = sb;
+    F.base.style.clipPath = rpath(F.baseV, R, R*(1-sb));
+    F.blank.style.opacity = (1 - ease(clamp((p-.2)/.6))).toFixed(3);
+  }
   F.flaps.forEach(function(f){
     var t = clamp((p-f.a)/(f.b-f.a)); if (t === f.last) return; f.last = t;
-    var s = ease(t), ang = f.start*(1-s);
+    var s = ease(t), ang = f.start*(1-s), back = Math.abs(ang) > 90;
     f.el.style.transform = 'rotate3d('+f.axis[0]+','+f.axis[1]+',0,'+ang.toFixed(2)+'deg)';
-    f.sh.style.opacity = (.34*Math.pow(1-s, 1.4)).toFixed(3);
+    if (back !== f.back){ f.back = back; f.fr.style.display = back ? 'none' : ''; f.bk.style.display = back ? '' : 'none'; }
+    if (!back){
+      f.fr.style.clipPath = rpath(f.v, R, R*(1-s));
+      f.sh.style.opacity = (.3*Math.pow(1-s, 1.4)).toFixed(3);
+    }
     if (f.hide) f.el.style.visibility = t > 0 ? 'visible' : 'hidden';
   });
 }
@@ -330,10 +372,10 @@ if ('ResizeObserver' in window){
   folds.forEach(function(el){ ro.observe(el); });
 }
 
-/* ---------- Skyltar: sänks ner från rutan ovanför i takt med scrollen ---------- */
+/* ---------- Skyltar: fälls ner helt vid en viss position, upp igen vid en annan ---------- */
 var hangs = hangEls.map(function(h){
   var prev = h.previousElementSibling;
-  return {el:h, prev:prev, prevF:F.filter(function(f){ return f.el === prev; })[0], drop:h.querySelector('.drop'), swing:h.querySelector('.swing'), y:null, v:0};
+  return {el:h, prev:prev, prevF:F.filter(function(f){ return f.el === prev; })[0], drop:h.querySelector('.drop'), swing:h.querySelector('.swing'), y:null, v:0, down:false};
 });
 
 var lastY = scrollY, lastT = performance.now(), vel = 0, sw = 0, swv = 0;
@@ -344,7 +386,7 @@ function frame(t){
 
   F.forEach(function(f){
     var r = f.el.getBoundingClientRect();
-    var target = clamp((vh*.98 - r.top) / (vh*.36));
+    var target = clamp((vh*.9 - r.top) / (vh*.38));
     if (f.p < 0) f.p = target;
     f.p += (target - f.p) * Math.min(1, dt*7);
     if (Math.abs(target - f.p) < .002) f.p = target;
@@ -355,12 +397,13 @@ function frame(t){
     var r = h.el.getBoundingClientRect();
     var hidden = h.prev ? -(r.top - h.prev.getBoundingClientRect().bottom + h.drop.offsetHeight + 8) : -160;
     var prevOpen = !h.prevF || h.prevF.state === 'open';
-    var prog = prevOpen ? clamp((vh*.98 - r.top) / (vh*.3)) : 0;
-    h.drop.style.visibility = (!prevOpen && Math.abs(h.y - hidden) < 3) ? 'hidden' : '';
-    var target = (1-ease(prog)) * hidden;
+    if (!h.down && prevOpen && r.top < vh*.78) h.down = true;          // ner
+    else if (h.down && (r.top > vh*.9 || !prevOpen)) h.down = false;   // upp
+    var target = h.down ? 0 : hidden;
     if (h.y === null) h.y = target;
-    h.v += ((target - h.y)*80 - h.v*12) * dt; h.y += h.v*dt;
+    h.v += ((target - h.y)*70 - h.v*10) * dt; h.y += h.v*dt;
     h.drop.style.transform = 'translateY('+h.y.toFixed(1)+'px)';
+    h.drop.style.visibility = (!prevOpen && Math.abs(h.y - hidden) < 3) ? 'hidden' : '';
   });
   var st = Math.max(-2.5, Math.min(2.5, -vel/500));
   swv += ((st - sw)*40 - swv*8) * dt; sw += swv*dt;
