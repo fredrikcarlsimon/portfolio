@@ -8,7 +8,7 @@
 <meta name="description" content="Lighting and level design on Warhammer 40,000: Darktide during an internship at Fatshark, 2025.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ===== FÄRGER: samma som index.html. Ändrar du där, ändra här också ===== */
 :root{
@@ -21,7 +21,7 @@
   --line:rgba(233,239,244,.28);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;background:var(--bg);color:var(--text);
   font:300 1.15rem/1.65 "Jost",ui-sans-serif,system-ui,sans-serif}
 h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0}
@@ -33,17 +33,19 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 .todo{opacity:.75;font-style:italic}
 
 /* Topp (samma som startsidan) */
-.top{display:flex;align-items:center;justify-content:flex-end;gap:1rem;padding:1rem 1.25rem;max-width:1040px;margin:0 auto}
+/* Menyn följer med när man scrollar */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:1rem;padding:1rem max(1.25rem,calc((100% - 1040px)/2 + 1.25rem));background:rgba(29,48,65,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .brand{background:var(--card);border-radius:18px;padding:.6rem 1.4rem;font:600 1.6rem "Barlow Condensed",sans-serif;text-decoration:none}
-.top nav{display:flex;gap:1.4rem;font-size:1rem}
-.top nav a{text-decoration:none;color:var(--soft)}
-.top nav a:hover{color:var(--text)}
+.top nav{--navgap:4.4rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem var(--navgap);font-size:1.2rem;font-weight:500;letter-spacing:.02em}
+.top nav a{text-decoration:none;color:#fff;position:relative}
+.top nav a:not(:last-child)::after{content:"\2022";position:absolute;right:calc(var(--navgap) / -2);transform:translateX(50%);color:var(--steel);pointer-events:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
 
 /* Hero */
-.hero{position:relative;height:min(62vh,520px);min-height:320px;background:var(--card)}
+.hero{position:relative;aspect-ratio:2.93/1;max-height:88vh;min-height:320px;width:100%;background:var(--card)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(29,48,65,.95),transparent 55%)}
-.hero .wrap{position:absolute;left:0;right:0;bottom:1.5rem;z-index:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(29,48,65,1) 0,rgba(29,48,65,.55) 3.5rem,rgba(29,48,65,.35) 10rem,transparent 65%)}
+.hero .wrap{position:absolute;left:0;right:0;bottom:6rem;z-index:1}
 .hero h1{font-size:clamp(2.6rem,9vw,5rem)}
 .hero p{font-size:1.4rem;color:var(--soft);margin:.4rem 0 0}
 
@@ -63,16 +65,16 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 .resp p{margin:0;font-size:1.05rem;color:var(--soft)}
 
 /* Projektsektioner */
-.project{margin-bottom:5rem}
+.project{margin-bottom:7rem}
 .project h2{font-size:clamp(2.2rem,6vw,3.2rem);margin-bottom:.3rem}
 .project .meta{color:var(--soft);margin-bottom:1.5rem}
-.project h3{font-size:1.9rem;margin:2rem 0 .8rem}
-.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem 2rem;margin:0 0 2rem;padding:0;list-style:none}
-.points li{border-left:2px solid var(--steel);padding-left:1rem}
+.project h3{font-size:1.9rem;margin:3.5rem 0 1rem}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.25rem 2.5rem;margin:0 0 3.5rem;padding:0;list-style:none}
+.points li{border-left:2px solid var(--steel);padding:.2rem 0 .2rem 1.1rem}
 .points b{font-weight:400;color:var(--text)}
 
 /* Video: 16:9 */
-.video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--card);margin-bottom:1.25rem}
+.video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--card);margin-bottom:2.75rem}
 .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 
 /* Galleri: klicka på en bild för att öppna den i full storlek */
@@ -82,6 +84,9 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 .gallery a:hover img{transform:scale(1.04)}
 .gallery video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--card);display:block}
 .gallery.big{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+
+.clip{margin:0}
+.clip figcaption{color:var(--soft);font-size:.95rem;margin-top:.4rem}
 
 /* Utmaningar + reflektion */
 .challenges{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:4rem}
@@ -112,6 +117,9 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 .lb .next{right:.25rem;top:50%;transform:translateY(-50%)}
 body.lb-on{overflow:hidden}
 
+/* Panelen under hero-bilden ligger delvis över bilden och är halvgenomskinlig */
+.overlap{position:relative;z-index:2;margin-top:-4.5rem !important;background:rgba(58,93,122,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
 footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px solid var(--line)}
 
 /* Fade-in, samma som startsidan */
@@ -120,11 +128,18 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .fade{opacity:1;transform:none;transition:none}}
 
 @media (max-width:760px){
-  .top{flex-direction:column;align-items:flex-start}
+  .top{flex-direction:column;align-items:center}
+  .top{padding-top:1.03rem;padding-bottom:1.03rem}
+  .top nav{--navgap:1.8rem;flex-wrap:nowrap;gap:1.8rem;font-size:1rem;letter-spacing:0;white-space:nowrap}
   .factrow{grid-template-columns:repeat(2,1fr)}
-  .resp{grid-template-columns:1fr 1fr}
+  .resp{grid-template-columns:1fr}
   .challenges{grid-template-columns:1fr}
 }
+/* Papperstextur: images/paper.jpg i två lager med olika storlek, så att mönstret inte upprepas synligt. Ändra styrkan med --paper (0 = av) */
+:root{--paper:1}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:overlay}
+body::before{background:url("images/paper.jpg") 0 0/1000px 1000px repeat;opacity:calc(.32 * var(--paper))}
+body::after{background:url("images/paper.jpg") 437px 611px/1370px 1370px repeat;opacity:calc(.28 * var(--paper))}
 </style>
 <script>document.documentElement.className+=" js"</script>
 </head>
@@ -135,7 +150,6 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
     <a href="index.html">Home</a>
     <a href="index.html#projects">Projects</a>
     <a href="index.html#about">About</a>
-    <a href="index.html#recommendations">Recommendations</a>
     <a href="https://drive.google.com/file/d/1T9EPwI_9VJapQ-sz4_fFQ97PsIJtFPOl/view?usp=sharing">CV</a>
   </nav>
 </header>
@@ -143,7 +157,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 <main>
   <div class="hero">
     <!-- Byt bild: lägg din egen i mappen images och ändra src -->
-    <img src="images/darktide-hero.jpg" style="object-position:center 25%" alt="" onerror="this.remove()">
+    <img src="images/darktide-hero.jpg" alt="" onerror="this.remove()">
     <div class="wrap">
       <h1>Warhammer 40,000: Darktide</h1>
       <p>Lighting Artist &amp; Level Designer, internship at Fatshark</p>
@@ -154,7 +168,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
     <!-- ===== FAKTARAD ===== -->
     <!-- Ikonerna är enkla linjeteckningar (SVG). Byt text i <p> för att ändra -->
-    <div class="panel factrow fade">
+    <div class="panel factrow fade overlap">
       <div>
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 4"/></svg>
         <p>8 Months</p>
@@ -177,7 +191,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
       </div>
     </div>
 
-    <p class="intro fade">During my eight-month internship at Fatshark I worked in two roles on Darktide, the 4-player co-op shooter set in the Warhammer 40,000 universe. As a lighting artist in Team Red I was responsible for the lighting in our releases: the Bound By Duty mission, the No Man's Land war-zone level and the Ember game mode. As a level designer I worked on a project that is still unannounced.</p>
+    <p class="intro fade">During my eight-month internship at Fatshark I worked in two roles on Darktide, the 4-player co-op shooter set in the Warhammer 40,000 universe. As a lighting artist in Team Red I was responsible for the lighting in our releases: the Bound By Duty mission, the No Man's Land war-zone level and the Ember game mode. As a level designer I worked on Beyond the Hive, the 2026 update that added the Expeditions game mode.</p>
 
     <!-- ===== ANSVARSOMRÅDEN ===== -->
     <h2 class="sec fade">Responsibilities</h2>
@@ -195,38 +209,36 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
     <section class="project" id="bound-by-duty">
       <h2 class="fade">Bound By Duty</h2>
       <p class="meta fade">Mission lighting</p>
-      <p class="fade">I used an existing mission as reference for fixtures, light color, color scheme and overall lighting design, then split the level into four areas and gave each its own character.</p>
+      <p class="fade">I used an existing mission as reference for fixtures, light color, post-processing and overall lighting design. Each of the level's four areas got its own character, making it easier for players to find their way.</p>
 
       <div class="video yt fade" data-yt="GpOvbThhZe0"><button type="button" aria-label="Play video: Bound By Duty lighting"><img src="https://i.ytimg.com/vi/GpOvbThhZe0/maxresdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button></div>
 
-      <ul class="points fade">
-        <li><b>Middle outside.</b> DDGI volumes and reflection probes, the two large machines as focal points, spotlight rim light on the smaller machine's tubes, red light on paths for readability, and lights scripted to switch on after the end event.</li>
-        <li><b>Left outside.</b> Warmer, linear fixtures that frame the area, and a flickering light to make it feel neglected.</li>
-        <li><b>Right outside.</b> Focus on the enemy spawn machinery, with strong sun shadows left in place.</li>
-        <li><b>Room.</b> The central drill lit from below, green non-shadow-casting spotlights on the dashboard, and shadow-casting lights under the stairs.</li>
-        <li><b>Visual scripting.</b> A light sequence as the payoff for pulling the lever, built over three iterations together with the sound designer.</li>
-        <li><b>Optimization.</b> Four spotlights replaced by one, and emissive materials used instead of lights where a light added little.</li>
-      </ul>
 
       <div class="gallery fade">
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image02.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image02.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image03.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image03.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image07.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image07.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image04.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image04.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image10.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image10.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image13.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image13.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image15.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image15.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image20.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image20.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image19.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image19.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image12.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image12.jpg?v=d2f0825c" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-01.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-01-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-02.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-02-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-03.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-03-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-04.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-04-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-05.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-05-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-06.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-06-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-07.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-07-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
+        <a href="images/bbd/bbd-08.jpg" target="_blank" rel="noopener"><img src="images/bbd/bbd-08-th.jpg" alt="Bound By Duty screenshot" loading="lazy"></a>
       </div>
 
-      <h3 class="fade">Light sequence &amp; details</h3>
+      <h3 class="fade">Light sequence</h3>
+      <p class="fade">Pulling the lever in the room triggers a light sequence as the payoff for the player. I built it over three iterations together with the sound designer, so that light and sound land together. The videos show each version.</p>
       <div class="gallery big fade">
-        <video src="https://darktide.fredrik-arvidsson.com/assets/videos/video04.mp4?v=d2f0825c" muted loop playsinline controls preload="metadata"></video>
-        <video src="https://darktide.fredrik-arvidsson.com/assets/videos/video01.mp4?v=d2f0825c" muted loop playsinline controls preload="metadata"></video>
-        <video src="https://darktide.fredrik-arvidsson.com/assets/videos/video02.mp4?v=d2f0825c" muted loop playsinline controls preload="metadata"></video>
-        <video src="https://darktide.fredrik-arvidsson.com/assets/videos/video03.mp4?v=d2f0825c" muted loop playsinline controls preload="metadata"></video>
+        <figure class="clip"><video src="videos/bbd-light-sequence-v1.mp4" poster="videos/bbd-light-sequence-v1.jpg" playsinline controls preload="metadata"></video><figcaption>Iteration 1</figcaption></figure>
+        <figure class="clip"><video src="videos/bbd-light-sequence-v2.mp4" poster="videos/bbd-light-sequence-v2.jpg" playsinline controls preload="metadata"></video><figcaption>Iteration 2</figcaption></figure>
+        <figure class="clip"><video src="videos/bbd-light-sequence-v3.mp4" poster="videos/bbd-light-sequence-v3.jpg" playsinline controls preload="metadata"></video><figcaption>Iteration 3, final</figcaption></figure>
+      </div>
+
+      <h3 class="fade">Visual scripting</h3>
+      <p class="fade">The sequence in the level's visual script: an event from the lever starts a chain of delays that switch groups of lights and flicker on and off, one step at a time.</p>
+      <div class="gallery big fade">
+        <a href="images/bbd-nodes-1.jpg" target="_blank" rel="noopener"><img src="images/bbd-nodes-1.jpg" alt="Visual script nodes, part 1" loading="lazy"></a>
+        <a href="images/bbd-nodes-2.jpg" target="_blank" rel="noopener"><img src="images/bbd-nodes-2.jpg" alt="Visual script nodes, part 2" loading="lazy"></a>
+        <a href="images/bbd-nodes-3.jpg" target="_blank" rel="noopener"><img src="images/bbd-nodes-3.jpg" alt="Visual script nodes, part 3" loading="lazy"></a>
       </div>
     </section>
 
@@ -236,44 +248,19 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
       <p class="meta fade">Lighting &amp; VFX placement, two levels</p>
       <p class="fade">Ember is a game mode where flamethrower-wielding enemies take over the area. My job was to guide the player while keeping the levels dark and tense, and to support the level artist's focus on strong silhouettes. I also placed VFX such as fire and drifting embers to add life and danger to the spaces.</p>
 
-      <h3 class="fade">1st level</h3>
-      <ul class="points fade">
-        <li><b>Guidance.</b> Fog rays near the grid bridges, ceiling shadows (with performance in mind) and red guiding light.</li>
-        <li><b>Vista.</b> One key light and no fill, with fog that silhouettes the unlit arms to build tension before an event.</li>
-        <li><b>Fire above.</b> Embers falling from a fan, hinting at fire on the floor above.</li>
-      </ul>
       <div class="gallery fade">
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image22.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image22.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image26.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image26.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image30.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image30.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image31.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image31.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image32.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image32.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image34.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image34.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image35.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image35.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image36.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image36.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image38.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image38.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image39.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image39.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image40.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image40.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image41.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image41.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image42.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image42.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image43.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image43.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image45.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image45.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-      </div>
-
-      <h3 class="fade">2nd level</h3>
-      <ul class="points fade">
-        <li><b>Depth.</b> Fire that extends the sense of space, with fences and arches silhouetted by a single spotlight and fog.</li>
-        <li><b>Simple and effective.</b> A spotlight through a window casting complex shadows, and a single fixture in the roof.</li>
-        <li><b>Boss arena.</b> Fire behind the trains for silhouettes, depth and a sense of urgency.</li>
-      </ul>
-      <div class="gallery fade">
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image48.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image48.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image51.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image51.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image52.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image52.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image54.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image54.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image55.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image55.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image56.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image56.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image57.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image57.jpg?v=d2f0825c" alt="Ember screenshot" loading="lazy"></a>
+        <a href="images/ember/ember-00.jpg" target="_blank" rel="noopener"><img src="images/ember/ember-00-th.jpg" alt="Ember screenshot" loading="lazy"></a>
+        <a href="images/ember/ember-02.jpg" target="_blank" rel="noopener"><img src="images/ember/ember-02-th.jpg" alt="Ember screenshot" loading="lazy"></a>
+        <a href="images/ember/ember-03.jpg" target="_blank" rel="noopener"><img src="images/ember/ember-03-th.jpg" alt="Ember screenshot" loading="lazy"></a>
+        <a href="images/ember/ember-04.jpg" target="_blank" rel="noopener"><img src="images/ember/ember-04-th.jpg" alt="Ember screenshot" loading="lazy"></a>
+        <a href="images/ember/ember-05.jpg" target="_blank" rel="noopener"><img src="images/ember/ember-05-th.jpg" alt="Ember screenshot" loading="lazy"></a>
+        <a href="images/ember/ember-07.jpg" target="_blank" rel="noopener"><img src="images/ember/ember-07-th.jpg" alt="Ember screenshot" loading="lazy"></a>
+        <a href="images/ember/ember-10.jpg" target="_blank" rel="noopener"><img src="images/ember/ember-10-th.jpg" alt="Ember screenshot" loading="lazy"></a>
+        <a href="images/ember/ember-11.jpg" target="_blank" rel="noopener"><img src="images/ember/ember-11-th.jpg" alt="Ember screenshot" loading="lazy"></a>
+        <a href="images/ember/ember-13.jpg" target="_blank" rel="noopener"><img src="images/ember/ember-13-th.jpg" alt="Ember screenshot" loading="lazy"></a>
+        <a href="images/ember/ember-14.jpg" target="_blank" rel="noopener"><img src="images/ember/ember-14-th.jpg" alt="Ember screenshot" loading="lazy"></a>
+        <a href="images/ember/ember-15.jpg" target="_blank" rel="noopener"><img src="images/ember/ember-15-th.jpg" alt="Ember screenshot" loading="lazy"></a>
+        <a href="images/ember/ember-16.jpg" target="_blank" rel="noopener"><img src="images/ember/ember-16-th.jpg" alt="Ember screenshot" loading="lazy"></a>
       </div>
     </section>
 
@@ -285,25 +272,23 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
       <div class="video yt fade" data-yt="LGXiJqBNLMc"><button type="button" aria-label="Play video: No Man's Land lighting"><img src="https://i.ytimg.com/vi/LGXiJqBNLMc/maxresdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button></div>
 
-      <ul class="points fade">
-        <li><b>Opening.</b> Volumetric fog instead of heavy ground lighting, and fire as a warm contrast to the blue-grey grading.</li>
-        <li><b>Performance.</b> Large spotlights from above at the end of the first section, with short-range fixtures doing most of the real lighting.</li>
-        <li><b>Vista.</b> Silhouettes and fog to add depth to an otherwise flat view.</li>
-      </ul>
       <div class="gallery fade">
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image14.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image14.jpg?v=d2f0825c" alt="No Man's Land screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image24.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image24.jpg?v=d2f0825c" alt="No Man's Land screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image25.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image25.jpg?v=d2f0825c" alt="No Man's Land screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image27.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image27.jpg?v=d2f0825c" alt="No Man's Land screenshot" loading="lazy"></a>
-        <a href="https://darktide.fredrik-arvidsson.com/assets/images/image29.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image29.jpg?v=d2f0825c" alt="No Man's Land screenshot" loading="lazy"></a>
+        <a href="images/nml/nml-01.jpg" target="_blank" rel="noopener"><img src="images/nml/nml-01-th.jpg" alt="No Man's Land screenshot" loading="lazy"></a>
+        <a href="images/nml/nml-02.jpg" target="_blank" rel="noopener"><img src="images/nml/nml-02-th.jpg" alt="No Man's Land screenshot" loading="lazy"></a>
+        <a href="images/nml/nml-03.jpg" target="_blank" rel="noopener"><img src="images/nml/nml-03-th.jpg" alt="No Man's Land screenshot" loading="lazy"></a>
+        <a href="images/nml/nml-04.jpg" target="_blank" rel="noopener"><img src="images/nml/nml-04-th.jpg" alt="No Man's Land screenshot" loading="lazy"></a>
+        <a href="images/nml/nml-05.jpg" target="_blank" rel="noopener"><img src="images/nml/nml-05-th.jpg" alt="No Man's Land screenshot" loading="lazy"></a>
+        <a href="images/nml/nml-06.jpg" target="_blank" rel="noopener"><img src="images/nml/nml-06-th.jpg" alt="No Man's Land screenshot" loading="lazy"></a>
+        <a href="images/nml/nml-07.jpg" target="_blank" rel="noopener"><img src="images/nml/nml-07-th.jpg" alt="No Man's Land screenshot" loading="lazy"></a>
+        <a href="images/nml/nml-08.jpg" target="_blank" rel="noopener"><img src="images/nml/nml-08-th.jpg" alt="No Man's Land screenshot" loading="lazy"></a>
       </div>
     </section>
 
     <!-- ===== LEVEL DESIGN ===== -->
     <section class="project" id="level-design">
-      <h2 class="fade">Level Design</h2>
-      <p class="meta fade">Unannounced project</p>
-      <p class="fade">The project is still in production and unannounced, so this section stays empty until release.</p>
+      <h2 class="fade">Beyond the Hive</h2>
+      <p class="meta fade">Level design, released March 2026</p>
+      <p class="fade">Level design for Beyond the Hive, the update that took players outside Hive Tertium for the first time.</p>
       <div class="gallery fade">
         <a href="https://darktide.fredrik-arvidsson.com/assets/images/image59.jpg?v=d2f0825c" target="_blank" rel="noopener"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image59.jpg?v=d2f0825c" alt="Level design placeholder" loading="lazy"></a>
       </div>

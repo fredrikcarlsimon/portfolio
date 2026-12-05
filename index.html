@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fredrik Arvidsson | Lighting Artist & Level Designer</title>
 <meta name="description" content="Portfolio of Fredrik Arvidsson, lighting artist and level designer.">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ===== FÄRGER: allt är nyanser av en stålblå. Byt --steel så följer resten med ===== */
 :root{
@@ -20,7 +23,7 @@
   --line:rgba(233,239,244,.28);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;background:var(--bg);color:var(--text);
   font:300 1.15rem/1.65 "Jost",ui-sans-serif,system-ui,sans-serif}
 h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0}
@@ -31,26 +34,30 @@ p{margin:0 0 1rem}
 h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 
 /* Topp */
-.top{display:flex;align-items:center;justify-content:flex-end;gap:1rem;padding:1rem 1.25rem;max-width:1040px;margin:0 auto}
+/* Menyn följer med när man scrollar */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:1rem;padding:1rem max(1.25rem,calc((100% - 1040px)/2 + 1.25rem));background:rgba(29,48,65,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .brand{background:var(--card);border-radius:18px;padding:.6rem 1.4rem;font:600 1.6rem "Barlow Condensed",sans-serif;text-decoration:none}
-.top nav{display:flex;gap:1.4rem;font-size:1rem}
-.top nav a{text-decoration:none;color:var(--soft)}
-.top nav a:hover{color:var(--text)}
+.top nav{--navgap:4.4rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem var(--navgap);font-size:1.2rem;font-weight:500;letter-spacing:.02em}
+.top nav a{text-decoration:none;color:#fff;position:relative}
+.top nav a:not(:last-child)::after{content:"\2022";position:absolute;right:calc(var(--navgap) / -2);transform:translateX(50%);color:var(--steel);pointer-events:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
 
 /* Hero */
-.hero{position:relative;height:min(62vh,520px);min-height:320px;background:var(--card) center/cover no-repeat}
+.hero{position:relative;aspect-ratio:2.93/1;max-height:88vh;min-height:320px;width:100%;background:var(--card)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(29,48,65,.95),transparent 55%)}
-.hero .wrap{position:absolute;left:0;right:0;bottom:1.5rem;z-index:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(29,48,65,.9) 0,rgba(29,48,65,.3) 4.5rem,rgba(29,48,65,.3) 10rem,transparent 65%)}
+.hero .wrap{position:absolute;left:0;right:0;bottom:6.7rem;z-index:1}
 .hero h1{font-size:clamp(2.6rem,9vw,5rem)}
 .hero p{font-size:1.4rem;color:var(--soft);margin:.4rem 0 0}
 
 /* Faktapanel */
 .panel{background:var(--panel);border-radius:26px;padding:2rem 1.5rem}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:2.5rem 0 4rem;text-align:center}
-.stat svg{width:44px;height:44px;stroke:var(--card);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.stat h3{font-size:1.9rem;margin:.5rem 0}
-.stat p{margin:0 auto;max-width:28ch}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem .9rem;margin:2.5rem 0 4rem;text-align:center;padding:2rem 1rem}
+.stat .head{display:flex;flex-direction:column;align-items:center;gap:.3rem;white-space:nowrap}
+.stat svg{flex:none;width:26px;height:26px;stroke:var(--card);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stat h3{font-size:1.3rem;margin:0}
+.stat p{margin:.5rem auto 0;font-size:1rem;line-height:1.5}
+@media (max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.5rem}}
 
 /* Projektkort */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-bottom:5rem}
@@ -63,6 +70,48 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.2rem;color:var(--soft);font-size:1rem;margin:auto 0 1rem}
 .btn{align-self:center;background:var(--steel);color:var(--text);text-decoration:none;padding:.6rem 1.6rem;border-radius:999px;font-weight:400}
 .btn:hover{background:var(--panel)}
+
+/* Other projects: mindre kort, bild till vänster */
+h2.sec.small{font-size:clamp(1.8rem,4.5vw,2.4rem);margin-bottom:1.5rem}
+.others{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-bottom:5rem}
+.mini{background:var(--card);border-radius:22px;padding:1rem;display:grid;grid-template-columns:42% 1fr;gap:1rem;align-items:start}
+.mini .shot{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--bg)}
+.mini .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.mini h3{font-size:1.7rem;margin:.1rem 0 .1rem}
+.mini .meta{color:var(--soft);font-size:.95rem;margin:0 0 .5rem}
+.mini p{font-size:1rem;line-height:1.55}
+.mini .facts{justify-content:flex-start;margin:0;font-size:.9rem}
+@media (max-width:480px){.stats{grid-template-columns:1fr}.mini{grid-template-columns:1fr}.mini .shot{aspect-ratio:16/9}}
+
+/* Projekten ligger under varandra: bild till vänster, text till höger */
+.cards{grid-template-columns:1fr}
+.card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:1.75rem;align-content:start}
+.card .shot{grid-column:1;grid-row:1 / span 6;align-self:center}
+.card>*:not(.shot){grid-column:2}
+.card h3,.card .meta{text-align:left}
+.card h3{margin:.4rem 0 .2rem}
+.card .facts{justify-content:flex-start;margin:.25rem 0 1.1rem}
+.card .btn{justify-self:start;align-self:start}
+.others{grid-template-columns:1fr}
+.mini{grid-template-columns:260px minmax(0,1fr);gap:1.4rem;align-items:center}
+@media (max-width:760px){
+  .card{grid-template-columns:1fr}
+  .card .shot,.card>*:not(.shot){grid-column:1;grid-row:auto}
+  .card h3{margin-top:1rem}
+  .mini{grid-template-columns:42% minmax(0,1fr)}
+}
+@media (max-width:480px){.mini{grid-template-columns:1fr}}
+
+/* Fakta på korten åtskilda med punkter */
+.facts{gap:.3rem 0}
+.facts span{white-space:nowrap}
+.card .facts,.mini .facts{border-top:1px solid var(--line);padding-top:.75rem;align-self:stretch}
+.facts span:not(:last-child)::after{content:"\2022";color:var(--steel);margin:0 .7rem}
+
+/* Video vid hovring på projektkort (data-yt på .shot). Fungerar på Netlify, inte när filen öppnas lokalt */
+.card .shot{position:relative}
+.shot .hovervid{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .25s ease}
+.shot .hovervid.on{opacity:1}
 
 /* About */
 .about{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:start;margin-bottom:2.5rem}
@@ -79,6 +128,19 @@ h2.sec{font-size:clamp(2.2rem,6vw,3.2rem);text-align:center;margin:0 0 2rem}
 .rec{background:var(--card);border-radius:22px;padding:1.5rem;font-size:1.05rem}
 .rec cite{display:block;margin-top:1rem;font-style:normal;color:var(--soft)}
 
+/* Panelen under hero-bilden ligger delvis över bilden och är halvgenomskinlig */
+.overlap{position:relative;z-index:2;margin-top:-4.5rem !important;background:rgba(58,93,122,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+
+/* Faktapanel: mörkare band bakom rubrikerna, ljusare bakom texten */
+.stats.overlap{margin-top:-5.2rem !important;padding-top:1.2rem;background:linear-gradient(to bottom,rgba(20,34,48,.22) 0,rgba(20,34,48,.22) 5.2rem,rgba(58,93,122,.85) 5.2rem)}
+.stats .stat svg{stroke:var(--soft)}
+.stats .stat p{margin-top:1.35rem;font-size:.95rem}
+@media (max-width:1100px){
+  .stats.overlap{padding-top:1.5rem;background:rgba(58,93,122,.85)}
+  .stats .stat .head{background:rgba(20,34,48,.22);border-radius:10px;padding:.55rem .5rem}
+  .stats .stat p{margin-top:.7rem}
+}
+
 footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px solid var(--line)}
 
 /* Fade-in, bara när JS fungerar och användaren inte vill ha mindre rörelse */
@@ -87,10 +149,19 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .fade{opacity:1;transform:none;transition:none}}
 
 @media (max-width:760px){
-  .top{flex-direction:column;align-items:flex-start}
-  .stats,.recs{grid-template-columns:1fr}
+  .top{flex-direction:column;align-items:center}
+  .top{padding-top:1.03rem;padding-bottom:1.03rem}
+  .top nav{--navgap:1.8rem;flex-wrap:nowrap;gap:1.8rem;font-size:1rem;letter-spacing:0;white-space:nowrap}
+  .recs{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr;gap:1.4rem}
   .about{grid-template-columns:1fr}
+  .others{grid-template-columns:1fr}
 }
+/* Papperstextur: images/paper.jpg i två lager med olika storlek, så att mönstret inte upprepas synligt. Ändra styrkan med --paper (0 = av) */
+:root{--paper:1}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:overlay}
+body::before{background:url("images/paper.jpg") 0 0/1000px 1000px repeat;opacity:calc(.32 * var(--paper))}
+body::after{background:url("images/paper.jpg") 437px 611px/1370px 1370px repeat;opacity:calc(.28 * var(--paper))}
 </style>
 <script>document.documentElement.className+=" js"</script>
 </head>
@@ -100,7 +171,6 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
   <nav aria-label="Main">
     <a href="#projects">Projects</a>
     <a href="#about">About</a>
-    <a href="#recommendations">Recommendations</a>
     <a href="https://drive.google.com/file/d/1T9EPwI_9VJapQ-sz4_fFQ97PsIJtFPOl/view?usp=sharing">CV</a>
   </nav>
 </header>
@@ -108,7 +178,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 <main id="top">
   <div class="hero">
     <!-- Byt bild: lägg din egen i mappen images och ändra src -->
-    <img src="images/home-hero.jpg" style="object-position:center 30%" alt="" onerror="this.remove()">
+    <img src="images/home-hero.jpg" style="object-position:center 55%" alt="" onerror="this.remove()">
     <div class="wrap">
       <h1>Fredrik Arvidsson</h1>
       <p>Lighting Artist &amp; Level Designer</p>
@@ -116,42 +186,73 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
   </div>
 
   <div class="wrap">
-    <div class="panel stats fade">
+    <!-- Faktapanel: fem rutor på en rad. Byt text i <h3> och <p> -->
+    <div class="panel stats fade overlap">
       <div class="stat">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 33h14M19 39h10M24 6a13 13 0 0 0-7 24h14A13 13 0 0 0 24 6z"/></svg>
-        <h3>Lighting</h3>
-        <p>Guiding the player with color, shadow, fog and silhouettes.</p>
+        <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 4"/></svg><h3>3+ Years</h3></div>
+        <p>Drawn to creating atmosphere with light, sound and level design.</p>
       </div>
       <div class="stat">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18"/></svg>
-        <h3>Stingray &amp; Unreal</h3>
-        <p>Experience in two engines, from internship to team project.</p>
+        <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c8 6 11 15 9 25H15C13 20 16 11 24 5zM15 30l-6 7h8M33 30l6 7h-8M20 37l4 6 4-6"/><circle cx="24" cy="19" r="3.5"/></svg><h3>2 Shipped games</h3></div>
+        <p>Lighting and level design for live releases of Warhammer 40,000: Darktide, and Fuse.</p>
       </div>
       <div class="stat">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h14v8H8zM26 28h14v8H26zM22 16h6a4 4 0 0 1 4 4v8M15 20v8a4 4 0 0 0 4 4h7"/></svg>
-        <h3>Scripting</h3>
-        <p>Visual scripting of light events and level design blockouts.</p>
+        <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 33h14M19 39h10M24 6a13 13 0 0 0-7 24h14A13 13 0 0 0 24 6z"/></svg><h3>Lighting</h3></div>
+        <p>DDGI, probes and shading environments, guiding the player with light, fog and silhouettes.</p>
+      </div>
+      <div class="stat">
+        <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M10 40V28h10v12M20 40V18h10v22M30 40V10h8v30"/></svg><h3>Level design</h3></div>
+        <p>Player guidance, pacing and onboarding, from blockout to playtest.</p>
+      </div>
+      <div class="stat">
+        <div class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 14L7 24l10 10M31 14l10 10-10 10M27 10l-6 28"/></svg><h3>Engines &amp; scripting</h3></div>
+        <p>Stingray, Unreal, Unity and Godot, with C# and Blueprints.</p>
       </div>
     </div>
 
-    <h2 class="sec fade" id="projects">Projects</h2>
+    <h2 class="sec fade" id="projects">Shipped titles</h2>
     <div class="cards">
       <article class="card fade">
-        <a class="shot" href="darktide.html" aria-label="Darktide breakdown"><img src="https://darktide.fredrik-arvidsson.com/assets/images/image22.jpg?v=daaccdf2" alt="Darktide screenshot" onerror="this.remove()"></a>
+        <a class="shot" href="darktide.html" aria-label="Darktide breakdown" data-yt="GpOvbThhZe0" data-start="50"><img src="images/darktide-card.jpg" alt="Darktide screenshot" onerror="this.remove()"></a>
         <h3>Darktide</h3>
         <p class="meta">Internship at Fatshark, 2025</p>
-        <p>4-player co-op horde shooter in the Warhammer 40,000 universe. I owned the lighting for Team Red's releases and worked on an unannounced level design project.</p>
-        <div class="facts"><span>8 months</span><span>Stingray</span><span>Lighting</span><span>Level design</span></div>
-        <a class="btn" href="darktide.html">See breakdown</a>
+        <p>4-player co-op horde shooter in the Warhammer 40,000 universe. I owned the lighting for Team Red's releases and did level design for the Beyond the Hive update.</p>
+        <div class="facts"><span>8 months</span><span>10 people</span><span>Stingray</span><span>Lighting</span><span>Level design</span></div>
+        <a class="btn" href="darktide.html">See project</a>
       </article>
       <article class="card fade">
         <!-- Bild från din gamla Fuse-sida. Byt mot images/fuse.jpg senare -->
         <a class="shot" href="http://fuse.fredrik-arvidsson.com" aria-label="Fuse project"><img src="https://fuse.fredrik-arvidsson.com/assets/images/image06.jpg?v=49bc0a43" alt="Fuse screenshot" onerror="this.remove()"></a>
         <h3>Fuse</h3>
-        <p class="meta">Team project, Nov 2024 to May 2025</p>
-        <p>Cozy puzzle platformer where you play origami characters exploring a vast world through puzzles, combat and platforming.</p>
-        <div class="facts"><span>Unreal Engine</span><span>Lighting</span><span>Level design</span><span>Music &amp; SFX</span></div>
+        <p class="meta">Team project, 2024 to 2026</p>
+        <p>Stealth platformer where you switch between two characters that can fuse into a fast melee fighter, in a story about working through the past with childhood crafts like paper folding.</p>
+        <div class="facts"><span>1.5 years, part-time</span><span>7 people</span><span>Unreal Engine</span><span>Lighting</span><span>Level design</span><span>Music &amp; SFX</span><span>Producer</span></div>
         <a class="btn" href="http://fuse.fredrik-arvidsson.com">See project</a>
+      </article>
+    </div>
+
+    <!-- ===== OTHER PROJECTS: mindre skolprojekt, ingen egen sida ===== -->
+    <h2 class="sec small fade" id="other-projects">Other projects</h2>
+    <div class="others">
+      <article class="mini fade">
+        <!-- Bild från Carrd. Byt mot images/bloodbound.jpg före 8 jan -->
+        <div class="shot"><img src="https://bloodbound.fredrik-arvidsson.com/assets/images/image06.jpg?v=5f98ceaa" alt="Bloodbound screenshot" loading="lazy" onerror="this.remove()"></div>
+        <div class="txt">
+          <h3>Bloodbound</h3>
+          <p class="meta">Future Games, 2024</p>
+          <p>Local co-op 2D platformer about twins bound by a thread, escaping a dark and eerie place. I designed the onboarding level and the final escape from the boss, and did the lighting and boss music.</p>
+          <div class="facts"><span>7 weeks</span><span>11 people</span><span>Unreal Engine</span><span>Level design</span><span>Lighting</span><span>Music &amp; SFX</span></div>
+        </div>
+      </article>
+      <article class="mini fade">
+        <!-- Bild från Carrd. Byt mot images/sheepwatch.jpg före 8 jan -->
+        <div class="shot"><img src="https://sheepwatch.fredrik-arvidsson.com/assets/images/image06.jpg?v=58cd7b4e" alt="Sheepwatch screenshot" loading="lazy" onerror="this.remove()"></div>
+        <div class="txt">
+          <h3>Sheepwatch</h3>
+          <p class="meta">Future Games, 2024</p>
+          <p>Top-down shepherd game: graze and protect your flock by day, survive unseen threats at night. I did the level design with a focus on navigation, plus the music, sound design and UI.</p>
+          <div class="facts"><span>6 weeks</span><span>7 people</span><span>Unreal Engine</span><span>Level design</span><span>Music &amp; SFX</span><span>UI</span></div>
+        </div>
       </article>
     </div>
 
@@ -161,7 +262,7 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
       <div>
         <h2>Hi, I’m Fredrik</h2>
         <p>I grew up in Partille, just outside Gothenburg, and have lived in Stockholm since 2017. Games, music and lighting have always been my three big interests. I first studied composition, music production and singing and worked with music for a couple of years, then trained as a lighting designer. Both fields taught me to think about the design process early, and I bring that into games, most recently as an intern at Fatshark on Darktide.</p>
-        <p>One of my favourite memories is my five-year-old nephew asking me to watch him beat Bowser in Super Mario Odyssey, with the whole family cheering him on. It reminds me that games reach the people around the player too, and that is the kind of game I want to help make. I'm now looking for my next role in the games industry.</p>
+        <p>One of my favourite memories is my five-year-old nephew asking me to watch him beat Bowser in Super Mario Odyssey, with the whole family cheering him on. It reminds me that games reach the people around the player too.</p>
       </div>
     </section>
 
@@ -171,6 +272,8 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
         <ul>
           <li>Stingray</li>
           <li>Unreal Engine</li>
+          <li>Unity</li>
+          <li>Godot</li>
           <li class="todo">TODO: add the rest of your tools</li>
         </ul>
       </div>
@@ -181,7 +284,8 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
       </div>
       <div>
         <h3>Contact</h3>
-        <p><a href="mailto:fredrik.arvidsson@gmail.com">fredrik.arvidsson@gmail.com</a><br>
+        <p><a href="mailto:fredrikcarlsimon@gmail.com">fredrikcarlsimon@gmail.com</a><br>
+          <a href="tel:+46736299778">+46 73-629 97 78</a><br>
         <a href="https://www.linkedin.com/in/fredrik-arvidsson-160243153/">LinkedIn</a></p>
       </div>
     </div>
@@ -205,6 +309,35 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
     entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
   }, {threshold:.15});
   els.forEach(function(e){ io.observe(e); });
+})();
+
+/* Spela YouTube-klipp när musen hålls över en projektbild.
+   Spelaren laddas direkt med sidan, startar ljudlöst vid startpunkten och pausas så fort den faktiskt spelar,
+   så att den är buffrad och startar direkt vid hovring. Fungerar på Netlify, inte när filen öppnas lokalt. */
+(function(){
+  if(location.protocol==='file:'||!window.matchMedia('(hover:hover)').matches) return;
+  var players=[];
+  function cmd(p,func,args){ try{ p.f.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:args||[]}),'*'); }catch(e){} }
+  window.addEventListener('message',function(e){
+    if(!/^https:\/\/(www\.)?youtube(-nocookie)?\.com$/.test(e.origin)) return;
+    var d; try{ d=typeof e.data==='string'?JSON.parse(e.data):e.data; }catch(x){ return; }
+    var p=players.filter(function(p){ return p.f.contentWindow===e.source; })[0]; if(!p||!d) return;
+    if(d.event==='onReady'){ cmd(p,'mute'); cmd(p,'playVideo'); }
+    var st=d.info&&d.info.playerState;
+    if(st===1&&!p.ready){ p.ready=true; if(p.a.matches(':hover')) p.f.classList.add('on'); else { cmd(p,'pauseVideo'); cmd(p,'seekTo',[p.st,true]); } }
+  });
+  document.querySelectorAll('.shot[data-yt]').forEach(function(a){
+    var p={a:a,ready:false,st:+(a.dataset.start||0)};
+    var f=p.f=document.createElement('iframe'); f.className='hovervid'; f.title='Video preview'; f.tabIndex=-1;
+    f.allow='autoplay; encrypted-media'; f.referrerPolicy='strict-origin-when-cross-origin';
+    f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?enablejsapi=1&autoplay=1&mute=1&start='+p.st+'&controls=0&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&origin='+encodeURIComponent(location.origin);
+    f.addEventListener('load',function(){ try{ f.contentWindow.postMessage(JSON.stringify({event:'listening',id:players.indexOf(p),channel:'widget'}),'*'); }catch(e){} });
+    players.push(p); a.appendChild(f);
+    // reserv om spelaren inte svarar
+    setTimeout(function(){ if(!p.ready){ p.ready=true; if(!a.matches(':hover')){ cmd(p,'pauseVideo'); cmd(p,'seekTo',[p.st,true]); } } },6000);
+    a.addEventListener('mouseenter',function(){ if(p.ready){ cmd(p,'playVideo'); f.classList.add('on'); } });
+    a.addEventListener('mouseleave',function(){ f.classList.remove('on'); if(p.ready){ cmd(p,'pauseVideo'); cmd(p,'seekTo',[p.st,true]); } });
+  });
 })();
 </script>
 </body>
