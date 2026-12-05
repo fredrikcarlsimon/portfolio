@@ -90,15 +90,9 @@ p{margin:0 0 1rem}
 .card{--accent:var(--fire)}
 .card .btn{background:var(--water)}
 
-/* Other projects: mindre kort, bild till vänster */
-.others{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-bottom:1rem}
-.mini{padding:1.2rem;display:grid;grid-template-columns:260px minmax(0,1fr);gap:1.4rem;align-items:center;--accent:var(--fire)}
-.mini .shot{aspect-ratio:4/3;border-radius:3px;overflow:hidden;background:var(--paper2);border:2px solid var(--ink)}
-.mini .shot img{width:100%;height:100%;object-fit:cover;display:block}
-.mini h3{font-size:1.7rem;margin:0 0 .1rem}
-.mini .meta{color:var(--ink-soft);font-size:.95rem;margin:0 0 .5rem}
-.mini p{font-size:1rem;line-height:1.55}
-.mini .facts{justify-content:flex-start;margin:.2rem 0 0}
+/* Other projects: samma layout som huvudprojekten, utan knapp */
+.others{display:grid;grid-template-columns:1fr;gap:2.5rem;margin-bottom:1rem}
+.mini .body{padding:.4rem 0}
 /* Video vid hovring på projektbilden (data-yt). Fungerar på webben, inte när filen öppnas lokalt */
 .card .shot{position:relative}
 .shot .hovervid{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .25s ease}
@@ -134,13 +128,11 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 .fshade{position:absolute;inset:0;background:#1a120c;opacity:0}
 .fblank{position:absolute;inset:0;background:var(--paper)}
 
-@media (max-width:480px){.mini{grid-template-columns:1fr}.mini .shot{aspect-ratio:16/9}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .fold{visibility:visible}
 }
 @media (max-width:760px){
-  .mini{grid-template-columns:42% minmax(0,1fr)}
   .card{grid-template-columns:1fr}
   .card .shot{grid-row:auto;margin-bottom:.4rem}
   .card .body h3{margin-top:1rem}
@@ -225,18 +217,18 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 
     <div class="hang" id="other-projects"><div class="drop"><div class="swing"><span class="str l"></span><span class="str r"></span><h2>Other projects</h2></div></div></div>
     <div class="others">
-      <article class="sheet mini">
+      <article class="sheet card mini">
         <div class="shot"><img src="https://bloodbound.fredrik-arvidsson.com/assets/images/image06.jpg?v=5f98ceaa" alt="Bloodbound screenshot" loading="lazy" onerror="this.remove()"></div>
-        <div class="txt">
+        <div class="body">
           <h3>Bloodbound</h3>
           <p class="meta">Future Games, 2024</p>
           <p>Local co-op 2D platformer about twins bound by a thread, escaping a dark and eerie place. I designed the onboarding level and the final escape from the boss, and did the lighting and boss music.</p>
           <ul class="facts"><li>7 weeks</li><li>11 people</li><li>Unreal Engine</li><li>Level design</li><li>Lighting</li><li>Music &amp; SFX</li></ul>
         </div>
       </article>
-      <article class="sheet mini">
+      <article class="sheet card mini">
         <div class="shot"><img src="https://sheepwatch.fredrik-arvidsson.com/assets/images/image06.jpg?v=58cd7b4e" alt="Sheepwatch screenshot" loading="lazy" onerror="this.remove()"></div>
-        <div class="txt">
+        <div class="body">
           <h3>Sheepwatch</h3>
           <p class="meta">Future Games, 2024</p>
           <p>Top-down shepherd game: graze and protect your flock by day, survive unseen threats at night. I did the level design with a focus on navigation, plus the music, sound design and UI.</p>
@@ -295,6 +287,10 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
 (function(){
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 var folds = [].slice.call(document.querySelectorAll('.fold'));
+// på mobil fälls Engine & tools inte ut, den ligger bara där
+if (window.matchMedia && matchMedia('(max-width:760px)').matches){
+  folds = folds.filter(function(f){ if (f.getAttribute('data-fold') === 'fold-h'){ f.style.visibility = 'visible'; return false; } return true; });
+}
 var hangEls = [].slice.call(document.querySelectorAll('.hang'));
 if (reduce){
   folds.forEach(function(f){ f.style.visibility='visible'; });
