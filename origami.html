@@ -542,7 +542,7 @@ function frame(t){
     else if (h.down && scrollY < upAt) h.down = false;         // upp
     var target = h.down ? 0 : hidden;
     if (h.y === null) h.y = target;
-    h.v += ((target - h.y)*115 - h.v*14) * dt; h.y += h.v*dt;
+    h.v += ((target - h.y)*92 - h.v*13) * dt; h.y += h.v*dt;
     h.drop.style.transform = 'translateY('+h.y.toFixed(1)+'px)';
     // snörena slutar alltid bakom panelen ovanför och sticker aldrig upp ovanför den
     if (pr){ var len = Math.max(0, Math.min(140, r.top + h.y - pr.top - 4)).toFixed(0)+'px';
