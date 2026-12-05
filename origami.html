@@ -22,7 +22,7 @@
   --text:#eef2f6; --soft:#b9c6d6;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;color:var(--text);overflow-x:hidden;
   background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='%23111c2e' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.2'%3E%3Cpath d='M-32 16a32 32 0 0 1 64 0z'/%3E%3Cpath fill='none' d='M-21 16a21 21 0 0 1 42 0M-10 16a10 10 0 0 1 20 0'/%3E%3Cpath d='M32 16a32 32 0 0 1 64 0z'/%3E%3Cpath fill='none' d='M43 16a21 21 0 0 1 42 0M54 16a10 10 0 0 1 20 0'/%3E%3Cpath d='M0 32a32 32 0 0 1 64 0z'/%3E%3Cpath fill='none' d='M11 32a21 21 0 0 1 42 0M22 32a10 10 0 0 1 20 0'/%3E%3Cpath d='M-32 48a32 32 0 0 1 64 0z'/%3E%3Cpath fill='none' d='M-21 48a21 21 0 0 1 42 0M-10 48a10 10 0 0 1 20 0'/%3E%3Cpath d='M32 48a32 32 0 0 1 64 0z'/%3E%3Cpath fill='none' d='M43 48a21 21 0 0 1 42 0M54 48a10 10 0 0 1 20 0'/%3E%3C/g%3E%3C/svg%3E");
   font:300 1.12rem/1.65 "Jost",ui-sans-serif,system-ui,sans-serif}
@@ -33,8 +33,10 @@ a{color:inherit}
 p{margin:0 0 1rem}
 
 /* Topp */
-.top{display:flex;justify-content:center;padding:1.6rem 1.25rem 0;position:relative;z-index:3}
-.top nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 2.6rem;padding:.7rem 2.2rem;background:var(--night2);
+.top{display:flex;justify-content:center;padding:1rem 1.25rem 0;position:sticky;top:0;z-index:20;pointer-events:none}
+.top nav{pointer-events:auto;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.top nav a+a::before{content:"·";margin:0 1.1rem;color:var(--soft);font-weight:400}
+.top nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem 0;padding:.7rem 2.2rem;background:var(--night2);
   border:1.5px solid #cfc6b6;border-radius:5px;outline:1px solid rgba(207,198,182,.35);outline-offset:4px}
 .top nav a{text-decoration:none;color:var(--text);font-weight:600;font-size:1.02rem;letter-spacing:.06em}
 .top nav a:hover{color:var(--fire3)}
@@ -122,7 +124,9 @@ footer{padding:2rem 0 3rem;text-align:center;color:var(--soft);border-top:1px so
   .card{grid-template-columns:1fr}
   .card .shot{grid-row:auto;margin-bottom:.4rem}
   .card .body h3{margin-top:1rem}
-  .top nav{gap:.4rem 1.4rem;padding:.6rem 1.2rem}
+  .top nav{padding:.5rem .8rem;flex-wrap:nowrap}
+  .top nav a+a::before{margin:0 .4rem}
+  .top nav a{font-size:.86rem;letter-spacing:0;white-space:nowrap}
   .recs{grid-template-columns:1fr}
   .about{grid-template-columns:1fr}
 }
